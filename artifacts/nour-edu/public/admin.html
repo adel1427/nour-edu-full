@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة الأسئلة - منصة نور</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Tajawal', sans-serif; background: #0f172a; color: white; }
+    select, input, textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: 100%;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 2px rgba(34,211,238,0.15);
+    }
+    select option { background: #1e293b; color: white; }
+    .btn { cursor: pointer; border: none; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700; border-radius: 10px; padding: 10px 22px; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg,#06b6d4,#3b82f6); color: white; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn-edit { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .btn-edit:hover { background: rgba(251,191,36,0.25); }
+    .btn-cancel { background: rgba(255,255,255,0.08); color: #94a3b8; }
+    .btn-cancel:hover { background: rgba(255,255,255,0.15); }
+    .q-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 14px; transition: border-color 0.2s; }
+    .q-card:hover { border-color: rgba(34,211,238,0.25); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .badge-correct { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid rgba(34,211,238,0.3); color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; z-index: 999; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+    .section-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-10 w-auto">
+        <div>
+          <div class="text-lg font-black text-cyan-300">لوحة إدارة الأسئلة</div>
+          <div class="text-xs text-slate-400">منصة نور التعليمية</div>
+        </div>
+      </div>
+      <a href="/" class="btn btn-cancel text-sm">← العودة للموقع</a>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <div class="section-card">
+      <h2 class="text-xl font-black text-cyan-300 mb-6">🔍 اختر الدرس</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm text-slate-400 mb-2">الصف الدراسي</label>
+          <select id="sel-grade" onchange="onGradeChange()">
+            <option value="">-- اختر الصف --</option>
+            <option value="first">الأول متوسط</option>
+            <option value="second">الثاني متوسط</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-400 mb-2">الوحدة</label>
+          <select id="sel-unit" onchange="onUnitChange()" disabled>
+            <option value="">-- اختر الوحدة --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-400 mb-2">الدرس</label>
+          <select id="sel-lesson" onchange="onLessonChange()" disabled>
+            <option value="">-- اختر الدرس --</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="questions-section" class="hidden">
+      <div class="section-card">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-black text-cyan-300">📋 الأسئلة المضافة</h2>
+          <span id="q-count" class="badge badge-correct">0 سؤال</span>
+        </div>
+        <div id="questions-list">
+          <p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="form-section" class="hidden">
+      <div class="section-card">
+        <h2 id="form-title" class="text-xl font-black text-cyan-300 mb-6">➕ إضافة سؤال جديد</h2>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm text-slate-400 mb-2">نص السؤال *</label>
+            <textarea id="f-question" rows="2" placeholder="اكتب نص السؤال هنا..."></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">الخيار أ *</label>
+              <input id="f-a" type="text" placeholder="الخيار الأول">
+            </div>
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">الخيار ب *</label>
+              <input id="f-b" type="text" placeholder="الخيار الثاني">
+            </div>
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">الخيار ج *</label>
+              <input id="f-c" type="text" placeholder="الخيار الثالث">
+            </div>
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">الخيار د *</label>
+              <input id="f-d" type="text" placeholder="الخيار الرابع">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-400 mb-2">الإجابة الصحيحة *</label>
+            <select id="f-answer">
+              <option value="0">أ - الخيار الأول</option>
+              <option value="1">ب - الخيار الثاني</option>
+              <option value="2">ج - الخيار الثالث</option>
+              <option value="3">د - الخيار الرابع</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm text-slate-400 mb-2">رابط الصورة (اختياري)</label>
+            <input id="f-image" type="url" placeholder="https://example.com/image.png">
+            <p class="text-xs text-slate-500 mt-1">ارفع الصورة على موقع مثل imgur.com ثم انسخ رابطها هنا</p>
+          </div>
+
+          <div id="image-preview" class="hidden">
+            <label class="block text-sm text-slate-400 mb-2">معاينة الصورة</label>
+            <img id="preview-img" src="" alt="معاينة" class="max-h-48 rounded-xl border border-white/10">
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button class="btn btn-primary" onclick="saveQuestion()">💾 حفظ السؤال</button>
+            <button id="btn-cancel" class="btn btn-cancel hidden" onclick="cancelEdit()">إلغاء التعديل</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const API = '/api';
+    const curriculum = {
+      first: {
+        name: 'الأول متوسط',
+        units: [
+          { title: 'الأعداد والعمليات عليها', lessons: ['القوى والأسس','ترتيب العمليات','الأعداد الصحيحة والقيمة المطلقة','العمليات على الأعداد الصحيحة','الكسور الاعتيادية والعشرية','النسبة والتناسب','النسبة المئوية'] },
+          { title: 'الجبر والدوال', lessons: ['المتغيرات والتعابير الجبرية','الخصائص','المعادلات الجبرية','الدوال','المتتابعات الحسابية'] },
+          { title: 'الهندسة والقياس', lessons: ['الزوايا: العلاقات بين الزوايا','المثلثات: تصنيف المثلثات','الأشكال الرباعية','المحيط والمساحة','القياس (النظام المتري)','الأشكال الثلاثية الأبعاد'] },
+          { title: 'الإحصاء والاحتمالات', lessons: ['مقاييس النزعة المركزية','تمثيل البيانات','الاحتمال: حساب احتمال وقوع حدث بسيط','فضاء العينة'] }
+        ]
+      },
+      second: {
+        name: 'الثاني متوسط',
+        units: [
+          { title: 'الأعداد والعمليات عليها', lessons: ['الأعداد النسبية','القوى والأسس','الجذور التربيعية','الأعداد الحقيقية','التناسب المئوي'] },
+          { title: 'الجبر والدوال', lessons: ['المعادلات والمتباينات','المتباينات الخطية','الدوال الخطية','أنظمة المعادلات الخطية','كثيرات الحدود'] },
+          { title: 'الهندسة والقياس', lessons: ['نظرية فيثاغورس','التحويلات الهندسية','التشابه والتطابق','حجم المنشور والأسطوانة','مساحة سطح المنشور والأسطوانة'] },
+          { title: 'الإحصاء والاحتمالات', lessons: ['المدى والانحراف المعياري','الاحتمالات المركبة','التمثيلات البيانية المتقدمة','العد والتوافيق'] }
+        ]
+      }
+    };
+
+    let currentGrade = '', currentUnit = -1, currentLesson = -1;
+    let editingId = null;
+    let questions = [];
+
+    function onGradeChange() {
+      const grade = document.getElementById('sel-grade').value;
+      currentGrade = grade;
+      currentUnit = -1;
+      currentLesson = -1;
+      const unitSel = document.getElementById('sel-unit');
+      const lessonSel = document.getElementById('sel-lesson');
+      unitSel.innerHTML = '<option value="">-- اختر الوحدة --</option>';
+      lessonSel.innerHTML = '<option value="">-- اختر الدرس --</option>';
+      lessonSel.disabled = true;
+      document.getElementById('questions-section').classList.add('hidden');
+      document.getElementById('form-section').classList.add('hidden');
+      if (!grade) { unitSel.disabled = true; return; }
+      unitSel.disabled = false;
+      curriculum[grade].units.forEach((u, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = u.title;
+        unitSel.appendChild(opt);
+      });
+    }
+
+    function onUnitChange() {
+      const idx = document.getElementById('sel-unit').value;
+      currentUnit = idx === '' ? -1 : Number(idx);
+      currentLesson = -1;
+      const lessonSel = document.getElementById('sel-lesson');
+      lessonSel.innerHTML = '<option value="">-- اختر الدرس --</option>';
+      document.getElementById('questions-section').classList.add('hidden');
+      document.getElementById('form-section').classList.add('hidden');
+      if (idx === '') { lessonSel.disabled = true; return; }
+      lessonSel.disabled = false;
+      curriculum[currentGrade].units[currentUnit].lessons.forEach((l, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = l;
+        lessonSel.appendChild(opt);
+      });
+    }
+
+    async function onLessonChange() {
+      const idx = document.getElementById('sel-lesson').value;
+      currentLesson = idx === '' ? -1 : Number(idx);
+      if (idx === '') {
+        document.getElementById('questions-section').classList.add('hidden');
+        document.getElementById('form-section').classList.add('hidden');
+        return;
+      }
+      document.getElementById('questions-section').classList.remove('hidden');
+      document.getElementById('form-section').classList.remove('hidden');
+      cancelEdit();
+      await loadQuestions();
+    }
+
+    async function loadQuestions() {
+      try {
+        const res = await fetch(`${API}/questions?gradeKey=${currentGrade}&unitIndex=${currentUnit}&lessonIndex=${currentLesson}`);
+        questions = await res.json();
+        renderQuestions();
+      } catch(e) {
+        showToast('❌ خطأ في الاتصال بالخادم', 'error');
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-list');
+      document.getElementById('q-count').textContent = `${questions.length} سؤال`;
+      if (questions.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>';
+        return;
+      }
+      const opts = ['أ','ب','ج','د'];
+      container.innerHTML = questions.map((q, i) => `
+        <div class="q-card">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex-1">
+              <span class="text-xs text-cyan-400 font-bold ml-2">سؤال ${i+1}</span>
+              <p class="text-white font-bold text-base mt-1">${escHtml(q.question_text)}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button class="btn btn-edit text-sm py-1.5 px-3" onclick="startEdit(${q.id})">✏️ تعديل</button>
+              <button class="btn btn-danger text-sm py-1.5 px-3" onclick="deleteQuestion(${q.id})">🗑️ حذف</button>
+            </div>
+          </div>
+          ${q.image_url ? `<img src="${escHtml(q.image_url)}" alt="صورة السؤال" class="rounded-xl mb-4 max-h-40 border border-white/10">` : ''}
+          <div class="grid grid-cols-2 gap-2">
+            ${[q.option_a, q.option_b, q.option_c, q.option_d].map((op, idx) => `
+              <div class="flex items-center gap-2 rounded-lg p-2 ${Number(q.correct_answer) === idx ? 'bg-emerald-900/30 border border-emerald-500/30' : 'bg-white/5'}">
+                <span class="text-xs font-bold ${Number(q.correct_answer) === idx ? 'text-emerald-400' : 'text-slate-400'}">${opts[idx]}</span>
+                <span class="text-sm ${Number(q.correct_answer) === idx ? 'text-emerald-300' : 'text-slate-300'}">${escHtml(op)}</span>
+                ${Number(q.correct_answer) === idx ? '<span class="text-emerald-400 text-xs mr-auto">✓</span>' : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startEdit(id) {
+      const q = questions.find(x => x.id === id);
+      if (!q) return;
+      editingId = id;
+      document.getElementById('f-question').value = q.question_text;
+      document.getElementById('f-a').value = q.option_a;
+      document.getElementById('f-b').value = q.option_b;
+      document.getElementById('f-c').value = q.option_c;
+      document.getElementById('f-d').value = q.option_d;
+      document.getElementById('f-answer').value = q.correct_answer;
+      document.getElementById('f-image').value = q.image_url || '';
+      updateImagePreview(q.image_url || '');
+      document.getElementById('form-title').textContent = '✏️ تعديل السؤال';
+      document.getElementById('btn-cancel').classList.remove('hidden');
+      document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      ['f-question','f-a','f-b','f-c','f-d','f-image'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('f-answer').value = '0';
+      document.getElementById('form-title').textContent = '➕ إضافة سؤال جديد';
+      document.getElementById('btn-cancel').classList.add('hidden');
+      document.getElementById('image-preview').classList.add('hidden');
+    }
+
+    async function saveQuestion() {
+      const q = document.getElementById('f-question').value.trim();
+      const a = document.getElementById('f-a').value.trim();
+      const b = document.getElementById('f-b').value.trim();
+      const c = document.getElementById('f-c').value.trim();
+      const d = document.getElementById('f-d').value.trim();
+      const ans = Number(document.getElementById('f-answer').value);
+      const img = document.getElementById('f-image').value.trim();
+
+      if (!q || !a || !b || !c || !d) {
+        showToast('⚠️ يرجى تعبئة جميع الحقول المطلوبة', 'warn');
+        return;
+      }
+
+      const body = {
+        grade_key: currentGrade,
+        unit_index: currentUnit,
+        lesson_index: currentLesson,
+        question_text: q,
+        option_a: a,
+        option_b: b,
+        option_c: c,
+        option_d: d,
+        correct_answer: ans,
+        image_url: img || null
+      };
+
+      try {
+        let res;
+        if (editingId) {
+          res = await fetch(`${API}/questions/${editingId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        } else {
+          res = await fetch(`${API}/questions`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        }
+        if (!res.ok) throw new Error();
+        showToast(editingId ? '✅ تم تعديل السؤال بنجاح' : '✅ تم إضافة السؤال بنجاح');
+        cancelEdit();
+        await loadQuestions();
+      } catch(e) {
+        showToast('❌ حدث خطأ، حاول مرة أخرى', 'error');
+      }
+    }
+
+    async function deleteQuestion(id) {
+      if (!confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
+      try {
+        const res = await fetch(`${API}/questions/${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error();
+        showToast('🗑️ تم حذف السؤال');
+        await loadQuestions();
+      } catch(e) {
+        showToast('❌ حدث خطأ في الحذف', 'error');
+      }
+    }
+
+    document.getElementById('f-image').addEventListener('input', e => {
+      updateImagePreview(e.target.value.trim());
+    });
+
+    function updateImagePreview(url) {
+      const preview = document.getElementById('image-preview');
+      const img = document.getElementById('preview-img');
+      if (url) {
+        img.src = url;
+        preview.classList.remove('hidden');
+      } else {
+        preview.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast';
+      if (type === 'error') el.style.borderColor = 'rgba(239,68,68,0.4)';
+      else if (type === 'warn') el.style.borderColor = 'rgba(251,191,36,0.4)';
+      else el.style.borderColor = 'rgba(34,211,238,0.3)';
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>

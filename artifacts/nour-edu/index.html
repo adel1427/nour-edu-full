@@ -870,19 +870,34 @@
       lucide.createIcons();
     }
 
-    function openQuiz(lessonIdx) {
+    async function openQuiz(lessonIdx) {
       window._currentLessonIndex = lessonIdx;
       const lesson = curriculumData[currentGrade].units[currentUnitIndex].lessons[lessonIdx];
+      let quizArr = lesson.quiz.slice();
+
+      try {
+        const resp = await fetch(`/api/questions?gradeKey=${currentGrade}&unitIndex=${currentUnitIndex}&lessonIndex=${lessonIdx}`);
+        if (resp.ok) {
+          const dbQs = await resp.json();
+          const mapped = dbQs.map(q => ({
+            q: q.question_text,
+            options: [q.option_a, q.option_b, q.option_c, q.option_d],
+            answer: Number(q.correct_answer),
+            image: q.image_url || null
+          }));
+          quizArr = quizArr.concat(mapped);
+        }
+      } catch(e) {}
 
       window._quizState = {
-        quiz: lesson.quiz,
+        quiz: quizArr,
         currentQuestion: 0,
         score: 0,
         answers: [],
         finished: false
       };
 
-      document.getElementById('total-q').textContent = lesson.quiz.length;
+      document.getElementById('total-q').textContent = quizArr.length;
       document.getElementById('quiz-progress-bar').style.display = '';
 
       const sections = ['hero-section', 'subjects-section', 'units-section', 'lessons-section', 'lesson-content-section'];
@@ -906,7 +921,11 @@
         progressDiv.innerHTML = `السؤال <span id="current-q">${state.currentQuestion + 1}</span> من <span id="total-q">${state.quiz.length}</span>`;
       }
 
-      let html = `<h3 class="text-xl font-bold mb-6 text-center">${q.q}</h3><div class="space-y-3">`;
+      let html = `<h3 class="text-xl font-bold mb-4 text-center">${q.q}</h3>`;
+      if (q.image) {
+        html += `<div class="flex justify-center mb-5"><img src="${q.image}" alt="صورة السؤال" class="max-h-48 rounded-xl border border-white/10 object-contain"></div>`;
+      }
+      html += `<div class="space-y-3">`;
       q.options.forEach((opt, idx) => {
         html += `<div class="quiz-option rounded-xl p-4 text-center font-medium" onclick="selectAnswer(${idx})" id="opt-${idx}">${opt}</div>`;
       });

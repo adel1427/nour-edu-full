@@ -23,7 +23,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Path**: `/` (root)
 - **Description**: Interactive educational platform for middle school math (Grades 1 & 2 intermediate). Features curriculum browsing, lesson content, and interactive quizzes.
 - **Tech**: Plain HTML + Tailwind CSS (CDN) + Lucide icons + vanilla JavaScript
-- **Data**: All curriculum data is embedded in the HTML file (no backend needed)
+- **Data**: Hardcoded curriculum data in HTML + additional DB-stored questions fetched from API at quiz time
+- **Admin Panel**: `/admin.html` - No-code question manager (add/edit/delete questions, image support)
+
+### API Server (api-server)
+- **Path**: `/api`
+- **Database**: PostgreSQL (`questions` table)
+- **Questions API**: GET/POST `/api/questions`, PUT/DELETE `/api/questions/:id`
+- **Schema**: grade_key, unit_index, lesson_index, question_text, option_a-d, correct_answer, image_url
 
 ## Key Commands
 
