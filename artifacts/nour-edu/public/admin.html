@@ -170,12 +170,35 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm text-slate-400 mb-2">رابط الصورة (اختياري)</label>
-              <input id="f-image" type="url" placeholder="https://example.com/image.png">
-              <p class="text-xs text-slate-500 mt-1">ارفع الصورة على موقع مثل imgur.com ثم انسخ رابطها هنا</p>
+              <label class="block text-sm text-slate-400 mb-2">الصورة (اختياري)</label>
+              <div class="flex gap-2 mb-3">
+                <button type="button" id="tab-url" onclick="switchImageTab('url')"
+                  class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">
+                  🔗 رابط URL
+                </button>
+                <button type="button" id="tab-file" onclick="switchImageTab('file')"
+                  class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10">
+                  📎 رفع ملف
+                </button>
+              </div>
+              <div id="img-url-section">
+                <input id="f-image" type="url" placeholder="https://example.com/image.png">
+              </div>
+              <div id="img-file-section" class="hidden">
+                <label class="flex flex-col items-center justify-center w-full h-28 rounded-xl border-2 border-dashed border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 transition-all" id="file-drop-label">
+                  <span id="file-drop-text" class="text-slate-400 text-sm text-center px-4">
+                    🖼️ اضغط لاختيار صورة أو اسحبها هنا<br>
+                    <span class="text-xs text-slate-500">PNG, JPG, GIF, WebP</span>
+                  </span>
+                  <input id="f-image-file" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(this)">
+                </label>
+              </div>
             </div>
             <div id="image-preview" class="hidden">
-              <label class="block text-sm text-slate-400 mb-2">معاينة الصورة</label>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm text-slate-400">معاينة الصورة</label>
+                <button type="button" onclick="clearImage()" class="text-xs text-red-400 hover:text-red-300 transition-colors">🗑️ حذف الصورة</button>
+              </div>
               <img id="preview-img" src="" alt="معاينة" class="max-h-48 rounded-xl border border-white/10">
             </div>
             <div class="flex gap-3 pt-2">
@@ -385,6 +408,7 @@
       document.getElementById('f-answer').value = q.correct_answer;
       document.getElementById('f-image').value = q.image_url || '';
       updateImagePreview(q.image_url || '');
+      switchImageTab('url');
       document.getElementById('form-title').textContent = '✏️ تعديل السؤال';
       document.getElementById('btn-cancel').classList.remove('hidden');
       document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
@@ -397,6 +421,8 @@
       document.getElementById('form-title').textContent = '➕ إضافة سؤال جديد';
       document.getElementById('btn-cancel').classList.add('hidden');
       document.getElementById('image-preview').classList.add('hidden');
+      clearImage();
+      switchImageTab('url');
     }
 
     async function saveQuestion() {
@@ -456,6 +482,72 @@
       const img = document.getElementById('preview-img');
       if (url) { img.src = url; preview.classList.remove('hidden'); }
       else { preview.classList.add('hidden'); }
+    }
+
+    function switchImageTab(tab) {
+      const urlSection = document.getElementById('img-url-section');
+      const fileSection = document.getElementById('img-file-section');
+      const tabUrl = document.getElementById('tab-url');
+      const tabFile = document.getElementById('tab-file');
+      const activeClass = ['bg-cyan-500/20','text-cyan-300','border-cyan-500/50'];
+      const inactiveClass = ['bg-white/5','text-slate-400','border-white/10'];
+      if (tab === 'url') {
+        urlSection.classList.remove('hidden');
+        fileSection.classList.add('hidden');
+        tabUrl.classList.add(...activeClass); tabUrl.classList.remove(...inactiveClass);
+        tabFile.classList.add(...inactiveClass); tabFile.classList.remove(...activeClass);
+      } else {
+        urlSection.classList.add('hidden');
+        fileSection.classList.remove('hidden');
+        tabFile.classList.add(...activeClass); tabFile.classList.remove(...inactiveClass);
+        tabUrl.classList.add(...inactiveClass); tabUrl.classList.remove(...activeClass);
+      }
+    }
+
+    function handleFileUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('⚠️ حجم الصورة كبير جداً (الحد الأقصى 5 ميغابايت)', 'warn');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        document.getElementById('f-image').value = dataUrl;
+        document.getElementById('file-drop-text').innerHTML =
+          `✅ تم تحميل: <span class="text-cyan-300">${file.name}</span><br><span class="text-xs text-slate-500">اضغط لتغيير الصورة</span>`;
+        updateImagePreview(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      document.getElementById('f-image').value = '';
+      document.getElementById('f-image-file').value = '';
+      document.getElementById('file-drop-text').innerHTML =
+        `🖼️ اضغط لاختيار صورة أو اسحبها هنا<br><span class="text-xs text-slate-500">PNG, JPG, GIF, WebP</span>`;
+      document.getElementById('image-preview').classList.add('hidden');
+    }
+
+    // Drag & drop support
+    const dropLabel = document.getElementById('file-drop-label');
+    if (dropLabel) {
+      dropLabel.addEventListener('dragover', e => { e.preventDefault(); dropLabel.classList.add('border-cyan-400/60'); });
+      dropLabel.addEventListener('dragleave', () => dropLabel.classList.remove('border-cyan-400/60'));
+      dropLabel.addEventListener('drop', e => {
+        e.preventDefault();
+        dropLabel.classList.remove('border-cyan-400/60');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const fileInput = document.getElementById('f-image-file');
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          fileInput.files = dt.files;
+          handleFileUpload(fileInput);
+        }
+      });
     }
 
     let toastTimer;
