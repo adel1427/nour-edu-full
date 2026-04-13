@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    body { font-family: 'Tajawal', sans-serif; background: #0f172a; color: white; }
+    body { font-family: 'Tajawal', sans-serif; background: #0f172a; color: white; min-height: 100vh; }
     select, input, textarea {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.15);
@@ -34,6 +34,8 @@
     .btn-edit:hover { background: rgba(251,191,36,0.25); }
     .btn-cancel { background: rgba(255,255,255,0.08); color: #94a3b8; }
     .btn-cancel:hover { background: rgba(255,255,255,0.15); }
+    .btn-logout { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.25); font-size: 13px; padding: 7px 14px; }
+    .btn-logout:hover { background: rgba(239,68,68,0.2); }
     .q-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 14px; transition: border-color 0.2s; }
     .q-card:hover { border-color: rgba(34,211,238,0.25); }
     .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
@@ -41,121 +43,149 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid rgba(34,211,238,0.3); color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; z-index: 999; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: slideUp 0.3s ease; }
     @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
     .section-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
+    .login-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px; max-width: 420px; width: 100%; }
   </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-  <div style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-10 w-auto">
-        <div>
-          <div class="text-lg font-black text-cyan-300">لوحة إدارة الأسئلة</div>
-          <div class="text-xs text-slate-400">منصة نور التعليمية</div>
-        </div>
+  <!-- شاشة تسجيل الدخول -->
+  <div id="login-screen" class="hidden min-h-screen flex items-center justify-center px-4" style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);">
+    <div class="login-card">
+      <div class="text-center mb-8">
+        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-14 mx-auto mb-4">
+        <h1 class="text-2xl font-black text-cyan-300">تسجيل دخول المدير</h1>
+        <p class="text-slate-400 text-sm mt-1">منصة نور التعليمية</p>
       </div>
-      <a href="/" class="btn btn-cancel text-sm">← العودة للموقع</a>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm text-slate-400 mb-2">اسم المستخدم</label>
+          <input id="login-user" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username">
+        </div>
+        <div>
+          <label class="block text-sm text-slate-400 mb-2">كلمة المرور</label>
+          <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+        </div>
+        <div id="login-error" class="hidden text-red-400 text-sm text-center bg-red-900/20 rounded-lg p-3 border border-red-800/30"></div>
+        <button class="btn btn-primary w-full py-3 mt-2" onclick="doLogin()">🔐 تسجيل الدخول</button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <a href="/" class="text-slate-500 text-sm hover:text-slate-300 transition">← العودة للموقع</a>
+      </div>
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
-
-    <div class="section-card">
-      <h2 class="text-xl font-black text-cyan-300 mb-6">🔍 اختر الدرس</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-sm text-slate-400 mb-2">الصف الدراسي</label>
-          <select id="sel-grade" onchange="onGradeChange()">
-            <option value="">-- اختر الصف --</option>
-            <option value="first">الأول متوسط</option>
-            <option value="second">الثاني متوسط</option>
-          </select>
+  <!-- لوحة التحكم (بعد تسجيل الدخول) -->
+  <div id="admin-panel" class="hidden">
+    <div style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-10 w-auto">
+          <div>
+            <div class="text-lg font-black text-cyan-300">لوحة إدارة الأسئلة</div>
+            <div class="text-xs text-slate-400">منصة نور التعليمية</div>
+          </div>
         </div>
-        <div>
-          <label class="block text-sm text-slate-400 mb-2">الوحدة</label>
-          <select id="sel-unit" onchange="onUnitChange()" disabled>
-            <option value="">-- اختر الوحدة --</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-sm text-slate-400 mb-2">الدرس</label>
-          <select id="sel-lesson" onchange="onLessonChange()" disabled>
-            <option value="">-- اختر الدرس --</option>
-          </select>
+        <div class="flex items-center gap-3">
+          <a href="/" class="btn btn-cancel text-sm">← الموقع</a>
+          <button class="btn btn-logout" onclick="doLogout()">تسجيل خروج 🚪</button>
         </div>
       </div>
     </div>
 
-    <div id="questions-section" class="hidden">
+    <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
       <div class="section-card">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-xl font-black text-cyan-300">📋 الأسئلة المضافة</h2>
-          <span id="q-count" class="badge badge-correct">0 سؤال</span>
-        </div>
-        <div id="questions-list">
-          <p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>
-        </div>
-      </div>
-    </div>
-
-    <div id="form-section" class="hidden">
-      <div class="section-card">
-        <h2 id="form-title" class="text-xl font-black text-cyan-300 mb-6">➕ إضافة سؤال جديد</h2>
-
-        <div class="space-y-5">
+        <h2 class="text-xl font-black text-cyan-300 mb-6">🔍 اختر الدرس</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label class="block text-sm text-slate-400 mb-2">نص السؤال *</label>
-            <textarea id="f-question" rows="2" placeholder="اكتب نص السؤال هنا..."></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الخيار أ *</label>
-              <input id="f-a" type="text" placeholder="الخيار الأول">
-            </div>
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الخيار ب *</label>
-              <input id="f-b" type="text" placeholder="الخيار الثاني">
-            </div>
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الخيار ج *</label>
-              <input id="f-c" type="text" placeholder="الخيار الثالث">
-            </div>
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الخيار د *</label>
-              <input id="f-d" type="text" placeholder="الخيار الرابع">
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm text-slate-400 mb-2">الإجابة الصحيحة *</label>
-            <select id="f-answer">
-              <option value="0">أ - الخيار الأول</option>
-              <option value="1">ب - الخيار الثاني</option>
-              <option value="2">ج - الخيار الثالث</option>
-              <option value="3">د - الخيار الرابع</option>
+            <label class="block text-sm text-slate-400 mb-2">الصف الدراسي</label>
+            <select id="sel-grade" onchange="onGradeChange()">
+              <option value="">-- اختر الصف --</option>
+              <option value="first">الأول متوسط</option>
+              <option value="second">الثاني متوسط</option>
             </select>
           </div>
-
           <div>
-            <label class="block text-sm text-slate-400 mb-2">رابط الصورة (اختياري)</label>
-            <input id="f-image" type="url" placeholder="https://example.com/image.png">
-            <p class="text-xs text-slate-500 mt-1">ارفع الصورة على موقع مثل imgur.com ثم انسخ رابطها هنا</p>
+            <label class="block text-sm text-slate-400 mb-2">الوحدة</label>
+            <select id="sel-unit" onchange="onUnitChange()" disabled>
+              <option value="">-- اختر الوحدة --</option>
+            </select>
           </div>
-
-          <div id="image-preview" class="hidden">
-            <label class="block text-sm text-slate-400 mb-2">معاينة الصورة</label>
-            <img id="preview-img" src="" alt="معاينة" class="max-h-48 rounded-xl border border-white/10">
+          <div>
+            <label class="block text-sm text-slate-400 mb-2">الدرس</label>
+            <select id="sel-lesson" onchange="onLessonChange()" disabled>
+              <option value="">-- اختر الدرس --</option>
+            </select>
           </div>
+        </div>
+      </div>
 
-          <div class="flex gap-3 pt-2">
-            <button class="btn btn-primary" onclick="saveQuestion()">💾 حفظ السؤال</button>
-            <button id="btn-cancel" class="btn btn-cancel hidden" onclick="cancelEdit()">إلغاء التعديل</button>
+      <div id="questions-section" class="hidden">
+        <div class="section-card">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-black text-cyan-300">📋 الأسئلة المضافة</h2>
+            <span id="q-count" class="badge badge-correct">0 سؤال</span>
+          </div>
+          <div id="questions-list">
+            <p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="form-section" class="hidden">
+        <div class="section-card">
+          <h2 id="form-title" class="text-xl font-black text-cyan-300 mb-6">➕ إضافة سؤال جديد</h2>
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">نص السؤال *</label>
+              <textarea id="f-question" rows="2" placeholder="اكتب نص السؤال هنا..."></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-slate-400 mb-2">الخيار أ *</label>
+                <input id="f-a" type="text" placeholder="الخيار الأول">
+              </div>
+              <div>
+                <label class="block text-sm text-slate-400 mb-2">الخيار ب *</label>
+                <input id="f-b" type="text" placeholder="الخيار الثاني">
+              </div>
+              <div>
+                <label class="block text-sm text-slate-400 mb-2">الخيار ج *</label>
+                <input id="f-c" type="text" placeholder="الخيار الثالث">
+              </div>
+              <div>
+                <label class="block text-sm text-slate-400 mb-2">الخيار د *</label>
+                <input id="f-d" type="text" placeholder="الخيار الرابع">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">الإجابة الصحيحة *</label>
+              <select id="f-answer">
+                <option value="0">أ - الخيار الأول</option>
+                <option value="1">ب - الخيار الثاني</option>
+                <option value="2">ج - الخيار الثالث</option>
+                <option value="3">د - الخيار الرابع</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-400 mb-2">رابط الصورة (اختياري)</label>
+              <input id="f-image" type="url" placeholder="https://example.com/image.png">
+              <p class="text-xs text-slate-500 mt-1">ارفع الصورة على موقع مثل imgur.com ثم انسخ رابطها هنا</p>
+            </div>
+            <div id="image-preview" class="hidden">
+              <label class="block text-sm text-slate-400 mb-2">معاينة الصورة</label>
+              <img id="preview-img" src="" alt="معاينة" class="max-h-48 rounded-xl border border-white/10">
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button class="btn btn-primary" onclick="saveQuestion()">💾 حفظ السؤال</button>
+              <button id="btn-cancel" class="btn btn-cancel hidden" onclick="cancelEdit()">إلغاء التعديل</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -187,11 +217,71 @@
     let editingId = null;
     let questions = [];
 
+    async function checkAuth() {
+      try {
+        const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+        const data = await res.json();
+        if (data.isAdmin) {
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('admin-panel').classList.remove('hidden');
+        } else {
+          document.getElementById('login-screen').classList.remove('hidden');
+          document.getElementById('admin-panel').classList.add('hidden');
+        }
+      } catch(e) {
+        document.getElementById('login-screen').classList.remove('hidden');
+      }
+    }
+
+    async function doLogin() {
+      const username = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value.trim();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+
+      if (!username || !password) {
+        errEl.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('admin-panel').classList.remove('hidden');
+        } else {
+          errEl.textContent = data.error || 'بيانات غير صحيحة';
+          errEl.classList.remove('hidden');
+        }
+      } catch(e) {
+        errEl.textContent = 'خطأ في الاتصال بالخادم';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function doLogout() {
+      await fetch(`${API}/auth/logout`, { method: 'POST', credentials: 'include' });
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+    }
+
+    document.getElementById('login-pass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
+
     function onGradeChange() {
       const grade = document.getElementById('sel-grade').value;
       currentGrade = grade;
-      currentUnit = -1;
-      currentLesson = -1;
+      currentUnit = -1; currentLesson = -1;
       const unitSel = document.getElementById('sel-unit');
       const lessonSel = document.getElementById('sel-lesson');
       unitSel.innerHTML = '<option value="">-- اختر الوحدة --</option>';
@@ -241,7 +331,7 @@
 
     async function loadQuestions() {
       try {
-        const res = await fetch(`${API}/questions?gradeKey=${currentGrade}&unitIndex=${currentUnit}&lessonIndex=${currentLesson}`);
+        const res = await fetch(`${API}/questions?gradeKey=${currentGrade}&unitIndex=${currentUnit}&lessonIndex=${currentLesson}`, { credentials: 'include' });
         questions = await res.json();
         renderQuestions();
       } catch(e) {
@@ -324,25 +414,19 @@
       }
 
       const body = {
-        grade_key: currentGrade,
-        unit_index: currentUnit,
-        lesson_index: currentLesson,
-        question_text: q,
-        option_a: a,
-        option_b: b,
-        option_c: c,
-        option_d: d,
-        correct_answer: ans,
-        image_url: img || null
+        grade_key: currentGrade, unit_index: currentUnit, lesson_index: currentLesson,
+        question_text: q, option_a: a, option_b: b, option_c: c, option_d: d,
+        correct_answer: ans, image_url: img || null
       };
 
       try {
         let res;
         if (editingId) {
-          res = await fetch(`${API}/questions/${editingId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          res = await fetch(`${API}/questions/${editingId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, credentials: 'include', body: JSON.stringify(body) });
         } else {
-          res = await fetch(`${API}/questions`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          res = await fetch(`${API}/questions`, { method: 'POST', headers: {'Content-Type':'application/json'}, credentials: 'include', body: JSON.stringify(body) });
         }
+        if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); return; }
         if (!res.ok) throw new Error();
         showToast(editingId ? '✅ تم تعديل السؤال بنجاح' : '✅ تم إضافة السؤال بنجاح');
         cancelEdit();
@@ -355,7 +439,8 @@
     async function deleteQuestion(id) {
       if (!confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
       try {
-        const res = await fetch(`${API}/questions/${id}`, { method: 'DELETE' });
+        const res = await fetch(`${API}/questions/${id}`, { method: 'DELETE', credentials: 'include' });
+        if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); return; }
         if (!res.ok) throw new Error();
         showToast('🗑️ تم حذف السؤال');
         await loadQuestions();
@@ -364,19 +449,13 @@
       }
     }
 
-    document.getElementById('f-image').addEventListener('input', e => {
-      updateImagePreview(e.target.value.trim());
-    });
+    document.getElementById('f-image').addEventListener('input', e => updateImagePreview(e.target.value.trim()));
 
     function updateImagePreview(url) {
       const preview = document.getElementById('image-preview');
       const img = document.getElementById('preview-img');
-      if (url) {
-        img.src = url;
-        preview.classList.remove('hidden');
-      } else {
-        preview.classList.add('hidden');
-      }
+      if (url) { img.src = url; preview.classList.remove('hidden'); }
+      else { preview.classList.add('hidden'); }
     }
 
     let toastTimer;
@@ -395,6 +474,8 @@
     function escHtml(str) {
       return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
+
+    checkAuth();
   </script>
 </body>
 </html>

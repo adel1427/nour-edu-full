@@ -3,6 +3,7 @@ import cors from "cors";
 import pinoHttp from "pino-http";
 import path from "path";
 import { existsSync } from "fs";
+import session from "express-session";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -27,9 +28,21 @@ app.use(
     },
   }),
 );
-app.use(cors());
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(session({
+  secret: process.env["SESSION_SECRET"] || "nour-edu-secret-2024",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    sameSite: "lax",
+    secure: process.env["NODE_ENV"] === "production",
+  },
+}));
 
 app.use("/api", router);
 

@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import { Pool } from "pg";
+import { requireAdmin } from "./auth";
 
 const pool = new Pool({ connectionString: process.env["DATABASE_URL"] });
 
@@ -37,7 +38,7 @@ router.get("/questions", async (req, res) => {
   }
 });
 
-router.post("/questions", async (req, res) => {
+router.post("/questions", requireAdmin, async (req, res) => {
   try {
     const { grade_key, unit_index, lesson_index, question_text, option_a, option_b, option_c, option_d, correct_answer, image_url } = req.body;
 
@@ -56,7 +57,7 @@ router.post("/questions", async (req, res) => {
   }
 });
 
-router.put("/questions/:id", async (req, res) => {
+router.put("/questions/:id", requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const { question_text, option_a, option_b, option_c, option_d, correct_answer, image_url } = req.body;
@@ -74,7 +75,7 @@ router.put("/questions/:id", async (req, res) => {
   }
 });
 
-router.delete("/questions/:id", async (req, res) => {
+router.delete("/questions/:id", requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const result = await pool.query("DELETE FROM questions WHERE id=$1 RETURNING id", [id]);
