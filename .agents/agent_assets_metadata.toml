@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "f_Bltp8ZKDF2waHQPTQSk"
+uri = "file://nour-edu-website.tar.gz"
+type = "unspecified"
+title = "ملفات موقع منصة نور التعليمية"
