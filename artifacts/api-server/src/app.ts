@@ -4,10 +4,13 @@ import pinoHttp from "pino-http";
 import path from "path";
 import { existsSync } from "fs";
 import session from "express-session";
+import connectPgSimple from "connect-pg-simple";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
+
+app.set("trust proxy", 1);
 
 app.use(
   pinoHttp({
@@ -29,10 +32,17 @@ app.use(
   }),
 );
 app.use(cors({ origin: true, credentials: true }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "15mb" }));
+app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+
+const PgSession = connectPgSimple(session);
 
 app.use(session({
+  store: new PgSession({
+    conString: process.env["DATABASE_URL"],
+    tableName: "session",
+    createTableIfMissing: false,
+  }),
   secret: process.env["SESSION_SECRET"] || "nour-edu-secret-2024",
   resave: false,
   saveUninitialized: false,
