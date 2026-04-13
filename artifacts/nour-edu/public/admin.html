@@ -97,7 +97,10 @@
     <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
 
       <div class="section-card">
-        <h2 class="text-xl font-black text-cyan-300 mb-6">🔍 اختر الدرس</h2>
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-black text-cyan-300">🔍 اختر الدرس</h2>
+          <span id="total-count" class="text-xs text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">جاري التحميل...</span>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label class="block text-sm text-slate-400 mb-2">الصف الدراسي</label>
@@ -247,6 +250,7 @@
         if (data.isAdmin) {
           document.getElementById('login-screen').classList.add('hidden');
           document.getElementById('admin-panel').classList.remove('hidden');
+          autoSelectFirst();
         } else {
           document.getElementById('login-screen').classList.remove('hidden');
           document.getElementById('admin-panel').classList.add('hidden');
@@ -279,6 +283,7 @@
         if (data.success) {
           document.getElementById('login-screen').classList.add('hidden');
           document.getElementById('admin-panel').classList.remove('hidden');
+          autoSelectFirst();
         } else {
           errEl.textContent = data.error || 'بيانات غير صحيحة';
           errEl.classList.remove('hidden');
@@ -300,6 +305,30 @@
     document.getElementById('login-pass').addEventListener('keydown', e => {
       if (e.key === 'Enter') doLogin();
     });
+
+    async function autoSelectFirst() {
+      const gradeSel = document.getElementById('sel-grade');
+      gradeSel.value = 'first';
+      onGradeChange();
+      await new Promise(r => setTimeout(r, 50));
+      const unitSel = document.getElementById('sel-unit');
+      unitSel.value = '0';
+      onUnitChange();
+      await new Promise(r => setTimeout(r, 50));
+      const lessonSel = document.getElementById('sel-lesson');
+      lessonSel.value = '0';
+      await onLessonChange();
+      loadTotalCount();
+    }
+
+    async function loadTotalCount() {
+      try {
+        const res = await fetch(`${API}/questions`, { credentials: 'include' });
+        const all = await res.json();
+        const el = document.getElementById('total-count');
+        if (el) el.textContent = `إجمالي الأسئلة في قاعدة البيانات: ${all.length}`;
+      } catch(e) {}
+    }
 
     function onGradeChange() {
       const grade = document.getElementById('sel-grade').value;

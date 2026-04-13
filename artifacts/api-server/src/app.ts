@@ -46,7 +46,7 @@ app.use(session({
 
 app.use("/api", router);
 
-const staticDir = path.join(process.cwd(), "artifacts/nour-edu/dist/public");
+const staticDir = path.join(process.cwd(), "../nour-edu/dist/public");
 if (existsSync(staticDir)) {
   app.use(express.static(staticDir));
   app.get("/{*splat}", (_req, res) => {

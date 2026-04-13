@@ -903,8 +903,10 @@
         finished: false
       };
 
-      document.getElementById('total-q').textContent = quizArr.length;
-      document.getElementById('quiz-progress-bar').style.display = '';
+      const totalQEl = document.getElementById('total-q');
+      if (totalQEl) totalQEl.textContent = quizArr.length;
+      const progressBar = document.getElementById('quiz-progress-bar');
+      if (progressBar) progressBar.style.display = '';
 
       const sections = ['hero-section', 'subjects-section', 'units-section', 'lessons-section', 'lesson-content-section'];
       sections.forEach(s => document.getElementById(s).classList.add('hidden'));
