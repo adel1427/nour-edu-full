@@ -873,21 +873,27 @@
     async function openQuiz(lessonIdx) {
       window._currentLessonIndex = lessonIdx;
       const lesson = curriculumData[currentGrade].units[currentUnitIndex].lessons[lessonIdx];
-      let quizArr = lesson.quiz.slice();
+      let quizArr = [];
 
       try {
         const resp = await fetch(`/api/questions?gradeKey=${currentGrade}&unitIndex=${currentUnitIndex}&lessonIndex=${lessonIdx}`);
         if (resp.ok) {
           const dbQs = await resp.json();
-          const mapped = dbQs.map(q => ({
-            q: q.question_text,
-            options: [q.option_a, q.option_b, q.option_c, q.option_d],
-            answer: Number(q.correct_answer),
-            image: q.image_url || null
-          }));
-          quizArr = quizArr.concat(mapped);
+          if (dbQs.length > 0) {
+            quizArr = dbQs.map(q => ({
+              q: q.question_text,
+              options: [q.option_a, q.option_b, q.option_c, q.option_d],
+              answer: Number(q.correct_answer),
+              image: q.image_url || null
+            }));
+          }
         }
       } catch(e) {}
+
+      // إذا لم تتوفر أسئلة من قاعدة البيانات، استخدم الأسئلة الثابتة احتياطياً
+      if (quizArr.length === 0) {
+        quizArr = lesson.quiz.slice();
+      }
 
       window._quizState = {
         quiz: quizArr,
