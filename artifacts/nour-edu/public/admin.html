@@ -12,591 +12,563 @@
     select, input, textarea {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.15);
-      color: white;
-      border-radius: 10px;
-      padding: 10px 14px;
-      width: 100%;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 15px;
+      color: white; border-radius: 10px; padding: 10px 14px;
+      width: 100%; font-family: 'Tajawal', sans-serif; font-size: 15px;
     }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: #22d3ee;
-      box-shadow: 0 0 0 2px rgba(34,211,238,0.15);
-    }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,0.15); }
     select option { background: #1e293b; color: white; }
     .btn { cursor: pointer; border: none; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700; border-radius: 10px; padding: 10px 22px; transition: all 0.2s; }
     .btn-primary { background: linear-gradient(135deg,#06b6d4,#3b82f6); color: white; }
     .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn-danger { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-    .btn-danger:hover { background: rgba(239,68,68,0.25); }
-    .btn-edit { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-    .btn-edit:hover { background: rgba(251,191,36,0.25); }
-    .btn-cancel { background: rgba(255,255,255,0.08); color: #94a3b8; }
-    .btn-cancel:hover { background: rgba(255,255,255,0.15); }
-    .btn-logout { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.25); font-size: 13px; padding: 7px 14px; }
-    .btn-logout:hover { background: rgba(239,68,68,0.2); }
-    .q-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 14px; transition: border-color 0.2s; }
+    .btn-danger  { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover  { background: rgba(239,68,68,0.25); }
+    .btn-edit    { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .btn-edit:hover    { background: rgba(251,191,36,0.25); }
+    .btn-cancel  { background: rgba(255,255,255,0.08); color: #94a3b8; }
+    .btn-cancel:hover  { background: rgba(255,255,255,0.15); }
+    .btn-logout  { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.25); font-size:13px; padding:7px 14px; }
+    .btn-logout:hover  { background: rgba(239,68,68,0.2); }
+    .section-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 24px; }
+    .lesson-card { background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .lesson-card:hover { border-color: rgba(34,211,238,0.4); background: rgba(34,211,238,0.06); }
+    .lesson-card.active { border-color: #22d3ee; background: rgba(34,211,238,0.1); }
+    .count-badge { background: rgba(34,211,238,0.15); color: #22d3ee; border: 1px solid rgba(34,211,238,0.3); border-radius: 20px; padding: 2px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .count-badge.zero { background: rgba(255,255,255,0.05); color: #475569; border-color: rgba(255,255,255,0.1); }
+    .q-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 12px; transition: border-color 0.2s; }
     .q-card:hover { border-color: rgba(34,211,238,0.25); }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .badge-correct { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
-    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid rgba(34,211,238,0.3); color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; z-index: 999; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: slideUp 0.3s ease; }
+    .grade-tab { cursor: pointer; padding: 10px 24px; border-radius: 10px; font-weight: 800; font-size: 15px; transition: all 0.2s; border: 2px solid transparent; }
+    .grade-tab.active { background: linear-gradient(135deg,#06b6d4,#3b82f6); color: white; }
+    .grade-tab:not(.active) { background: rgba(255,255,255,0.06); color: #94a3b8; border-color: rgba(255,255,255,0.1); }
+    .grade-tab:not(.active):hover { background: rgba(255,255,255,0.1); color: white; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid rgba(34,211,238,0.3); color: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: slideUp 0.3s ease; }
     @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
-    .section-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; }
     .login-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px; max-width: 420px; width: 100%; }
   </style>
 </head>
 <body>
 
-  <!-- شاشة تسجيل الدخول -->
-  <div id="login-screen" class="hidden min-h-screen flex items-center justify-center px-4" style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);">
-    <div class="login-card">
-      <div class="text-center mb-8">
-        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-14 mx-auto mb-4">
-        <h1 class="text-2xl font-black text-cyan-300">تسجيل دخول المدير</h1>
-        <p class="text-slate-400 text-sm mt-1">منصة نور التعليمية</p>
+<!-- شاشة تسجيل الدخول -->
+<div id="login-screen" class="min-h-screen flex items-center justify-center px-4" style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);">
+  <div class="login-card">
+    <div class="text-center mb-8">
+      <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-14 mx-auto mb-4">
+      <h1 class="text-2xl font-black text-cyan-300">تسجيل دخول المدير</h1>
+      <p class="text-slate-400 text-sm mt-1">منصة نور التعليمية</p>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm text-slate-400 mb-2">اسم المستخدم</label>
+        <input id="login-user" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username">
       </div>
-
-      <div class="space-y-4">
-        <div>
-          <label class="block text-sm text-slate-400 mb-2">اسم المستخدم</label>
-          <input id="login-user" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username">
-        </div>
-        <div>
-          <label class="block text-sm text-slate-400 mb-2">كلمة المرور</label>
-          <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
-        </div>
-        <div id="login-error" class="hidden text-red-400 text-sm text-center bg-red-900/20 rounded-lg p-3 border border-red-800/30"></div>
-        <button class="btn btn-primary w-full py-3 mt-2" onclick="doLogin()">🔐 تسجيل الدخول</button>
+      <div>
+        <label class="block text-sm text-slate-400 mb-2">كلمة المرور</label>
+        <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
       </div>
+      <div id="login-error" class="hidden text-red-400 text-sm text-center bg-red-900/20 rounded-lg p-3 border border-red-800/30"></div>
+      <button class="btn btn-primary w-full py-3 mt-2" onclick="doLogin()">🔐 تسجيل الدخول</button>
+    </div>
+    <div class="mt-6 text-center">
+      <a href="/" class="text-slate-500 text-sm hover:text-slate-300 transition">← العودة للموقع</a>
+    </div>
+  </div>
+</div>
 
-      <div class="mt-6 text-center">
-        <a href="/" class="text-slate-500 text-sm hover:text-slate-300 transition">← العودة للموقع</a>
+<!-- لوحة التحكم -->
+<div id="admin-panel" class="hidden">
+
+  <!-- الشريط العلوي -->
+  <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-9 w-auto">
+        <div>
+          <div class="text-base font-black text-cyan-300">لوحة إدارة الأسئلة</div>
+          <div id="header-stats" class="text-xs text-slate-400">جاري التحميل...</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/" class="btn btn-cancel text-sm py-2 px-3">← الموقع</a>
+        <button class="btn btn-logout" onclick="doLogout()">خروج 🚪</button>
       </div>
     </div>
   </div>
 
-  <!-- لوحة التحكم (بعد تسجيل الدخول) -->
-  <div id="admin-panel" class="hidden">
-    <div style="background: linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10">
-      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-10 w-auto">
-          <div>
-            <div class="text-lg font-black text-cyan-300">لوحة إدارة الأسئلة</div>
-            <div class="text-xs text-slate-400">منصة نور التعليمية</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3">
-          <a href="/" class="btn btn-cancel text-sm">← الموقع</a>
-          <button class="btn btn-logout" onclick="doLogout()">تسجيل خروج 🚪</button>
-        </div>
-      </div>
-    </div>
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <div class="flex gap-6" id="main-layout">
 
-    <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <!-- العمود الأيمن: قائمة الدروس -->
+      <div class="w-72 flex-shrink-0">
 
-      <div class="section-card">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-xl font-black text-cyan-300">🔍 اختر الدرس</h2>
-          <span id="total-count" class="text-xs text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">جاري التحميل...</span>
+        <!-- تبديل الصف -->
+        <div class="flex gap-2 mb-5">
+          <button id="tab-first" class="grade-tab active flex-1" onclick="switchGrade('first')">الأول متوسط</button>
+          <button id="tab-second" class="grade-tab flex-1" onclick="switchGrade('second')">الثاني متوسط</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm text-slate-400 mb-2">الصف الدراسي</label>
-            <select id="sel-grade" onchange="onGradeChange()">
-              <option value="">-- اختر الصف --</option>
-              <option value="first">الأول متوسط</option>
-              <option value="second">الثاني متوسط</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm text-slate-400 mb-2">الوحدة</label>
-            <select id="sel-unit" onchange="onUnitChange()" disabled>
-              <option value="">-- اختر الوحدة --</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm text-slate-400 mb-2">الدرس</label>
-            <select id="sel-lesson" onchange="onLessonChange()" disabled>
-              <option value="">-- اختر الدرس --</option>
-            </select>
-          </div>
+
+        <!-- قائمة الوحدات والدروس -->
+        <div id="lessons-tree" class="space-y-4">
+          <div class="text-center text-slate-500 py-8">جاري التحميل...</div>
         </div>
       </div>
 
-      <div id="questions-section" class="hidden">
-        <div class="section-card">
-          <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-black text-cyan-300">📋 الأسئلة المضافة</h2>
-            <span id="q-count" class="badge badge-correct">0 سؤال</span>
-          </div>
-          <div id="questions-list">
-            <p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>
-          </div>
-        </div>
-      </div>
+      <!-- العمود الأيسر: الأسئلة والنموذج -->
+      <div class="flex-1 min-w-0">
 
-      <div id="form-section" class="hidden">
-        <div class="section-card">
-          <h2 id="form-title" class="text-xl font-black text-cyan-300 mb-6">➕ إضافة سؤال جديد</h2>
-          <div class="space-y-5">
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">نص السؤال *</label>
-              <textarea id="f-question" rows="2" placeholder="اكتب نص السؤال هنا..."></textarea>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- حالة انتظار اختيار درس -->
+        <div id="no-lesson-state" class="section-card flex flex-col items-center justify-center py-20 text-center">
+          <div class="text-5xl mb-4">📚</div>
+          <div class="text-slate-300 font-bold text-lg mb-2">اختر درساً من القائمة</div>
+          <div class="text-slate-500 text-sm">انقر على أي درس من القائمة على اليمين لعرض أسئلته وتعديلها</div>
+        </div>
+
+        <!-- قسم الأسئلة -->
+        <div id="questions-panel" class="hidden space-y-5">
+
+          <!-- عنوان الدرس المختار -->
+          <div class="section-card">
+            <div class="flex items-center justify-between">
               <div>
-                <label class="block text-sm text-slate-400 mb-2">الخيار أ *</label>
-                <input id="f-a" type="text" placeholder="الخيار الأول">
+                <div id="selected-lesson-title" class="font-black text-cyan-300 text-lg"></div>
+                <div id="selected-unit-title" class="text-slate-400 text-sm mt-0.5"></div>
+              </div>
+              <span id="q-count" class="count-badge">0 سؤال</span>
+            </div>
+          </div>
+
+          <!-- قائمة الأسئلة -->
+          <div class="section-card">
+            <div id="questions-list">
+              <p class="text-slate-500 text-center py-8">لا توجد أسئلة لهذا الدرس بعد.</p>
+            </div>
+          </div>
+
+          <!-- نموذج إضافة/تعديل -->
+          <div class="section-card">
+            <h2 id="form-title" class="text-lg font-black text-cyan-300 mb-5">➕ إضافة سؤال جديد</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm text-slate-400 mb-2">نص السؤال *</label>
+                <textarea id="f-question" rows="2" placeholder="اكتب نص السؤال هنا..."></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-sm text-slate-400 mb-1">الخيار أ *</label><input id="f-a" type="text" placeholder="الخيار الأول"></div>
+                <div><label class="block text-sm text-slate-400 mb-1">الخيار ب *</label><input id="f-b" type="text" placeholder="الخيار الثاني"></div>
+                <div><label class="block text-sm text-slate-400 mb-1">الخيار ج *</label><input id="f-c" type="text" placeholder="الخيار الثالث"></div>
+                <div><label class="block text-sm text-slate-400 mb-1">الخيار د *</label><input id="f-d" type="text" placeholder="الخيار الرابع"></div>
               </div>
               <div>
-                <label class="block text-sm text-slate-400 mb-2">الخيار ب *</label>
-                <input id="f-b" type="text" placeholder="الخيار الثاني">
+                <label class="block text-sm text-slate-400 mb-2">الإجابة الصحيحة *</label>
+                <select id="f-answer">
+                  <option value="0">أ - الخيار الأول</option>
+                  <option value="1">ب - الخيار الثاني</option>
+                  <option value="2">ج - الخيار الثالث</option>
+                  <option value="3">د - الخيار الرابع</option>
+                </select>
               </div>
+
+              <!-- قسم الصورة -->
               <div>
-                <label class="block text-sm text-slate-400 mb-2">الخيار ج *</label>
-                <input id="f-c" type="text" placeholder="الخيار الثالث">
+                <label class="block text-sm text-slate-400 mb-2">الصورة (اختياري)</label>
+                <div class="flex gap-2 mb-3">
+                  <button type="button" id="img-tab-url" onclick="switchImageTab('url')"
+                    class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">
+                    🔗 رابط URL
+                  </button>
+                  <button type="button" id="img-tab-file" onclick="switchImageTab('file')"
+                    class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10">
+                    📎 رفع ملف
+                  </button>
+                </div>
+                <div id="img-url-section">
+                  <input id="f-image" type="url" placeholder="https://example.com/image.png">
+                </div>
+                <div id="img-file-section" class="hidden">
+                  <label class="flex flex-col items-center justify-center w-full h-24 rounded-xl border-2 border-dashed border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 transition-all" id="file-drop-label">
+                    <span id="file-drop-text" class="text-slate-400 text-sm text-center px-4">
+                      🖼️ اضغط لاختيار صورة أو اسحبها هنا<br>
+                      <span class="text-xs text-slate-500">PNG, JPG, GIF, WebP – حد أقصى 5MB</span>
+                    </span>
+                    <input id="f-image-file" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(this)">
+                  </label>
+                </div>
               </div>
-              <div>
-                <label class="block text-sm text-slate-400 mb-2">الخيار د *</label>
-                <input id="f-d" type="text" placeholder="الخيار الرابع">
+
+              <!-- معاينة الصورة -->
+              <div id="image-preview" class="hidden">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-sm text-slate-400">معاينة الصورة</label>
+                  <button type="button" onclick="clearImage()" class="text-xs text-red-400 hover:text-red-300 transition-colors">🗑️ حذف الصورة</button>
+                </div>
+                <img id="preview-img" src="" alt="معاينة" class="max-h-40 rounded-xl border border-white/10">
               </div>
-            </div>
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الإجابة الصحيحة *</label>
-              <select id="f-answer">
-                <option value="0">أ - الخيار الأول</option>
-                <option value="1">ب - الخيار الثاني</option>
-                <option value="2">ج - الخيار الثالث</option>
-                <option value="3">د - الخيار الرابع</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm text-slate-400 mb-2">الصورة (اختياري)</label>
-              <div class="flex gap-2 mb-3">
-                <button type="button" id="tab-url" onclick="switchImageTab('url')"
-                  class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">
-                  🔗 رابط URL
-                </button>
-                <button type="button" id="tab-file" onclick="switchImageTab('file')"
-                  class="flex-1 py-1.5 rounded-lg text-sm font-medium transition-all bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10">
-                  📎 رفع ملف
-                </button>
+
+              <div class="flex gap-3 pt-1">
+                <button class="btn btn-primary" onclick="saveQuestion()">💾 حفظ السؤال</button>
+                <button id="btn-cancel" class="btn btn-cancel hidden" onclick="cancelEdit()">إلغاء التعديل</button>
               </div>
-              <div id="img-url-section">
-                <input id="f-image" type="url" placeholder="https://example.com/image.png">
-              </div>
-              <div id="img-file-section" class="hidden">
-                <label class="flex flex-col items-center justify-center w-full h-28 rounded-xl border-2 border-dashed border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 transition-all" id="file-drop-label">
-                  <span id="file-drop-text" class="text-slate-400 text-sm text-center px-4">
-                    🖼️ اضغط لاختيار صورة أو اسحبها هنا<br>
-                    <span class="text-xs text-slate-500">PNG, JPG, GIF, WebP</span>
-                  </span>
-                  <input id="f-image-file" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(this)">
-                </label>
-              </div>
-            </div>
-            <div id="image-preview" class="hidden">
-              <div class="flex items-center justify-between mb-2">
-                <label class="block text-sm text-slate-400">معاينة الصورة</label>
-                <button type="button" onclick="clearImage()" class="text-xs text-red-400 hover:text-red-300 transition-colors">🗑️ حذف الصورة</button>
-              </div>
-              <img id="preview-img" src="" alt="معاينة" class="max-h-48 rounded-xl border border-white/10">
-            </div>
-            <div class="flex gap-3 pt-2">
-              <button class="btn btn-primary" onclick="saveQuestion()">💾 حفظ السؤال</button>
-              <button id="btn-cancel" class="btn btn-cancel hidden" onclick="cancelEdit()">إلغاء التعديل</button>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </div>
+</div>
 
-  <div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden"></div>
 
-  <script>
-    const API = '/api';
-    const curriculum = {
-      first: {
-        name: 'الأول متوسط',
-        units: [
-          { title: 'الأعداد والعمليات عليها', lessons: ['القوى والأسس','ترتيب العمليات','الأعداد الصحيحة والقيمة المطلقة','العمليات على الأعداد الصحيحة','الكسور الاعتيادية والعشرية','النسبة والتناسب','النسبة المئوية'] },
-          { title: 'الجبر والدوال', lessons: ['المتغيرات والتعابير الجبرية','الخصائص','المعادلات الجبرية','الدوال','المتتابعات الحسابية'] },
-          { title: 'الهندسة والقياس', lessons: ['الزوايا: العلاقات بين الزوايا','المثلثات: تصنيف المثلثات','الأشكال الرباعية','المحيط والمساحة','القياس (النظام المتري)','الأشكال الثلاثية الأبعاد'] },
-          { title: 'الإحصاء والاحتمالات', lessons: ['مقاييس النزعة المركزية','تمثيل البيانات','الاحتمال: حساب احتمال وقوع حدث بسيط','فضاء العينة'] }
-        ]
-      },
-      second: {
-        name: 'الثاني متوسط',
-        units: [
-          { title: 'الأعداد والعمليات عليها', lessons: ['الأعداد النسبية','القوى والأسس','الجذور التربيعية','الأعداد الحقيقية','التناسب المئوي'] },
-          { title: 'الجبر والدوال', lessons: ['المعادلات والمتباينات','المتباينات الخطية','الدوال الخطية','أنظمة المعادلات الخطية','كثيرات الحدود'] },
-          { title: 'الهندسة والقياس', lessons: ['نظرية فيثاغورس','التحويلات الهندسية','التشابه والتطابق','حجم المنشور والأسطوانة','مساحة سطح المنشور والأسطوانة'] },
-          { title: 'الإحصاء والاحتمالات', lessons: ['المدى والانحراف المعياري','الاحتمالات المركبة','التمثيلات البيانية المتقدمة','العد والتوافيق'] }
-        ]
-      }
-    };
+<script>
+  const API = '/api';
 
-    let currentGrade = '', currentUnit = -1, currentLesson = -1;
-    let editingId = null;
-    let questions = [];
-
-    async function checkAuth() {
-      try {
-        const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
-        const data = await res.json();
-        if (data.isAdmin) {
-          document.getElementById('login-screen').classList.add('hidden');
-          document.getElementById('admin-panel').classList.remove('hidden');
-          autoSelectFirst();
-        } else {
-          document.getElementById('login-screen').classList.remove('hidden');
-          document.getElementById('admin-panel').classList.add('hidden');
-        }
-      } catch(e) {
-        document.getElementById('login-screen').classList.remove('hidden');
-      }
+  const curriculum = {
+    first: {
+      name: 'الأول متوسط',
+      units: [
+        { title: 'الأعداد والعمليات عليها', lessons: ['القوى والأسس','ترتيب العمليات','الأعداد الصحيحة والقيمة المطلقة','العمليات على الأعداد الصحيحة','الكسور الاعتيادية والعشرية','النسبة والتناسب','النسبة المئوية'] },
+        { title: 'الجبر والدوال', lessons: ['المتغيرات والتعابير الجبرية','الخصائص','المعادلات الجبرية','الدوال','المتتابعات الحسابية'] },
+        { title: 'الهندسة والقياس', lessons: ['الزوايا: العلاقات بين الزوايا','المثلثات: تصنيف المثلثات','الأشكال الرباعية','المحيط والمساحة','القياس (النظام المتري)','الأشكال الثلاثية الأبعاد'] },
+        { title: 'الإحصاء والاحتمالات', lessons: ['مقاييس النزعة المركزية','تمثيل البيانات','الاحتمال: حساب احتمال وقوع حدث بسيط','فضاء العينة'] }
+      ]
+    },
+    second: {
+      name: 'الثاني متوسط',
+      units: [
+        { title: 'الأعداد والعمليات عليها', lessons: ['الأعداد النسبية','القوى والأسس','الجذور التربيعية','الأعداد الحقيقية','التناسب المئوي'] },
+        { title: 'الجبر والدوال', lessons: ['المعادلات والمتباينات','المتباينات الخطية','الدوال الخطية','أنظمة المعادلات الخطية','كثيرات الحدود'] },
+        { title: 'الهندسة والقياس', lessons: ['نظرية فيثاغورس','التحويلات الهندسية','التشابه والتطابق','حجم المنشور والأسطوانة','مساحة سطح المنشور والأسطوانة'] },
+        { title: 'الإحصاء والاحتمالات', lessons: ['المدى والانحراف المعياري','الاحتمالات المركبة','التمثيلات البيانية المتقدمة','العد والتوافيق'] }
+      ]
     }
+  };
 
-    async function doLogin() {
-      const username = document.getElementById('login-user').value.trim();
-      const password = document.getElementById('login-pass').value.trim();
-      const errEl = document.getElementById('login-error');
-      errEl.classList.add('hidden');
+  let currentGrade = 'first';
+  let currentUnit = -1;
+  let currentLesson = -1;
+  let editingId = null;
+  let questions = [];
+  let questionCounts = {};
 
-      if (!username || !password) {
-        errEl.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
-        errEl.classList.remove('hidden');
-        return;
-      }
+  // ─── Auth ────────────────────────────────────────────
+  async function checkAuth() {
+    try {
+      const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+      const data = await res.json();
+      if (data.isAdmin) showAdminPanel();
+      else showLoginScreen();
+    } catch(e) { showLoginScreen(); }
+  }
 
-      try {
-        const res = await fetch(`${API}/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ username, password })
-        });
-        const data = await res.json();
-        if (data.success) {
-          document.getElementById('login-screen').classList.add('hidden');
-          document.getElementById('admin-panel').classList.remove('hidden');
-          autoSelectFirst();
-        } else {
-          errEl.textContent = data.error || 'بيانات غير صحيحة';
-          errEl.classList.remove('hidden');
-        }
-      } catch(e) {
-        errEl.textContent = 'خطأ في الاتصال بالخادم';
+  function showLoginScreen() {
+    document.getElementById('login-screen').classList.remove('hidden');
+    document.getElementById('admin-panel').classList.add('hidden');
+  }
+
+  async function showAdminPanel() {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    await loadAllCounts();
+    renderLessonsTree();
+  }
+
+  async function doLogin() {
+    const username = document.getElementById('login-user').value.trim();
+    const password = document.getElementById('login-pass').value.trim();
+    const errEl = document.getElementById('login-error');
+    errEl.classList.add('hidden');
+    if (!username || !password) { errEl.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور'; errEl.classList.remove('hidden'); return; }
+    try {
+      const res = await fetch(`${API}/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body: JSON.stringify({username, password}) });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('login-user').value = '';
+        document.getElementById('login-pass').value = '';
+        showAdminPanel();
+      } else {
+        errEl.textContent = data.error || 'بيانات غير صحيحة';
         errEl.classList.remove('hidden');
       }
-    }
+    } catch(e) { errEl.textContent = 'خطأ في الاتصال بالخادم'; errEl.classList.remove('hidden'); }
+  }
 
-    async function doLogout() {
-      await fetch(`${API}/auth/logout`, { method: 'POST', credentials: 'include' });
-      document.getElementById('admin-panel').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      document.getElementById('login-user').value = '';
-      document.getElementById('login-pass').value = '';
-    }
+  async function doLogout() {
+    await fetch(`${API}/auth/logout`, { method:'POST', credentials:'include' });
+    showLoginScreen();
+  }
 
-    document.getElementById('login-pass').addEventListener('keydown', e => {
-      if (e.key === 'Enter') doLogin();
-    });
+  document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
-    async function autoSelectFirst() {
-      const gradeSel = document.getElementById('sel-grade');
-      gradeSel.value = 'first';
-      onGradeChange();
-      await new Promise(r => setTimeout(r, 50));
-      const unitSel = document.getElementById('sel-unit');
-      unitSel.value = '0';
-      onUnitChange();
-      await new Promise(r => setTimeout(r, 50));
-      const lessonSel = document.getElementById('sel-lesson');
-      lessonSel.value = '0';
-      await onLessonChange();
-      loadTotalCount();
-    }
-
-    async function loadTotalCount() {
-      try {
-        const res = await fetch(`${API}/questions`, { credentials: 'include' });
-        const all = await res.json();
-        const el = document.getElementById('total-count');
-        if (el) el.textContent = `إجمالي الأسئلة في قاعدة البيانات: ${all.length}`;
-      } catch(e) {}
-    }
-
-    function onGradeChange() {
-      const grade = document.getElementById('sel-grade').value;
-      currentGrade = grade;
-      currentUnit = -1; currentLesson = -1;
-      const unitSel = document.getElementById('sel-unit');
-      const lessonSel = document.getElementById('sel-lesson');
-      unitSel.innerHTML = '<option value="">-- اختر الوحدة --</option>';
-      lessonSel.innerHTML = '<option value="">-- اختر الدرس --</option>';
-      lessonSel.disabled = true;
-      document.getElementById('questions-section').classList.add('hidden');
-      document.getElementById('form-section').classList.add('hidden');
-      if (!grade) { unitSel.disabled = true; return; }
-      unitSel.disabled = false;
-      curriculum[grade].units.forEach((u, i) => {
-        const opt = document.createElement('option');
-        opt.value = i; opt.textContent = u.title;
-        unitSel.appendChild(opt);
+  // ─── عدادات الأسئلة ───────────────────────────────────
+  async function loadAllCounts() {
+    try {
+      const res = await fetch(`${API}/questions`, { credentials: 'include', cache: 'no-store' });
+      const all = await res.json();
+      questionCounts = {};
+      let total = 0;
+      all.forEach(q => {
+        const key = `${q.grade_key}_${q.unit_index}_${q.lesson_index}`;
+        questionCounts[key] = (questionCounts[key] || 0) + 1;
+        total++;
       });
-    }
+      document.getElementById('header-stats').textContent = `إجمالي الأسئلة: ${total} سؤال`;
+    } catch(e) {}
+  }
 
-    function onUnitChange() {
-      const idx = document.getElementById('sel-unit').value;
-      currentUnit = idx === '' ? -1 : Number(idx);
-      currentLesson = -1;
-      const lessonSel = document.getElementById('sel-lesson');
-      lessonSel.innerHTML = '<option value="">-- اختر الدرس --</option>';
-      document.getElementById('questions-section').classList.add('hidden');
-      document.getElementById('form-section').classList.add('hidden');
-      if (idx === '') { lessonSel.disabled = true; return; }
-      lessonSel.disabled = false;
-      curriculum[currentGrade].units[currentUnit].lessons.forEach((l, i) => {
-        const opt = document.createElement('option');
-        opt.value = i; opt.textContent = l;
-        lessonSel.appendChild(opt);
+  function getCount(grade, unit, lesson) {
+    return questionCounts[`${grade}_${unit}_${lesson}`] || 0;
+  }
+
+  // ─── شجرة الدروس ─────────────────────────────────────
+  function switchGrade(grade) {
+    currentGrade = grade;
+    currentUnit = -1; currentLesson = -1;
+    document.getElementById('tab-first').classList.toggle('active', grade === 'first');
+    document.getElementById('tab-second').classList.toggle('active', grade === 'second');
+    document.getElementById('questions-panel').classList.add('hidden');
+    document.getElementById('no-lesson-state').classList.remove('hidden');
+    renderLessonsTree();
+  }
+
+  function renderLessonsTree() {
+    const container = document.getElementById('lessons-tree');
+    const units = curriculum[currentGrade].units;
+    container.innerHTML = units.map((unit, ui) => `
+      <div>
+        <div class="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 px-1">
+          الوحدة ${ui + 1}: ${unit.title}
+        </div>
+        <div class="space-y-1.5">
+          ${unit.lessons.map((lesson, li) => {
+            const count = getCount(currentGrade, ui, li);
+            const isActive = currentUnit === ui && currentLesson === li;
+            return `<div class="lesson-card ${isActive ? 'active' : ''}" onclick="selectLesson(${ui}, ${li})">
+              <span class="text-sm font-bold ${isActive ? 'text-cyan-200' : 'text-slate-200'}">${lesson}</span>
+              <span class="count-badge ${count === 0 ? 'zero' : ''}">${count}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ─── اختيار درس ──────────────────────────────────────
+  async function selectLesson(unitIdx, lessonIdx) {
+    currentUnit = unitIdx;
+    currentLesson = lessonIdx;
+
+    const unit = curriculum[currentGrade].units[unitIdx];
+    const lessonName = unit.lessons[lessonIdx];
+
+    document.getElementById('selected-lesson-title').textContent = lessonName;
+    document.getElementById('selected-unit-title').textContent = `الوحدة ${unitIdx + 1}: ${unit.title}`;
+    document.getElementById('no-lesson-state').classList.add('hidden');
+    document.getElementById('questions-panel').classList.remove('hidden');
+
+    cancelEdit();
+    renderLessonsTree();
+    await loadQuestions();
+    document.getElementById('questions-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ─── تحميل وعرض الأسئلة ──────────────────────────────
+  async function loadQuestions() {
+    try {
+      const res = await fetch(`${API}/questions?gradeKey=${currentGrade}&unitIndex=${currentUnit}&lessonIndex=${currentLesson}`, { credentials:'include', cache:'no-store' });
+      questions = await res.json();
+      renderQuestions();
+      const countEl = document.getElementById('q-count');
+      if (countEl) countEl.textContent = `${questions.length} سؤال`;
+    } catch(e) {
+      showToast('❌ خطأ في الاتصال بالخادم', 'error');
+    }
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById('questions-list');
+    if (questions.length === 0) {
+      container.innerHTML = '<p class="text-slate-500 text-center py-8">لا توجد أسئلة لهذا الدرس بعد. أضف أول سؤال!</p>';
+      return;
+    }
+    const opts = ['أ','ب','ج','د'];
+    container.innerHTML = questions.map((q, i) => `
+      <div class="q-card">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex items-start gap-3 flex-1 min-w-0">
+            <span class="bg-cyan-500/20 text-cyan-300 rounded-lg px-2.5 py-0.5 text-sm font-black flex-shrink-0">${i+1}</span>
+            <div class="font-bold text-sm leading-relaxed">${escHtml(q.question_text)}</div>
+          </div>
+          <div class="flex gap-2 flex-shrink-0">
+            <button class="btn btn-edit py-1.5 px-3 text-xs" onclick="startEdit(${q.id})">✏️ تعديل</button>
+            <button class="btn btn-danger py-1.5 px-3 text-xs" onclick="deleteQuestion(${q.id})">🗑️</button>
+          </div>
+        </div>
+        ${q.image_url ? `<div class="mb-3"><img src="${escHtml(q.image_url)}" alt="صورة" class="max-h-32 rounded-lg border border-white/10 object-contain"></div>` : ''}
+        <div class="grid grid-cols-2 gap-2">
+          ${[q.option_a, q.option_b, q.option_c, q.option_d].map((opt, idx) => `
+            <div class="rounded-lg px-3 py-1.5 text-sm ${idx === Number(q.correct_answer) ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold' : 'bg-white/5 text-slate-300'}">
+              ${opts[idx]}) ${escHtml(opt)}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ─── CRUD ─────────────────────────────────────────────
+  function startEdit(id) {
+    const q = questions.find(x => x.id === id);
+    if (!q) return;
+    editingId = id;
+    document.getElementById('f-question').value = q.question_text;
+    document.getElementById('f-a').value = q.option_a;
+    document.getElementById('f-b').value = q.option_b;
+    document.getElementById('f-c').value = q.option_c;
+    document.getElementById('f-d').value = q.option_d;
+    document.getElementById('f-answer').value = q.correct_answer;
+    document.getElementById('f-image').value = q.image_url || '';
+    updateImagePreview(q.image_url || '');
+    switchImageTab('url');
+    document.getElementById('form-title').textContent = '✏️ تعديل السؤال';
+    document.getElementById('btn-cancel').classList.remove('hidden');
+    document.querySelector('.section-card:last-child').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    ['f-question','f-a','f-b','f-c','f-d','f-image'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+    const ans = document.getElementById('f-answer'); if(ans) ans.value = '0';
+    const ft = document.getElementById('form-title'); if(ft) ft.textContent = '➕ إضافة سؤال جديد';
+    const bc = document.getElementById('btn-cancel'); if(bc) bc.classList.add('hidden');
+    clearImage();
+    switchImageTab('url');
+  }
+
+  async function saveQuestion() {
+    const q = document.getElementById('f-question').value.trim();
+    const a = document.getElementById('f-a').value.trim();
+    const b = document.getElementById('f-b').value.trim();
+    const c = document.getElementById('f-c').value.trim();
+    const d = document.getElementById('f-d').value.trim();
+    const ans = Number(document.getElementById('f-answer').value);
+    const img = document.getElementById('f-image').value.trim();
+
+    if (!q || !a || !b || !c || !d) { showToast('⚠️ يرجى ملء جميع الحقول المطلوبة', 'warn'); return; }
+
+    const body = { grade_key: currentGrade, unit_index: currentUnit, lesson_index: currentLesson, question_text: q, option_a: a, option_b: b, option_c: c, option_d: d, correct_answer: ans, image_url: img || null };
+
+    try {
+      const res = await fetch(editingId ? `${API}/questions/${editingId}` : `${API}/questions`, {
+        method: editingId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(body)
       });
-    }
-
-    async function onLessonChange() {
-      const idx = document.getElementById('sel-lesson').value;
-      currentLesson = idx === '' ? -1 : Number(idx);
-      if (idx === '') {
-        document.getElementById('questions-section').classList.add('hidden');
-        document.getElementById('form-section').classList.add('hidden');
-        return;
-      }
-      document.getElementById('questions-section').classList.remove('hidden');
-      document.getElementById('form-section').classList.remove('hidden');
+      if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); showLoginScreen(); return; }
+      if (!res.ok) throw new Error();
+      showToast(editingId ? '✅ تم تعديل السؤال' : '✅ تم إضافة السؤال');
       cancelEdit();
       await loadQuestions();
+      await loadAllCounts();
+      renderLessonsTree();
+    } catch(e) {
+      showToast('❌ حدث خطأ، حاول مرة أخرى', 'error');
     }
+  }
 
-    async function loadQuestions() {
-      try {
-        const res = await fetch(`${API}/questions?gradeKey=${currentGrade}&unitIndex=${currentUnit}&lessonIndex=${currentLesson}`, { credentials: 'include' });
-        questions = await res.json();
-        renderQuestions();
-      } catch(e) {
-        showToast('❌ خطأ في الاتصال بالخادم', 'error');
+  async function deleteQuestion(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
+    try {
+      const res = await fetch(`${API}/questions/${id}`, { method:'DELETE', credentials:'include' });
+      if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); showLoginScreen(); return; }
+      if (!res.ok) throw new Error();
+      showToast('🗑️ تم حذف السؤال');
+      await loadQuestions();
+      await loadAllCounts();
+      renderLessonsTree();
+    } catch(e) {
+      showToast('❌ حدث خطأ في الحذف', 'error');
+    }
+  }
+
+  // ─── الصورة ───────────────────────────────────────────
+  document.getElementById('f-image').addEventListener('input', e => updateImagePreview(e.target.value.trim()));
+
+  function updateImagePreview(url) {
+    const preview = document.getElementById('image-preview');
+    const img = document.getElementById('preview-img');
+    if (url) { img.src = url; preview.classList.remove('hidden'); }
+    else { preview.classList.add('hidden'); }
+  }
+
+  function switchImageTab(tab) {
+    const urlSec  = document.getElementById('img-url-section');
+    const fileSec = document.getElementById('img-file-section');
+    const tabUrl  = document.getElementById('img-tab-url');
+    const tabFile = document.getElementById('img-tab-file');
+    const on  = ['bg-cyan-500/20','text-cyan-300','border-cyan-500/50'];
+    const off = ['bg-white/5','text-slate-400','border-white/10'];
+    if (tab === 'url') {
+      urlSec.classList.remove('hidden'); fileSec.classList.add('hidden');
+      tabUrl.classList.add(...on);   tabUrl.classList.remove(...off);
+      tabFile.classList.add(...off); tabFile.classList.remove(...on);
+    } else {
+      urlSec.classList.add('hidden'); fileSec.classList.remove('hidden');
+      tabFile.classList.add(...on);   tabFile.classList.remove(...off);
+      tabUrl.classList.add(...off);   tabUrl.classList.remove(...on);
+    }
+  }
+
+  function handleFileUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { showToast('⚠️ حجم الصورة كبير جداً (الحد 5MB)', 'warn'); input.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('f-image').value = e.target.result;
+      document.getElementById('file-drop-text').innerHTML = `✅ <span class="text-cyan-300">${file.name}</span><br><span class="text-xs text-slate-500">اضغط لتغيير الصورة</span>`;
+      updateImagePreview(e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearImage() {
+    const fi = document.getElementById('f-image'); if(fi) fi.value = '';
+    const ff = document.getElementById('f-image-file'); if(ff) ff.value = '';
+    const dt = document.getElementById('file-drop-text');
+    if(dt) dt.innerHTML = `🖼️ اضغط لاختيار صورة أو اسحبها هنا<br><span class="text-xs text-slate-500">PNG, JPG, GIF, WebP – حد أقصى 5MB</span>`;
+    const ip = document.getElementById('image-preview'); if(ip) ip.classList.add('hidden');
+  }
+
+  const dropLabel = document.getElementById('file-drop-label');
+  if (dropLabel) {
+    dropLabel.addEventListener('dragover', e => { e.preventDefault(); dropLabel.classList.add('border-cyan-400/60'); });
+    dropLabel.addEventListener('dragleave', () => dropLabel.classList.remove('border-cyan-400/60'));
+    dropLabel.addEventListener('drop', e => {
+      e.preventDefault(); dropLabel.classList.remove('border-cyan-400/60');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const fi = document.getElementById('f-image-file');
+        const dt2 = new DataTransfer(); dt2.items.add(file); fi.files = dt2.files;
+        handleFileUpload(fi);
       }
-    }
+    });
+  }
 
-    function renderQuestions() {
-      const container = document.getElementById('questions-list');
-      document.getElementById('q-count').textContent = `${questions.length} سؤال`;
-      if (questions.length === 0) {
-        container.innerHTML = '<p class="text-slate-500 text-center py-8">لا توجد أسئلة مضافة لهذا الدرس بعد.</p>';
-        return;
-      }
-      const opts = ['أ','ب','ج','د'];
-      container.innerHTML = questions.map((q, i) => `
-        <div class="q-card">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex-1">
-              <span class="text-xs text-cyan-400 font-bold ml-2">سؤال ${i+1}</span>
-              <p class="text-white font-bold text-base mt-1">${escHtml(q.question_text)}</p>
-            </div>
-            <div class="flex gap-2 shrink-0">
-              <button class="btn btn-edit text-sm py-1.5 px-3" onclick="startEdit(${q.id})">✏️ تعديل</button>
-              <button class="btn btn-danger text-sm py-1.5 px-3" onclick="deleteQuestion(${q.id})">🗑️ حذف</button>
-            </div>
-          </div>
-          ${q.image_url ? `<img src="${escHtml(q.image_url)}" alt="صورة السؤال" class="rounded-xl mb-4 max-h-40 border border-white/10">` : ''}
-          <div class="grid grid-cols-2 gap-2">
-            ${[q.option_a, q.option_b, q.option_c, q.option_d].map((op, idx) => `
-              <div class="flex items-center gap-2 rounded-lg p-2 ${Number(q.correct_answer) === idx ? 'bg-emerald-900/30 border border-emerald-500/30' : 'bg-white/5'}">
-                <span class="text-xs font-bold ${Number(q.correct_answer) === idx ? 'text-emerald-400' : 'text-slate-400'}">${opts[idx]}</span>
-                <span class="text-sm ${Number(q.correct_answer) === idx ? 'text-emerald-300' : 'text-slate-300'}">${escHtml(op)}</span>
-                ${Number(q.correct_answer) === idx ? '<span class="text-emerald-400 text-xs mr-auto">✓</span>' : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
+  // ─── Toast ───────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.className = 'toast';
+    el.style.borderColor = type === 'error' ? 'rgba(239,68,68,0.4)' : type === 'warn' ? 'rgba(251,191,36,0.4)' : 'rgba(34,211,238,0.3)';
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+  }
 
-    function startEdit(id) {
-      const q = questions.find(x => x.id === id);
-      if (!q) return;
-      editingId = id;
-      document.getElementById('f-question').value = q.question_text;
-      document.getElementById('f-a').value = q.option_a;
-      document.getElementById('f-b').value = q.option_b;
-      document.getElementById('f-c').value = q.option_c;
-      document.getElementById('f-d').value = q.option_d;
-      document.getElementById('f-answer').value = q.correct_answer;
-      document.getElementById('f-image').value = q.image_url || '';
-      updateImagePreview(q.image_url || '');
-      switchImageTab('url');
-      document.getElementById('form-title').textContent = '✏️ تعديل السؤال';
-      document.getElementById('btn-cancel').classList.remove('hidden');
-      document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
-    }
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
 
-    function cancelEdit() {
-      editingId = null;
-      ['f-question','f-a','f-b','f-c','f-d','f-image'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('f-answer').value = '0';
-      document.getElementById('form-title').textContent = '➕ إضافة سؤال جديد';
-      document.getElementById('btn-cancel').classList.add('hidden');
-      document.getElementById('image-preview').classList.add('hidden');
-      clearImage();
-      switchImageTab('url');
-    }
-
-    async function saveQuestion() {
-      const q = document.getElementById('f-question').value.trim();
-      const a = document.getElementById('f-a').value.trim();
-      const b = document.getElementById('f-b').value.trim();
-      const c = document.getElementById('f-c').value.trim();
-      const d = document.getElementById('f-d').value.trim();
-      const ans = Number(document.getElementById('f-answer').value);
-      const img = document.getElementById('f-image').value.trim();
-
-      if (!q || !a || !b || !c || !d) {
-        showToast('⚠️ يرجى تعبئة جميع الحقول المطلوبة', 'warn');
-        return;
-      }
-
-      const body = {
-        grade_key: currentGrade, unit_index: currentUnit, lesson_index: currentLesson,
-        question_text: q, option_a: a, option_b: b, option_c: c, option_d: d,
-        correct_answer: ans, image_url: img || null
-      };
-
-      try {
-        let res;
-        if (editingId) {
-          res = await fetch(`${API}/questions/${editingId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, credentials: 'include', body: JSON.stringify(body) });
-        } else {
-          res = await fetch(`${API}/questions`, { method: 'POST', headers: {'Content-Type':'application/json'}, credentials: 'include', body: JSON.stringify(body) });
-        }
-        if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); return; }
-        if (!res.ok) throw new Error();
-        showToast(editingId ? '✅ تم تعديل السؤال بنجاح' : '✅ تم إضافة السؤال بنجاح');
-        cancelEdit();
-        await loadQuestions();
-      } catch(e) {
-        showToast('❌ حدث خطأ، حاول مرة أخرى', 'error');
-      }
-    }
-
-    async function deleteQuestion(id) {
-      if (!confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
-      try {
-        const res = await fetch(`${API}/questions/${id}`, { method: 'DELETE', credentials: 'include' });
-        if (res.status === 401) { showToast('❌ انتهت جلستك، أعد تسجيل الدخول', 'error'); return; }
-        if (!res.ok) throw new Error();
-        showToast('🗑️ تم حذف السؤال');
-        await loadQuestions();
-      } catch(e) {
-        showToast('❌ حدث خطأ في الحذف', 'error');
-      }
-    }
-
-    document.getElementById('f-image').addEventListener('input', e => updateImagePreview(e.target.value.trim()));
-
-    function updateImagePreview(url) {
-      const preview = document.getElementById('image-preview');
-      const img = document.getElementById('preview-img');
-      if (url) { img.src = url; preview.classList.remove('hidden'); }
-      else { preview.classList.add('hidden'); }
-    }
-
-    function switchImageTab(tab) {
-      const urlSection = document.getElementById('img-url-section');
-      const fileSection = document.getElementById('img-file-section');
-      const tabUrl = document.getElementById('tab-url');
-      const tabFile = document.getElementById('tab-file');
-      const activeClass = ['bg-cyan-500/20','text-cyan-300','border-cyan-500/50'];
-      const inactiveClass = ['bg-white/5','text-slate-400','border-white/10'];
-      if (tab === 'url') {
-        urlSection.classList.remove('hidden');
-        fileSection.classList.add('hidden');
-        tabUrl.classList.add(...activeClass); tabUrl.classList.remove(...inactiveClass);
-        tabFile.classList.add(...inactiveClass); tabFile.classList.remove(...activeClass);
-      } else {
-        urlSection.classList.add('hidden');
-        fileSection.classList.remove('hidden');
-        tabFile.classList.add(...activeClass); tabFile.classList.remove(...inactiveClass);
-        tabUrl.classList.add(...inactiveClass); tabUrl.classList.remove(...activeClass);
-      }
-    }
-
-    function handleFileUpload(input) {
-      const file = input.files[0];
-      if (!file) return;
-      if (file.size > 5 * 1024 * 1024) {
-        showToast('⚠️ حجم الصورة كبير جداً (الحد الأقصى 5 ميغابايت)', 'warn');
-        input.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result;
-        document.getElementById('f-image').value = dataUrl;
-        document.getElementById('file-drop-text').innerHTML =
-          `✅ تم تحميل: <span class="text-cyan-300">${file.name}</span><br><span class="text-xs text-slate-500">اضغط لتغيير الصورة</span>`;
-        updateImagePreview(dataUrl);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearImage() {
-      document.getElementById('f-image').value = '';
-      document.getElementById('f-image-file').value = '';
-      document.getElementById('file-drop-text').innerHTML =
-        `🖼️ اضغط لاختيار صورة أو اسحبها هنا<br><span class="text-xs text-slate-500">PNG, JPG, GIF, WebP</span>`;
-      document.getElementById('image-preview').classList.add('hidden');
-    }
-
-    // Drag & drop support
-    const dropLabel = document.getElementById('file-drop-label');
-    if (dropLabel) {
-      dropLabel.addEventListener('dragover', e => { e.preventDefault(); dropLabel.classList.add('border-cyan-400/60'); });
-      dropLabel.addEventListener('dragleave', () => dropLabel.classList.remove('border-cyan-400/60'));
-      dropLabel.addEventListener('drop', e => {
-        e.preventDefault();
-        dropLabel.classList.remove('border-cyan-400/60');
-        const file = e.dataTransfer.files[0];
-        if (file && file.type.startsWith('image/')) {
-          const fileInput = document.getElementById('f-image-file');
-          const dt = new DataTransfer();
-          dt.items.add(file);
-          fileInput.files = dt.files;
-          handleFileUpload(fileInput);
-        }
-      });
-    }
-
-    let toastTimer;
-    function showToast(msg, type = 'success') {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast';
-      if (type === 'error') el.style.borderColor = 'rgba(239,68,68,0.4)';
-      else if (type === 'warn') el.style.borderColor = 'rgba(251,191,36,0.4)';
-      else el.style.borderColor = 'rgba(34,211,238,0.3)';
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
-
-    function escHtml(str) {
-      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    checkAuth();
-  </script>
+  checkAuth();
+</script>
 </body>
 </html>
