@@ -16,6 +16,15 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### منصة نور التعليمية (nour-edu)
+- **Type**: Static HTML site served via Vite
+- **Path**: `/` (root)
+- **Description**: Interactive educational platform for middle school math (Grades 1 & 2 intermediate). Features curriculum browsing, lesson content, and interactive quizzes.
+- **Tech**: Plain HTML + Tailwind CSS (CDN) + Lucide icons + vanilla JavaScript
+- **Data**: All curriculum data is embedded in the HTML file (no backend needed)
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
