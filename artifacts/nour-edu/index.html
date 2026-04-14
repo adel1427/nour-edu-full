@@ -2383,6 +2383,11 @@
         },
       };
 
+      // ── تحويل الأرقام الغربية إلى الأرقام الهندية العربية ─────
+      function toArabicDigits(str) {
+        return String(str).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      }
+
       let currentGrade = null;
       let currentUnitIndex = null;
       let currentLeaderboardGrade = "first";
@@ -2616,16 +2621,16 @@
         document.getElementById("progress-fill").style.width = pct + "%";
         const progressDiv = document.getElementById("quiz-progress");
         if (progressDiv) {
-          progressDiv.innerHTML = `السؤال <span id="current-q">${state.currentQuestion + 1}</span> من <span id="total-q">${state.quiz.length}</span>`;
+          progressDiv.innerHTML = `السؤال <span id="current-q">${toArabicDigits(state.currentQuestion + 1)}</span> من <span id="total-q">${toArabicDigits(state.quiz.length)}</span>`;
         }
 
-        let html = `<h3 class="text-xl font-bold mb-4 text-center">${q.q}</h3>`;
+        let html = `<h3 class="text-xl font-bold mb-4 text-center">${toArabicDigits(q.q)}</h3>`;
         if (q.image) {
           html += `<div class="flex justify-center mb-5"><img src="${q.image}" alt="صورة السؤال" class="max-h-48 rounded-xl border border-white/10 object-contain"></div>`;
         }
         html += `<div class="space-y-3">`;
         q.options.forEach((opt, idx) => {
-          html += `<div class="quiz-option rounded-xl p-4 text-center font-medium" onclick="selectAnswer(${idx})" id="opt-${idx}">${opt}</div>`;
+          html += `<div class="quiz-option rounded-xl p-4 text-center font-medium" onclick="selectAnswer(${idx})" id="opt-${idx}">${toArabicDigits(opt)}</div>`;
         });
         html += "</div>";
         container.innerHTML = html;
@@ -2713,8 +2718,8 @@
         <div class="text-center mb-8">
           <div class="text-6xl mb-4">${emoji}</div>
           <h2 class="text-3xl font-black mb-2">النتيجة النهائية</h2>
-          <p class="text-4xl font-bold mb-4" style="color:#7C3AED;">${state.score} / ${state.quiz.length}</p>
-          <p class="text-xl font-bold mb-6" style="color:#EC4899;">${pct}%</p>
+          <p class="text-4xl font-bold mb-4" style="color:#7C3AED;">${toArabicDigits(state.score)} / ${toArabicDigits(state.quiz.length)}</p>
+          <p class="text-xl font-bold mb-6" style="color:#EC4899;">${toArabicDigits(pct)}%</p>
           <p class="text-base" style="color:#64748b;">${pct >= 80 ? "ممتاز! أداء رائع جداً 🌟" : pct >= 50 ? "جيد! واصلي التعلم والمراجعة 📚" : "استمري في المحاولة! أنتِ قادرة 💪"}</p>
         </div>
 
@@ -2724,11 +2729,11 @@
               (answer, idx) => `
             <div class="rounded-xl p-4 border-r-4" style="background:white;border-top:1px solid rgba(0,0,0,0.05);border-bottom:1px solid rgba(0,0,0,0.05);border-left:1px solid rgba(0,0,0,0.05);border-right-color:${answer.isCorrect ? "#10b981" : "#ef4444"};">
               <p class="text-sm font-bold mb-2" style="color:${answer.isCorrect ? "#10b981" : "#ef4444"};">
-                السؤال ${idx + 1}: ${answer.isCorrect ? "✓ صحيح" : "✗ خاطئ"}
+                السؤال ${toArabicDigits(idx + 1)}: ${answer.isCorrect ? "✓ صحيح" : "✗ خاطئ"}
               </p>
-              <p class="text-sm mb-2" style="color:#2D2640;"><strong>السؤال:</strong> ${answer.question}</p>
-              <p class="text-sm mb-1" style="color:#64748b;"><strong>إجابتك:</strong> ${answer.userAnswer}</p>
-              ${!answer.isCorrect ? `<p class="text-sm font-semibold" style="color:#10b981;"><strong>الإجابة الصحيحة:</strong> ${answer.correctAnswer}</p>` : ""}
+              <p class="text-sm mb-2" style="color:#2D2640;"><strong>السؤال:</strong> ${toArabicDigits(answer.question)}</p>
+              <p class="text-sm mb-1" style="color:#64748b;"><strong>إجابتك:</strong> ${toArabicDigits(answer.userAnswer)}</p>
+              ${!answer.isCorrect ? `<p class="text-sm font-semibold" style="color:#10b981;"><strong>الإجابة الصحيحة:</strong> ${toArabicDigits(answer.correctAnswer)}</p>` : ""}
             </div>
           `,
             )
@@ -2812,11 +2817,11 @@
           <div class="text-2xl w-8 text-center flex-shrink-0">${medals[i]}</div>
           <div class="flex-1 min-w-0">
             <div class="font-bold text-sm truncate">${escapeHtml(r.student_name)}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${r.lessons_count} درس مكتمل</div>
+            <div class="text-xs text-slate-400 mt-0.5">${toArabicDigits(r.lessons_count)} درس مكتمل</div>
           </div>
           <div class="text-left flex-shrink-0">
-            <div class="font-black text-lg" style="color:#7C3AED;">${r.pct}%</div>
-            <div class="text-xs" style="color:#94a3b8;">${r.total_score} / ${r.total_possible}</div>
+            <div class="font-black text-lg" style="color:#7C3AED;">${toArabicDigits(r.pct)}%</div>
+            <div class="text-xs" style="color:#94a3b8;">${toArabicDigits(r.total_score)} / ${toArabicDigits(r.total_possible)}</div>
           </div>
         </div>
       `,
