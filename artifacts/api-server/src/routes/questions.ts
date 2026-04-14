@@ -68,9 +68,14 @@ router.post("/questions", requireAdmin, async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO questions (grade_key, unit_index, lesson_index, question_text, option_a, option_b, option_c, option_d, correct_answer, image_url)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+       ON CONFLICT (grade_key, unit_index, lesson_index, question_text) DO NOTHING
+       RETURNING *`,
       [grade_key, unit_index, lesson_index, question_text, option_a, option_b, option_c, option_d, correct_answer, image_url || null]
     );
+    if (result.rows.length === 0) {
+      return res.status(409).json({ error: "السؤال موجود مسبقاً في هذا الدرس" });
+    }
     res.status(201).json(result.rows[0]);
   } catch (err) {
     res.status(500).json({ error: "Database error" });
@@ -113,6 +118,7 @@ router.post("/questions/bulk", requireAdmin, async (req, res) => {
       return res.status(400).json({ error: "Missing required fields" });
     }
     let inserted = 0;
+    let skipped = 0;
     const errors: { row: number; error: string }[] = [];
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
@@ -121,17 +127,19 @@ router.post("/questions/bulk", requireAdmin, async (req, res) => {
         continue;
       }
       try {
-        await pool.query(
+        const r = await pool.query(
           `INSERT INTO questions (grade_key, unit_index, lesson_index, question_text, option_a, option_b, option_c, option_d, correct_answer)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+           ON CONFLICT (grade_key, unit_index, lesson_index, question_text) DO NOTHING`,
           [grade_key, Number(unit_index), Number(lesson_index), q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, Number(q.correct_answer)]
         );
-        inserted++;
+        if (r.rowCount && r.rowCount > 0) inserted++;
+        else skipped++;
       } catch (err) {
         errors.push({ row: i + 2, error: String(err) });
       }
     }
-    res.json({ inserted, errors });
+    res.json({ inserted, skipped, errors });
   } catch (err) {
     res.status(500).json({ error: "Database error" });
   }
