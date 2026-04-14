@@ -2385,7 +2385,10 @@
 
       // ── تحويل الأرقام الغربية إلى الأرقام الهندية العربية ─────
       function toArabicDigits(str) {
-        return String(str).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        const supMap = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','⁶':'٦','⁷':'٧','⁸':'٨','⁹':'٩'};
+        return String(str)
+          .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => `<sup>${supMap[d]}</sup>`)
+          .replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
       }
 
       let currentGrade = null;
