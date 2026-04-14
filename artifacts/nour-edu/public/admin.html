@@ -269,6 +269,27 @@
         font-family: "Cairo", sans-serif;
         transition: all 0.18s;
       }
+      .grade-icon-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        cursor: pointer;
+        font-family: "Cairo", sans-serif;
+        transition: all 0.18s;
+        min-width: 90px;
+        text-align: center;
+        user-select: none;
+      }
+      .grade-icon-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      }
+      .grade-icon-btn:active { transform: translateY(0); }
     </style>
   </head>
   <body>
@@ -396,90 +417,90 @@
           </button>
         </div>
 
-        <!-- ── تصدير / استيراد كامل المرحلة ── -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <!-- ── تصدير / استيراد كامل المرحلة (أيقونات مدمجة) ── -->
+        <div class="card mb-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-base">📦</span>
+            <span class="text-xs font-black" style="color:#7c3aed;">تصدير / استيراد جميع أسئلة المرحلة دفعة واحدة</span>
+          </div>
+          <div class="flex flex-wrap gap-3">
 
-          <!-- 📘 الأول متوسط -->
-          <div class="card">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="text-5xl leading-none">📘</div>
-              <div>
-                <div class="font-black text-base" style="color:#2d2640;">الأول متوسط</div>
-                <div class="text-xs mt-0.5" style="color:#94a3b8;">تصدير / استيراد جميع أسئلة المرحلة دفعة واحدة</div>
-              </div>
-            </div>
-            <div class="space-y-2">
-              <button class="grade-dl-btn w-full justify-center"
-                style="background:rgba(99,102,241,0.07);color:#6366f1;border-color:rgba(99,102,241,0.25);"
-                onclick="downloadGradeTemplate('first')">
-                📥 تحميل جميع أسئلة الأول متوسط
-              </button>
-              <label class="xl-drop flex flex-col items-center py-5 px-3 text-center"
-                id="g-drop-first" style="border-color:rgba(99,102,241,0.3);background:rgba(99,102,241,0.02);">
-                <div id="g-drop-icon-first" class="text-3xl mb-1">📊</div>
-                <div id="g-drop-text-first" class="text-xs font-bold" style="color:#6366f1;">
-                  اسحبي أو اضغطي لرفع ملف الأول متوسط
-                </div>
-                <div class="text-xs mt-0.5" style="color:#94a3b8;">.xlsx أو .xls</div>
-                <input type="file" accept=".xlsx,.xls" class="hidden"
-                  id="g-file-first" onchange="onGradeExcelFile('first',this)">
-              </label>
-              <div id="g-preview-first" class="hidden space-y-2">
-                <div id="g-info-first" class="text-sm font-bold" style="color:#2d2640;"></div>
-                <div class="flex gap-2">
-                  <button class="btn btn-primary py-2 px-4 text-sm flex-1"
-                    onclick="confirmGradeImport('first')"
-                    style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">
-                    ✅ استيراد للأول متوسط
-                  </button>
-                  <button class="btn btn-cancel py-2 px-3 text-sm"
-                    onclick="clearGradeExcel('first')">إلغاء</button>
-                </div>
-              </div>
-              <div id="g-result-first" class="hidden rounded-xl p-3 text-sm font-bold"></div>
-            </div>
+            <!-- 📘 تصدير الأول متوسط -->
+            <button onclick="downloadGradeTemplate('first')" class="grade-icon-btn"
+              style="background:rgba(99,102,241,0.07);border:1.5px solid rgba(99,102,241,0.25);color:#4f46e5;">
+              <div class="text-3xl">📘</div>
+              <div class="text-xs font-black mt-1">📥 تصدير</div>
+              <div class="text-xs" style="color:#94a3b8;">الأول متوسط</div>
+            </button>
+
+            <!-- 📘 استيراد الأول متوسط -->
+            <label class="grade-icon-btn"
+              style="background:rgba(99,102,241,0.05);border:1.5px dashed rgba(99,102,241,0.4);color:#4f46e5;">
+              <div class="text-3xl">📘</div>
+              <div class="text-xs font-black mt-1">📤 استيراد</div>
+              <div class="text-xs" style="color:#94a3b8;">الأول متوسط</div>
+              <input type="file" accept=".xlsx,.xls" class="hidden"
+                id="g-file-first" onchange="onGradeExcelFile('first',this)">
+            </label>
+
+            <!-- فاصل -->
+            <div class="w-px self-stretch" style="background:#f1f5f9;"></div>
+
+            <!-- 📗 تصدير الثاني متوسط -->
+            <button onclick="downloadGradeTemplate('second')" class="grade-icon-btn"
+              style="background:rgba(16,185,129,0.07);border:1.5px solid rgba(16,185,129,0.25);color:#059669;">
+              <div class="text-3xl">📗</div>
+              <div class="text-xs font-black mt-1">📥 تصدير</div>
+              <div class="text-xs" style="color:#94a3b8;">الثاني متوسط</div>
+            </button>
+
+            <!-- 📗 استيراد الثاني متوسط -->
+            <label class="grade-icon-btn"
+              style="background:rgba(16,185,129,0.05);border:1.5px dashed rgba(16,185,129,0.4);color:#059669;">
+              <div class="text-3xl">📗</div>
+              <div class="text-xs font-black mt-1">📤 استيراد</div>
+              <div class="text-xs" style="color:#94a3b8;">الثاني متوسط</div>
+              <input type="file" accept=".xlsx,.xls" class="hidden"
+                id="g-file-second" onchange="onGradeExcelFile('second',this)">
+            </label>
+
           </div>
 
-          <!-- 📗 الثاني متوسط -->
-          <div class="card">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="text-5xl leading-none">📗</div>
-              <div>
-                <div class="font-black text-base" style="color:#2d2640;">الثاني متوسط</div>
-                <div class="text-xs mt-0.5" style="color:#94a3b8;">تصدير / استيراد جميع أسئلة المرحلة دفعة واحدة</div>
-              </div>
+          <!-- نتائج الأول متوسط -->
+          <div id="g-preview-first" class="hidden mt-4 pt-3 space-y-2" style="border-top:1px solid #f1f5f9;">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📘</span>
+              <div id="g-info-first" class="text-sm font-bold" style="color:#2d2640;"></div>
             </div>
-            <div class="space-y-2">
-              <button class="grade-dl-btn w-full justify-center"
-                style="background:rgba(16,185,129,0.07);color:#059669;border-color:rgba(16,185,129,0.25);"
-                onclick="downloadGradeTemplate('second')">
-                📥 تحميل جميع أسئلة الثاني متوسط
+            <div class="flex gap-2">
+              <button class="btn btn-primary py-2 px-4 text-sm flex-1"
+                onclick="confirmGradeImport('first')"
+                style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">
+                ✅ استيراد للأول متوسط
               </button>
-              <label class="xl-drop flex flex-col items-center py-5 px-3 text-center"
-                id="g-drop-second" style="border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.02);">
-                <div id="g-drop-icon-second" class="text-3xl mb-1">📊</div>
-                <div id="g-drop-text-second" class="text-xs font-bold" style="color:#059669;">
-                  اسحبي أو اضغطي لرفع ملف الثاني متوسط
-                </div>
-                <div class="text-xs mt-0.5" style="color:#94a3b8;">.xlsx أو .xls</div>
-                <input type="file" accept=".xlsx,.xls" class="hidden"
-                  id="g-file-second" onchange="onGradeExcelFile('second',this)">
-              </label>
-              <div id="g-preview-second" class="hidden space-y-2">
-                <div id="g-info-second" class="text-sm font-bold" style="color:#2d2640;"></div>
-                <div class="flex gap-2">
-                  <button class="btn btn-primary py-2 px-4 text-sm flex-1"
-                    onclick="confirmGradeImport('second')"
-                    style="background:linear-gradient(135deg,#059669,#10b981);">
-                    ✅ استيراد للثاني متوسط
-                  </button>
-                  <button class="btn btn-cancel py-2 px-3 text-sm"
-                    onclick="clearGradeExcel('second')">إلغاء</button>
-                </div>
-              </div>
-              <div id="g-result-second" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+              <button class="btn btn-cancel py-2 px-3 text-sm"
+                onclick="clearGradeExcel('first')">إلغاء</button>
             </div>
           </div>
+          <div id="g-result-first" class="hidden rounded-xl p-3 text-sm font-bold mt-2"></div>
+
+          <!-- نتائج الثاني متوسط -->
+          <div id="g-preview-second" class="hidden mt-4 pt-3 space-y-2" style="border-top:1px solid #f1f5f9;">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📗</span>
+              <div id="g-info-second" class="text-sm font-bold" style="color:#2d2640;"></div>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary py-2 px-4 text-sm flex-1"
+                onclick="confirmGradeImport('second')"
+                style="background:linear-gradient(135deg,#059669,#10b981);">
+                ✅ استيراد للثاني متوسط
+              </button>
+              <button class="btn btn-cancel py-2 px-3 text-sm"
+                onclick="clearGradeExcel('second')">إلغاء</button>
+            </div>
+          </div>
+          <div id="g-result-second" class="hidden rounded-xl p-3 text-sm font-bold mt-2"></div>
 
         </div>
 
@@ -1733,8 +1754,7 @@
             const unitCount = new Set(parsed.map(r => `${r.unit_index}|${r.lesson_index}`)).size;
             document.getElementById(`g-info-${g}`).textContent = `✅ ${parsed.length} سؤال في ${unitCount} درس — جاهز للاستيراد`;
             document.getElementById(`g-preview-${g}`).classList.remove("hidden");
-            document.getElementById(`g-drop-icon-${g}`).textContent = "✅";
-            document.getElementById(`g-drop-text-${g}`).textContent = `${parsed.length} سؤال جاهز`;
+            // (لا عناصر drop icon/text في التصميم الجديد)
           } catch { showToast("❌ تعذّر قراءة الملف", "error"); }
         };
         reader.readAsArrayBuffer(file);
@@ -1746,9 +1766,6 @@
         if (fi) fi.value = "";
         document.getElementById(`g-preview-${g}`).classList.add("hidden");
         document.getElementById(`g-result-${g}`).classList.add("hidden");
-        document.getElementById(`g-drop-icon-${g}`).textContent = "📊";
-        document.getElementById(`g-drop-text-${g}`).textContent =
-          `اسحبي أو اضغطي لرفع ملف ال${g === "first" ? "أول" : "ثاني"} متوسط`;
       }
 
       async function confirmGradeImport(g) {
@@ -1793,23 +1810,6 @@
         if (selU >= 0 && selL >= 0) await loadQ();
         showToast(`✅ أُضيف ${totalInserted} سؤال${totalSkipped > 0 ? ` (${totalSkipped} مكرر تجاهلناه)` : ""}`);
       }
-
-      // Drag & Drop لبطاقتي المرحلة
-      // label يحتوي input → لا داعي لـ .click() يدوي
-      ["first","second"].forEach(g => {
-        const lbl = document.getElementById(`g-drop-${g}`);
-        lbl.addEventListener("dragover",  (e) => { e.preventDefault(); lbl.classList.add("drag-over"); });
-        lbl.addEventListener("dragleave", ()  => lbl.classList.remove("drag-over"));
-        lbl.addEventListener("drop", (e) => {
-          e.preventDefault(); lbl.classList.remove("drag-over");
-          const f = e.dataTransfer.files[0];
-          if (f) {
-            const inp = document.getElementById(`g-file-${g}`);
-            const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files;
-            onGradeExcelFile(g, inp);
-          }
-        });
-      });
 
       checkAuth();
     </script>
