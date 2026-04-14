@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>منصة التعليمية</title>
+    <title>منصة نور التعليمية</title>
+    <meta name="description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="منصة نور التعليمية" />
+    <meta property="og:description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="منصة نور التعليمية" />
+    <meta name="twitter:description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
     <link
@@ -154,33 +161,60 @@
 
       /* ── زر "اكتشفي الدروس" المميز ── */
       @keyframes pulse-ring {
-        0%   { transform: scale(1);   opacity: 0.6; }
-        70%  { transform: scale(1.55); opacity: 0; }
-        100% { transform: scale(1.55); opacity: 0; }
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        70% {
+          transform: scale(1.55);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.55);
+          opacity: 0;
+        }
       }
       @keyframes shimmer {
-        0%   { left: -80%; }
-        100% { left: 130%; }
+        0% {
+          left: -80%;
+        }
+        100% {
+          left: 130%;
+        }
       }
       @keyframes rocket-bounce {
-        0%, 100% { transform: translateX(0)   rotate(-15deg); }
-        50%       { transform: translateX(5px) rotate(-15deg); }
+        0%,
+        100% {
+          transform: translateX(0) rotate(-15deg);
+        }
+        50% {
+          transform: translateX(5px) rotate(-15deg);
+        }
       }
       .hero-cta {
         position: relative;
         overflow: hidden;
-        background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #ec4899 100%);
-        box-shadow: 0 6px 32px rgba(124, 58, 237, 0.55),
-                    0 2px 8px rgba(0,0,0,0.12);
+        background: linear-gradient(
+          135deg,
+          #6d28d9 0%,
+          #9333ea 45%,
+          #ec4899 100%
+        );
+        box-shadow:
+          0 6px 32px rgba(124, 58, 237, 0.55),
+          0 2px 8px rgba(0, 0, 0, 0.12);
         min-height: 60px;
         font-size: 1.2rem;
         letter-spacing: 0.02em;
-        border: 2px solid rgba(255,255,255,0.25);
-        transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          filter 0.25s ease;
       }
       /* حلقة نبضية خلف الزر */
       .hero-cta::before {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
@@ -190,20 +224,26 @@
       }
       /* وميض لامع يمر على الزر */
       .hero-cta::after {
-        content: '';
+        content: "";
         position: absolute;
         top: -50%;
         left: -80%;
         width: 55%;
         height: 200%;
-        background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+        background: linear-gradient(
+          105deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.35) 50%,
+          transparent 70%
+        );
         animation: shimmer 2.8s ease-in-out infinite;
         pointer-events: none;
       }
       .hero-cta:hover {
         transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 12px 48px rgba(124, 58, 237, 0.7),
-                    0 4px 12px rgba(0,0,0,0.15);
+        box-shadow:
+          0 12px 48px rgba(124, 58, 237, 0.7),
+          0 4px 12px rgba(0, 0, 0, 0.15);
         filter: brightness(1.08);
       }
       .hero-cta:active {
@@ -408,7 +448,7 @@
             />
           </div>
           <h1 class="text-base font-black" style="color: #7c3aed">
-            منصة التعليمية
+            منصة الثانية والستون التعليمية
           </h1>
           <div
             class="w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden flex-shrink-0"
@@ -2453,10 +2493,21 @@
 
       // ── تحويل الأرقام الغربية إلى الأرقام الهندية العربية ─────
       function toArabicDigits(str) {
-        const supMap = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','⁶':'٦','⁷':'٧','⁸':'٨','⁹':'٩'};
+        const supMap = {
+          "⁰": "٠",
+          "¹": "١",
+          "²": "٢",
+          "³": "٣",
+          "⁴": "٤",
+          "⁵": "٥",
+          "⁶": "٦",
+          "⁷": "٧",
+          "⁸": "٨",
+          "⁹": "٩",
+        };
         return String(str)
-          .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => `<sup>${supMap[d]}</sup>`)
-          .replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+          .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => `<sup>${supMap[d]}</sup>`)
+          .replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
       }
 
       let currentGrade = null;
