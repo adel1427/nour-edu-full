@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <meta charset="UTF-٨" />
-    <meta name="viewport" content="width=device-width, initial-scale=١.٠" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>منصة التعليمية</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
@@ -16,392 +16,392 @@
       }
       html,
       body {
-        height: ١٠٠%;
-        margin: ٠;
+        height: 100%;
+        margin: 0;
       }
       body {
         font-family: "Cairo", sans-serif;
         -webkit-tap-highlight-color: transparent;
-        background: #fffbf٧;
-        color: #٢d٢٦٤٠;
+        background: #fffbf7;
+        color: #2d2640;
       }
 
       :root {
-        --spacing: ١٦px;
+        --spacing: 16px;
       }
-      @media (min-width: ٦٤٠px) {
+      @media (min-width: 640px) {
         :root {
-          --spacing: ٢٤px;
+          --spacing: 24px;
         }
       }
 
       .hero-pattern {
-        background: linear-gradient(١٣٥deg, #٧c٣aed ٠%, #ec٤٨٩٩ ١٠٠%);
+        background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
         position: relative;
         overflow: hidden;
-        border-radius: ٠ ٠ ٤٠px ٤٠px;
+        border-radius: 0 0 40px 40px;
       }
       .hero-pattern::before {
         content: "";
         position: absolute;
-        inset: ٠;
+        inset: 0;
         background:
           radial-gradient(
-            circle at ٨٥% ١٥%,
-            rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.١٨) ٠%,
-            transparent ٥٠%
+            circle at 85% 15%,
+            rgba(255, 255, 255, 0.18) 0%,
+            transparent 50%
           ),
           radial-gradient(
-            circle at ١٠% ٨٥%,
-            rgba(٢٣٦, ٧٢, ١٥٣, ٠.٣٥) ٠%,
-            transparent ٥٠%
+            circle at 10% 85%,
+            rgba(236, 72, 153, 0.35) 0%,
+            transparent 50%
           );
         pointer-events: none;
       }
 
-      .grade-card-١ {
+      .grade-card-1 {
         cursor: pointer;
-        background: linear-gradient(١٣٥deg, #ff٩a٩e ٠%, #fecfef ١٠٠%);
-        border: ١px solid rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٦);
-        box-shadow: ٠ ١٢px ٢٤px -٨px rgba(٢٥٥, ١٥٤, ١٥٨, ٠.٥);
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 12px 24px -8px rgba(255, 154, 158, 0.5);
         transition:
-          transform ٠.٢٥s ease,
-          box-shadow ٠.٢٥s ease;
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
         position: relative;
         overflow: hidden;
       }
-      .grade-card-١:hover {
-        transform: translateY(-٤px);
-        box-shadow: ٠ ١٨px ٣٢px -٨px rgba(٢٥٥, ١٥٤, ١٥٨, ٠.٦);
+      .grade-card-1:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 32px -8px rgba(255, 154, 158, 0.6);
       }
-      .grade-card-١:active {
-        transform: scale(٠.٩٧);
+      .grade-card-1:active {
+        transform: scale(0.97);
       }
 
-      .grade-card-٢ {
+      .grade-card-2 {
         cursor: pointer;
-        background: linear-gradient(١٣٥deg, #a١c٤fd ٠%, #c٢e٩fb ١٠٠%);
-        border: ١px solid rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٦);
-        box-shadow: ٠ ١٢px ٢٤px -٨px rgba(١٦١, ١٩٦, ٢٥٣, ٠.٥);
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 12px 24px -8px rgba(161, 196, 253, 0.5);
         transition:
-          transform ٠.٢٥s ease,
-          box-shadow ٠.٢٥s ease;
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
         position: relative;
         overflow: hidden;
       }
-      .grade-card-٢:hover {
-        transform: translateY(-٤px);
-        box-shadow: ٠ ١٨px ٣٢px -٨px rgba(١٦١, ١٩٦, ٢٥٣, ٠.٦);
+      .grade-card-2:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 32px -8px rgba(161, 196, 253, 0.6);
       }
-      .grade-card-٢:active {
-        transform: scale(٠.٩٧);
+      .grade-card-2:active {
+        transform: scale(0.97);
       }
 
       .subject-card {
         cursor: pointer;
-        transition: transform ٠.٢٥s ease;
+        transition: transform 0.25s ease;
       }
       .subject-card:hover {
-        transform: translateY(-٤px);
+        transform: translateY(-4px);
       }
       .subject-card:active {
-        transform: scale(٠.٩٧);
+        transform: scale(0.97);
       }
 
       .unit-card {
         cursor: pointer;
         transition:
-          transform ٠.٢٥s ease,
-          box-shadow ٠.٢٥s ease;
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
         background: white;
-        border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١);
-        box-shadow: ٠ ٢px ١٢px rgba(٠, ٠, ٠, ٠.٠٦);
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
       }
       .unit-card:hover {
-        transform: translateY(-٣px);
-        box-shadow: ٠ ٨px ٢٤px rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٥);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
       }
       .unit-card:active {
-        transform: scale(٠.٩٧);
+        transform: scale(0.97);
       }
 
       .lesson-card {
         cursor: pointer;
-        transition: all ٠.٢s ease;
+        transition: all 0.2s ease;
         background: white;
-        border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٨);
-        box-shadow: ٠ ٢px ٨px rgba(٠, ٠, ٠, ٠.٠٤);
+        border: 1px solid rgba(124, 58, 237, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       }
       .lesson-card:hover {
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٤);
-        transform: translateX(٤px);
-        border-color: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٢);
+        background: rgba(124, 58, 237, 0.04);
+        transform: translateX(4px);
+        border-color: rgba(124, 58, 237, 0.2);
       }
       .lesson-card:active {
-        transform: scale(٠.٩٧);
+        transform: scale(0.97);
       }
 
       .glow-btn {
-        transition: all ٠.٣s ease;
-        background: linear-gradient(١٣٥deg, #٧c٣aed, #ec٤٨٩٩);
-        box-shadow: ٠ ٤px ٢٠px rgba(١٢٤, ٥٨, ٢٣٧, ٠.٣);
-        min-height: ٥٢px;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #7c3aed, #ec4899);
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+        min-height: 52px;
       }
       .glow-btn:hover {
-        box-shadow: ٠ ٦px ٣٠px rgba(١٢٤, ٥٨, ٢٣٧, ٠.٥);
-        transform: translateY(-٢px);
+        box-shadow: 0 6px 30px rgba(124, 58, 237, 0.5);
+        transform: translateY(-2px);
       }
 
       .back-btn {
         cursor: pointer;
-        transition: all ٠.٢s ease;
-        color: #٦٤٧٤٨b;
-        min-height: ٤٤px;
-        padding: ٨px ١٢px;
-        border-radius: ١٠px;
+        transition: all 0.2s ease;
+        color: #64748b;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 10px;
       }
       .back-btn:hover {
-        color: #٧c٣aed;
+        color: #7c3aed;
       }
       .back-btn:active {
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٦);
+        background: rgba(124, 58, 237, 0.06);
       }
 
       .fade-in {
-        animation: fadeIn ٠.٤s ease forwards;
+        animation: fadeIn 0.4s ease forwards;
       }
       @keyframes fadeIn {
         from {
-          opacity: ٠;
-          transform: translateY(١٦px);
+          opacity: 0;
+          transform: translateY(16px);
         }
         to {
-          opacity: ١;
-          transform: translateY(٠);
+          opacity: 1;
+          transform: translateY(0);
         }
       }
 
       .quiz-option {
         cursor: pointer;
-        transition: all ٠.٢s ease;
-        border: ٢px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٢);
+        transition: all 0.2s ease;
+        border: 2px solid rgba(124, 58, 237, 0.12);
         background: white;
-        color: #٢d٢٦٤٠;
-        min-height: ٥٢px;
+        color: #2d2640;
+        min-height: 52px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: ١٤px ١٦px;
-        font-size: ١rem;
-        line-height: ١.٤;
+        padding: 14px 16px;
+        font-size: 1rem;
+        line-height: 1.4;
       }
-      @media (min-width: ٦٤٠px) {
+      @media (min-width: 640px) {
         .quiz-option {
-          min-height: ٥٦px;
-          padding: ١٤px ٢٠px;
-          font-size: ١.٠٥rem;
+          min-height: 56px;
+          padding: 14px 20px;
+          font-size: 1.05rem;
         }
       }
       .quiz-option:hover {
-        border-color: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٤);
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٦);
+        border-color: rgba(124, 58, 237, 0.4);
+        background: rgba(124, 58, 237, 0.06);
       }
       .quiz-option.selected {
-        border-color: #٧c٣aed;
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٢);
+        border-color: #7c3aed;
+        background: rgba(124, 58, 237, 0.12);
       }
       .quiz-option.correct {
-        border-color: #١٠b٩٨١;
-        background: rgba(١٦, ١٨٥, ١٢٩, ٠.١);
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
       }
       .quiz-option.wrong {
-        border-color: #ef٤٤٤٤;
-        background: rgba(٢٣٩, ٦٨, ٦٨, ٠.٠٨);
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.08);
       }
 
       .progress-ring {
-        transition: stroke-dashoffset ٠.٦s ease;
+        transition: stroke-dashoffset 0.6s ease;
       }
 
       .icon-button svg {
-        width: ٣٢px;
-        height: ٣٢px;
-        stroke-width: ٢;
+        width: 32px;
+        height: 32px;
+        stroke-width: 2;
       }
 
       .lb-on {
-        background: linear-gradient(١٣٥deg, #٧c٣aed, #ec٤٨٩٩);
+        background: linear-gradient(135deg, #7c3aed, #ec4899);
         color: white;
       }
       .lb-off {
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٦);
-        color: #٩٤a٣b٨;
-        border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٥);
+        background: rgba(124, 58, 237, 0.06);
+        color: #94a3b8;
+        border: 1px solid rgba(124, 58, 237, 0.15);
       }
       .lb-off:hover {
-        background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٢);
-        color: #٧c٣aed;
+        background: rgba(124, 58, 237, 0.12);
+        color: #7c3aed;
       }
 
       .lb-card {
         background: white;
-        border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٨);
-        border-radius: ١٤px;
-        padding: ١٤px ١٨px;
+        border: 1px solid rgba(124, 58, 237, 0.08);
+        border-radius: 14px;
+        padding: 14px 18px;
         display: flex;
         align-items: center;
-        gap: ١٤px;
-        box-shadow: ٠ ٢px ٨px rgba(٠, ٠, ٠, ٠.٠٤);
+        gap: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       }
-      .lb-rank-١ {
-        border-color: rgba(٢٥١, ١٩١, ٣٦, ٠.٤٥);
-        background: rgba(٢٥٤, ٢٤٩, ١٩٥, ٠.٥);
+      .lb-rank-1 {
+        border-color: rgba(251, 191, 36, 0.45);
+        background: rgba(254, 249, 195, 0.5);
       }
-      .lb-rank-٢ {
-        border-color: rgba(١٤٨, ١٦٣, ١٨٤, ٠.٣);
+      .lb-rank-2 {
+        border-color: rgba(148, 163, 184, 0.3);
         background: white;
       }
-      .lb-rank-٣ {
-        border-color: rgba(٢٠٥, ١٢٧, ٥٠, ٠.٣٥);
-        background: rgba(٢٥٥, ٢٣٧, ٢١٣, ٠.٤);
+      .lb-rank-3 {
+        border-color: rgba(205, 127, 50, 0.35);
+        background: rgba(255, 237, 213, 0.4);
       }
 
       #name-modal input:focus {
-        border-color: #٧c٣aed;
+        border-color: #7c3aed;
       }
 
-      @media (max-width: ٦٣٩px) {
+      @media (max-width: 639px) {
         .quiz-results-scroll {
-          max-height: ٤٥vh !important;
+          max-height: 45vh !important;
         }
         .lb-card {
-          padding: ١٢px ١٤px;
-          gap: ١٠px;
+          padding: 12px 14px;
+          gap: 10px;
         }
       }
 
-      @media (max-width: ٣٥٩px) {
+      @media (max-width: 359px) {
         #subjects-grid {
-          grid-template-columns: ١fr !important;
+          grid-template-columns: 1fr !important;
         }
       }
 
       nav {
-        padding-top: max(١٢px, env(safe-area-inset-top));
+        padding-top: max(12px, env(safe-area-inset-top));
       }
       #app-wrapper {
-        padding-bottom: max(٨٨px, calc(env(safe-area-inset-bottom) + ٨٨px));
+        padding-bottom: max(88px, calc(env(safe-area-inset-bottom) + 88px));
         scroll-behavior: smooth;
       }
 
-      @media (max-width: ٤٧٩px) {
+      @media (max-width: 479px) {
         #lb-tab-first,
         #lb-tab-second {
-          flex: ١;
+          flex: 1;
           text-align: center;
         }
       }
 
       .glass-bottom-nav {
-        background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٩٤);
-        backdrop-filter: blur(٢٠px);
-        -webkit-backdrop-filter: blur(٢٠px);
-        border-top: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١);
-        box-shadow: ٠ -٤px ٢٤px rgba(٠, ٠, ٠, ٠.٠٧);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(124, 58, 237, 0.1);
+        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.07);
       }
 
       .quiz-content-card {
         background: white;
-        border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١);
-        box-shadow: ٠ ٤px ٢٤px rgba(٠, ٠, ٠, ٠.٠٦);
+        border: 1px solid rgba(124, 58, 237, 0.1);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
       }
     </style>
   </head>
-  <body class="h-full" style="background: #fffbf٧; color: #٢d٢٦٤٠">
+  <body class="h-full" style="background: #fffbf7; color: #2d2640">
     <div id="app-wrapper" class="w-full h-full overflow-auto">
       <nav
-        class="sticky top-٠ z-٥٠"
+        class="sticky top-0 z-50"
         style="
-          background: rgba(٢٥٥, ٢٥١, ٢٤٧, ٠.٩٢);
-          backdrop-filter: blur(٢٠px);
-          border-bottom: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٨);
-          box-shadow: ٠ ١px ١٢px rgba(٠, ٠, ٠, ٠.٠٤);
+          background: rgba(255, 251, 247, 0.92);
+          backdrop-filter: blur(20px);
+          border-bottom: 1px solid rgba(124, 58, 237, 0.08);
+          box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
         "
       >
         <div
-          class="max-w-lg mx-auto px-٤ py-٢ flex items-center justify-between"
+          class="max-w-lg mx-auto px-4 py-2 flex items-center justify-between"
         >
           <div
-            class="w-١٢ h-١٢ md:w-١٤ md:h-١٤ rounded-xl overflow-hidden flex-shrink-٠"
+            class="w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden flex-shrink-0"
           >
             <img
-              src="https://i.imgur.com/٥qv٤Tvq.png"
+              src="https://i.imgur.com/5qv4Tvq.png"
               alt="شعار"
               class="w-full h-full object-cover"
             />
           </div>
-          <h١ class="text-base font-black" style="color: #٧c٣aed">
+          <h1 class="text-base font-black" style="color: #7c3aed">
             منصة التعليمية
-          </h١>
+          </h1>
           <div
-            class="w-١٢ h-١٢ md:w-١٤ md:h-١٤ rounded-xl overflow-hidden flex-shrink-٠"
+            class="w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden flex-shrink-0"
           >
             <img
-              src="https://i.imgur.com/H١ymLXw.png"
+              src="https://i.imgur.com/H1ymLXw.png"
               alt="شعار"
               class="w-full h-full object-cover"
             />
           </div>
         </div>
       </nav>
-      <section id="hero-section" class="hero-pattern relative px-٤ pt-١٠ pb-١٤">
+      <section id="hero-section" class="hero-pattern relative px-4 pt-10 pb-14">
         <!-- Decorative blobs -->
         <div
           style="
             position: absolute;
-            top: -١٠%;
-            left: -٥%;
-            width: ٢٢٠px;
-            height: ٢٢٠px;
-            background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.١٢);
-            border-radius: ٥٠%;
-            filter: blur(٤٠px);
+            top: -10%;
+            left: -5%;
+            width: 220px;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            filter: blur(40px);
             pointer-events: none;
           "
         ></div>
         <div
           style="
             position: absolute;
-            bottom: -١٠%;
-            right: -٥%;
-            width: ١٨٠px;
-            height: ١٨٠px;
-            background: rgba(٢٣٦, ٧٢, ١٥٣, ٠.٢٥);
-            border-radius: ٥٠%;
-            filter: blur(٤٠px);
+            bottom: -10%;
+            right: -5%;
+            width: 180px;
+            height: 180px;
+            background: rgba(236, 72, 153, 0.25);
+            border-radius: 50%;
+            filter: blur(40px);
             pointer-events: none;
           "
         ></div>
-        <div class="relative z-١٠ w-full max-w-lg mx-auto fade-in">
+        <div class="relative z-10 w-full max-w-lg mx-auto fade-in">
           <!-- Greeting row -->
-          <div class="flex items-start justify-between mb-٥">
+          <div class="flex items-start justify-between mb-5">
             <div>
-              <h١
+              <h1
                 id="hero-heading"
-                class="text-٣xl sm:text-٤xl font-black text-white mb-١ leading-tight"
+                class="text-3xl sm:text-4xl font-black text-white mb-1 leading-tight"
               >
                 رحلتُكِ نحو التميز ✨
-              </h١>
-              <p id="hero-subtitle" class="text-white/٨٠ text-sm font-medium">
+              </h1>
+              <p id="hero-subtitle" class="text-white/80 text-sm font-medium">
                 مرحباً بك! ابدئي رحلة تعلّمك التفاعلية
               </p>
             </div>
             <div
-              class="w-١٤ h-١٤ rounded-٢xl flex-shrink-٠ flex items-center justify-center text-٣xl"
+              class="w-14 h-14 rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl"
               style="
-                background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٢);
-                backdrop-filter: blur(٨px);
-                border: ١px solid rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٣);
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
               "
             >
               👩🏻‍🎓
@@ -410,14 +410,14 @@
           <!-- CTA button -->
           <button
             onclick="startJourney()"
-            class="glow-btn w-full text-white font-bold text-lg rounded-٣xl flex items-center justify-center gap-٢ py-٤"
+            class="glow-btn w-full text-white font-bold text-lg rounded-3xl flex items-center justify-center gap-2 py-4"
           >
             <span>اكتشفي الدروس 🚀</span>
           </button>
           <!-- Credits -->
-          <div class="mt-٥ text-center text-xs text-white/٦٥ leading-relaxed">
+          <div class="mt-5 text-center text-xs text-white/65 leading-relaxed">
             <p>إعداد: فاطمة الأسمري · مريم الجبري · منى المخلفي</p>
-            <p class="mt-٠.٥">إشراف: زينب عسكر الحربي</p>
+            <p class="mt-0.5">إشراف: زينب عسكر الحربي</p>
           </div>
         </div>
       </section>
@@ -425,44 +425,44 @@
       <!-- قسم المتصدرين -->
       <section
         id="leaderboard-section"
-        class="px-٤ py-٨ md:py-١٠"
-        style="background: #fffbf٧"
+        class="px-4 py-8 md:py-10"
+        style="background: #fffbf7"
       >
         <div class="max-w-lg mx-auto">
-          <div class="flex items-center justify-between mb-١">
-            <h٢
-              class="text-xl md:text-٢xl font-black flex items-center gap-٢"
-              style="color: #٢d٢٦٤٠"
+          <div class="flex items-center justify-between mb-1">
+            <h2
+              class="text-xl md:text-2xl font-black flex items-center gap-2"
+              style="color: #2d2640"
             >
               لوحة الشرف <span>🏆</span>
-            </h٢>
+            </h2>
             <span
-              class="text-xs font-semibold px-٢ py-١ rounded-full"
-              style="background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٠٨); color: #٧c٣aed"
-              >أعلى ٥ طالبات</span
+              class="text-xs font-semibold px-2 py-1 rounded-full"
+              style="background: rgba(124, 58, 237, 0.08); color: #7c3aed"
+              >أعلى 5 طالبات</span
             >
           </div>
-          <p class="text-sm mb-٥" style="color: #٩٤a٣b٨">
+          <p class="text-sm mb-5" style="color: #94a3b8">
             الأكثر تميزاً في كل مرحلة دراسية
           </p>
-          <div class="flex gap-٢ justify-center mb-٥">
+          <div class="flex gap-2 justify-center mb-5">
             <button
               id="lb-tab-first"
               onclick="switchLbTab('first')"
-              class="lb-tab lb-on px-٤ py-٢.٥ rounded-٢xl font-bold text-sm transition-all"
+              class="lb-tab lb-on px-4 py-2.5 rounded-2xl font-bold text-sm transition-all"
             >
               📘 الأول متوسط
             </button>
             <button
               id="lb-tab-second"
               onclick="switchLbTab('second')"
-              class="lb-tab lb-off px-٤ py-٢.٥ rounded-٢xl font-bold text-sm transition-all"
+              class="lb-tab lb-off px-4 py-2.5 rounded-2xl font-bold text-sm transition-all"
             >
               📗 الثاني متوسط
             </button>
           </div>
-          <div id="lb-body" class="space-y-٢.٥">
-            <div class="text-center py-٨ text-sm" style="color: #٩٤a٣b٨">
+          <div id="lb-body" class="space-y-2.5">
+            <div class="text-center py-8 text-sm" style="color: #94a3b8">
               جاري تحميل الإحصائيات...
             </div>
           </div>
@@ -472,269 +472,269 @@
       <!-- مودال إدخال الاسم -->
       <div
         id="name-modal"
-        class="hidden fixed inset-٠ z-٥٠ flex items-center justify-center px-٤"
-        style="background: rgba(٤٥, ٣٨, ٦٤, ٠.٦); backdrop-filter: blur(١٠px)"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center px-4"
+        style="background: rgba(45, 38, 64, 0.6); backdrop-filter: blur(10px)"
       >
         <div
-          class="rounded-٣xl p-٨ max-w-sm w-full shadow-٢xl fade-in"
-          style="background: white; border: ١px solid rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٥)"
+          class="rounded-3xl p-8 max-w-sm w-full shadow-2xl fade-in"
+          style="background: white; border: 1px solid rgba(124, 58, 237, 0.15)"
         >
-          <div class="text-center mb-٦">
-            <div class="text-٥xl mb-٣">✏️</div>
-            <h٣ class="text-xl font-black" style="color: #٧c٣aed">
+          <div class="text-center mb-6">
+            <div class="text-5xl mb-3">✏️</div>
+            <h3 class="text-xl font-black" style="color: #7c3aed">
               أدخلي اسمك
-            </h٣>
-            <p class="text-sm mt-١" style="color: #٩٤a٣b٨">
+            </h3>
+            <p class="text-sm mt-1" style="color: #94a3b8">
               سيظهر اسمك في لوحة الشرف ✨
             </p>
           </div>
           <input
             id="student-name-input"
             type="text"
-            maxlength="٥٠"
+            maxlength="50"
             placeholder="اسمك الكامل..."
-            class="w-full border rounded-٢xl px-٤ py-٣ text-center text-lg font-bold mb-٤ focus:outline-none"
+            class="w-full border rounded-2xl px-4 py-3 text-center text-lg font-bold mb-4 focus:outline-none"
             style="
-              background: #fffbf٧;
-              border-color: rgba(١٢٤, ٥٨, ٢٣٧, ٠.٢);
-              color: #٢d٢٦٤٠;
+              background: #fffbf7;
+              border-color: rgba(124, 58, 237, 0.2);
+              color: #2d2640;
               font-family: Cairo, sans-serif;
             "
           />
           <div
             id="name-error"
-            class="hidden text-sm text-center mb-٣"
-            style="color: #ef٤٤٤٤"
+            class="hidden text-sm text-center mb-3"
+            style="color: #ef4444"
           >
             الرجاء إدخال اسمك أولاً
           </div>
           <button
             onclick="confirmName()"
-            class="glow-btn w-full py-٣.٥ rounded-٢xl text-white font-bold text-lg"
+            class="glow-btn w-full py-3.5 rounded-2xl text-white font-bold text-lg"
           >
             ابدأ التعلم 🚀
           </button>
         </div>
       </div>
 
-      <section id="subjects-section" class="px-٤ py-٨ md:py-١٢ hidden">
+      <section id="subjects-section" class="px-4 py-8 md:py-12 hidden">
         <div class="max-w-lg mx-auto fade-in">
-          <h٢
-            class="text-xl md:text-٢xl font-black mb-١"
-            style="color: #٢d٢٦٤٠"
+          <h2
+            class="text-xl md:text-2xl font-black mb-1"
+            style="color: #2d2640"
           >
             اختاري دروسك 🚀
-          </h٢>
-          <p class="text-sm mb-٦" style="color: #٩٤a٣b٨">
+          </h2>
+          <p class="text-sm mb-6" style="color: #94a3b8">
             اضغطي على الصف لاستكشاف الوحدات الدراسية
           </p>
-          <div class="flex flex-col gap-٤" id="subjects-grid">
+          <div class="flex flex-col gap-4" id="subjects-grid">
             <div
-              class="grade-card-١ rounded-[٢٨px] p-٦"
+              class="grade-card-1 rounded-[28px] p-6"
               onclick="showUnits('first')"
             >
               <div
                 style="
                   position: absolute;
-                  top: -٢٠px;
-                  right: -٢٠px;
-                  width: ١١٠px;
-                  height: ١١٠px;
-                  background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٢٥);
-                  border-radius: ٥٠%;
-                  filter: blur(٢٠px);
+                  top: -20px;
+                  right: -20px;
+                  width: 110px;
+                  height: 110px;
+                  background: rgba(255, 255, 255, 0.25);
+                  border-radius: 50%;
+                  filter: blur(20px);
                 "
               ></div>
-              <div class="flex items-center justify-between relative z-١٠">
+              <div class="flex items-center justify-between relative z-10">
                 <div>
-                  <h٣ class="text-٢xl font-black mb-١" style="color: #٨a٢٣٨٧">
+                  <h3 class="text-2xl font-black mb-1" style="color: #8a2387">
                     الأول متوسط
-                  </h٣>
+                  </h3>
                   <p
                     class="text-sm font-medium"
-                    style="color: rgba(١٣٨, ٣٥, ١٣٥, ٠.٧)"
+                    style="color: rgba(138, 35, 135, 0.7)"
                   >
                     الجبر · الهندسة · الإحصاء
                   </p>
                 </div>
                 <div
-                  class="w-١٤ h-١٤ rounded-full flex items-center justify-center text-٣xl shadow-lg"
+                  class="w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg"
                   style="
-                    background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٥٥);
-                    backdrop-filter: blur(٦px);
+                    background: rgba(255, 255, 255, 0.55);
+                    backdrop-filter: blur(6px);
                   "
                 >
                   📐
                 </div>
               </div>
               <div
-                class="mt-٥ inline-flex items-center gap-٢ text-sm font-bold px-٤ py-٢ rounded-xl"
+                class="mt-5 inline-flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-xl"
                 style="
-                  background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٤);
-                  color: #٨a٢٣٨٧;
-                  backdrop-filter: blur(٤px);
+                  background: rgba(255, 255, 255, 0.4);
+                  color: #8a2387;
+                  backdrop-filter: blur(4px);
                 "
               >
                 <span>دخول للدروس</span>
                 <i
                   data-lucide="arrow-left"
-                  style="width: ١٦px; height: ١٦px"
+                  style="width: 16px; height: 16px"
                 ></i>
               </div>
             </div>
             <div
-              class="grade-card-٢ rounded-[٢٨px] p-٦"
+              class="grade-card-2 rounded-[28px] p-6"
               onclick="showUnits('second')"
             >
               <div
                 style="
                   position: absolute;
-                  bottom: -٢٠px;
-                  left: -٢٠px;
-                  width: ١١٠px;
-                  height: ١١٠px;
-                  background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٢٥);
-                  border-radius: ٥٠%;
-                  filter: blur(٢٠px);
+                  bottom: -20px;
+                  left: -20px;
+                  width: 110px;
+                  height: 110px;
+                  background: rgba(255, 255, 255, 0.25);
+                  border-radius: 50%;
+                  filter: blur(20px);
                 "
               ></div>
-              <div class="flex items-center justify-between relative z-١٠">
+              <div class="flex items-center justify-between relative z-10">
                 <div>
-                  <h٣ class="text-٢xl font-black mb-١" style="color: #١e٣a٨a">
+                  <h3 class="text-2xl font-black mb-1" style="color: #1e3a8a">
                     الثاني متوسط
-                  </h٣>
+                  </h3>
                   <p
                     class="text-sm font-medium"
-                    style="color: rgba(٣٠, ٥٨, ١٣٨, ٠.٧)"
+                    style="color: rgba(30, 58, 138, 0.7)"
                   >
                     المعادلات · النسبة · التحويلات
                   </p>
                 </div>
                 <div
-                  class="w-١٤ h-١٤ rounded-full flex items-center justify-center text-٣xl shadow-lg"
+                  class="w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg"
                   style="
-                    background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٥٥);
-                    backdrop-filter: blur(٦px);
+                    background: rgba(255, 255, 255, 0.55);
+                    backdrop-filter: blur(6px);
                   "
                 >
                   🧮
                 </div>
               </div>
               <div
-                class="mt-٥ inline-flex items-center gap-٢ text-sm font-bold px-٤ py-٢ rounded-xl"
+                class="mt-5 inline-flex items-center gap-2 text-sm font-bold px-4 py-2 rounded-xl"
                 style="
-                  background: rgba(٢٥٥, ٢٥٥, ٢٥٥, ٠.٤);
-                  color: #١e٣a٨a;
-                  backdrop-filter: blur(٤px);
+                  background: rgba(255, 255, 255, 0.4);
+                  color: #1e3a8a;
+                  backdrop-filter: blur(4px);
                 "
               >
                 <span>دخول للدروس</span>
                 <i
                   data-lucide="arrow-left"
-                  style="width: ١٦px; height: ١٦px"
+                  style="width: 16px; height: 16px"
                 ></i>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section id="units-section" class="px-٤ py-٨ md:py-١٢ hidden">
+      <section id="units-section" class="px-4 py-8 md:py-12 hidden">
         <div class="max-w-lg mx-auto fade-in">
-          <div class="flex items-center gap-٢ mb-٦">
+          <div class="flex items-center gap-2 mb-6">
             <button
               onclick="goBack('subjects')"
-              class="back-btn flex items-center gap-١ text-sm"
+              class="back-btn flex items-center gap-1 text-sm"
             >
-              <i data-lucide="arrow-right" style="width: ١٨px; height: ١٨px"></i
+              <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i
               ><span>رجوع</span>
             </button>
-            <h٢
+            <h2
               id="units-title"
-              class="text-xl md:text-٢xl font-black"
-              style="color: #٢d٢٦٤٠"
-            ></h٢>
+              class="text-xl md:text-2xl font-black"
+              style="color: #2d2640"
+            ></h2>
           </div>
-          <div class="grid grid-cols-٢ gap-٣ md:gap-٤" id="units-grid"></div>
+          <div class="grid grid-cols-2 gap-3 md:gap-4" id="units-grid"></div>
         </div>
       </section>
-      <section id="lessons-section" class="px-٤ py-٨ md:py-١٢ hidden">
+      <section id="lessons-section" class="px-4 py-8 md:py-12 hidden">
         <div class="max-w-lg mx-auto fade-in">
-          <div class="flex items-center gap-٢ mb-٦">
+          <div class="flex items-center gap-2 mb-6">
             <button
               onclick="goBack('units')"
-              class="back-btn flex items-center gap-١ text-sm"
+              class="back-btn flex items-center gap-1 text-sm"
             >
-              <i data-lucide="arrow-right" style="width: ١٨px; height: ١٨px"></i
+              <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i
               ><span>رجوع</span>
             </button>
-            <h٢
+            <h2
               id="lessons-title"
-              class="text-xl md:text-٢xl font-black"
-              style="color: #٢d٢٦٤٠"
-            ></h٢>
+              class="text-xl md:text-2xl font-black"
+              style="color: #2d2640"
+            ></h2>
           </div>
-          <div id="lessons-grid" class="space-y-٣"></div>
+          <div id="lessons-grid" class="space-y-3"></div>
         </div>
       </section>
-      <section id="lesson-content-section" class="px-٤ py-٨ md:py-١٢ hidden">
+      <section id="lesson-content-section" class="px-4 py-8 md:py-12 hidden">
         <div class="max-w-lg mx-auto fade-in">
-          <div class="flex items-center gap-٢ mb-٦">
+          <div class="flex items-center gap-2 mb-6">
             <button
               onclick="goBack('lessons')"
-              class="back-btn flex items-center gap-١ text-sm"
+              class="back-btn flex items-center gap-1 text-sm"
             >
-              <i data-lucide="arrow-right" style="width: ١٨px; height: ١٨px"></i
+              <i data-lucide="arrow-right" style="width: 18px; height: 18px"></i
               ><span>رجوع</span>
             </button>
-            <h٢
+            <h2
               id="lesson-detail-title"
-              class="text-xl md:text-٢xl font-black leading-snug"
-              style="color: #٢d٢٦٤٠"
-            ></h٢>
+              class="text-xl md:text-2xl font-black leading-snug"
+              style="color: #2d2640"
+            ></h2>
           </div>
           <div
             id="lesson-detail-content"
-            class="quiz-content-card rounded-٢xl p-٤ md:p-٦"
+            class="quiz-content-card rounded-2xl p-4 md:p-6"
           ></div>
         </div>
       </section>
-      <section id="quiz-section" class="px-٣ py-٤ md:px-٤ md:py-١٠ hidden">
+      <section id="quiz-section" class="px-3 py-4 md:px-4 md:py-10 hidden">
         <div class="max-w-lg mx-auto">
           <div id="quiz-view" class="fade-in">
             <div
-              class="quiz-content-card rounded-٢xl md:rounded-٣xl p-٤ md:p-٨"
+              class="quiz-content-card rounded-2xl md:rounded-3xl p-4 md:p-8"
             >
-              <div class="flex items-center justify-between mb-٥ md:mb-٨">
+              <div class="flex items-center justify-between mb-5 md:mb-8">
                 <button
                   onclick="goBack('lessons')"
-                  class="back-btn flex items-center gap-١ text-sm px-٣ py-٢ rounded-xl"
+                  class="back-btn flex items-center gap-1 text-sm px-3 py-2 rounded-xl"
                 >
                   <i
                     data-lucide="arrow-right"
-                    style="width: ١٨px; height: ١٨px"
+                    style="width: 18px; height: 18px"
                   ></i
                   ><span>إغلاق</span>
                 </button>
                 <div
                   id="quiz-progress"
                   class="text-sm font-semibold"
-                  style="color: #٧c٣aed"
+                  style="color: #7c3aed"
                 >
-                  السؤال <span id="current-q">١</span> من
-                  <span id="total-q">٥</span>
+                  السؤال <span id="current-q">1</span> من
+                  <span id="total-q">5</span>
                 </div>
               </div>
               <div
                 id="quiz-progress-bar"
-                class="w-full rounded-full h-٢ mb-٥ md:mb-٨"
-                style="background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.١)"
+                class="w-full rounded-full h-2 mb-5 md:mb-8"
+                style="background: rgba(124, 58, 237, 0.1)"
               >
                 <div
                   id="progress-fill"
-                  class="h-٢ rounded-full transition-all duration-٣٠٠"
+                  class="h-2 rounded-full transition-all duration-300"
                   style="
-                    width: ٢٠%;
-                    background: linear-gradient(١٣٥deg, #٧c٣aed, #ec٤٨٩٩);
+                    width: 20%;
+                    background: linear-gradient(135deg, #7c3aed, #ec4899);
                   "
                 ></div>
               </div>
@@ -755,273 +755,273 @@
               lessons: [
                 {
                   title: "القوى والأسس",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">القوى والأسس</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المفهوم:</p><p class="text-slate-٣٠٠">الأس يعني ضرب العدد بنفسه عدة مرات</p><p class="text-slate-٣٠٠ mt-٢">٢³ = ٢ × ٢ × ٢ = ٨</p></div><div class="bg-blue-٩٠٠/٣٠ rounded-xl p-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">💡 قواعد مهمة:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>• أي عدد أس صفر = ١</li><li>• أي عدد أس واحد = العدد نفسه</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">القوى والأسس</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المفهوم:</p><p class="text-slate-300">الأس يعني ضرب العدد بنفسه عدة مرات</p><p class="text-slate-300 mt-2">2³ = 2 × 2 × 2 = 8</p></div><div class="bg-blue-900/30 rounded-xl p-4"><p class="text-cyan-200 font-bold mb-2">💡 قواعد مهمة:</p><ul class="text-slate-300 space-y-1 pr-4"><li>• أي عدد أس صفر = 1</li><li>• أي عدد أس واحد = العدد نفسه</li></ul></div>`,
                   quiz: [
                     {
-                      q: "ما قيمة ٢⁵؟",
-                      options: ["١٠", "٢٥", "٣٢", "٧"],
-                      answer: ٢,
+                      q: "ما قيمة 2⁵؟",
+                      options: ["10", "25", "32", "7"],
+                      answer: 2,
                     },
                     {
-                      q: "ما قيمة ٣³؟",
-                      options: ["٩", "٢٧", "١٢", "٦"],
-                      answer: ١,
+                      q: "ما قيمة 3³؟",
+                      options: ["9", "27", "12", "6"],
+                      answer: 1,
                     },
                     {
-                      q: "ما قيمة ٥⁰؟",
-                      options: ["٠", "١", "٥", "لا يمكن"],
-                      answer: ١,
+                      q: "ما قيمة 5⁰؟",
+                      options: ["0", "1", "5", "لا يمكن"],
+                      answer: 1,
                     },
                     {
-                      q: "٤² + ٢³ = ؟",
-                      options: ["١٢", "١٦", "٢٤", "٣٢"],
-                      answer: ٢,
+                      q: "4² + 2³ = ؟",
+                      options: ["12", "16", "24", "32"],
+                      answer: 2,
                     },
                     {
-                      q: "ما قيمة ١٠²؟",
-                      options: ["٢٠", "١٠٠", "١١٠", "١٠٠٠"],
-                      answer: ١,
+                      q: "ما قيمة 10²؟",
+                      options: ["20", "100", "110", "1000"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "ترتيب العمليات",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">ترتيب العمليات</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الترتيب الصحيح (PEMDAS):</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>١. الأقواس ( )</li><li>٢. الأسس ²</li><li>٣. الضرب والقسمة من اليسار لليمين</li><li>٤. الجمع والطرح من اليسار لليمين</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">ترتيب العمليات</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الترتيب الصحيح (PEMDAS):</p><ul class="text-slate-300 space-y-1 pr-4"><li>1. الأقواس ( )</li><li>2. الأسس ²</li><li>3. الضرب والقسمة من اليسار لليمين</li><li>4. الجمع والطرح من اليسار لليمين</li></ul></div>`,
                   quiz: [
                     {
-                      q: "٢ + ٣ × ٤ = ؟",
-                      options: ["١٤", "٢٠", "١١", "٩"],
-                      answer: ٠,
+                      q: "2 + 3 × 4 = ؟",
+                      options: ["14", "20", "11", "9"],
+                      answer: 0,
                     },
                     {
-                      q: "(٢ + ٣) × ٤ = ؟",
-                      options: ["١٤", "٢٠", "١١", "٩"],
-                      answer: ١,
+                      q: "(2 + 3) × 4 = ؟",
+                      options: ["14", "20", "11", "9"],
+                      answer: 1,
                     },
                     {
-                      q: "١٠ - ٣ + ٢ = ؟",
-                      options: ["٥", "٩", "١٥", "٧"],
-                      answer: ١,
+                      q: "10 - 3 + 2 = ؟",
+                      options: ["5", "9", "15", "7"],
+                      answer: 1,
                     },
                     {
-                      q: "٢٠ ÷ ٤ × ٢ = ؟",
-                      options: ["٢.٥", "١٠", "٢", "٤٠"],
-                      answer: ١,
+                      q: "20 ÷ 4 × 2 = ؟",
+                      options: ["2.5", "10", "2", "40"],
+                      answer: 1,
                     },
                     {
-                      q: "٢² + ٣ × ٢ = ؟",
-                      options: ["١٠", "١٣", "١٤", "٧"],
-                      answer: ٠,
+                      q: "2² + 3 × 2 = ؟",
+                      options: ["10", "13", "14", "7"],
+                      answer: 0,
                     },
                     {
-                      q: "١٥ - ٦ ÷ ٢ = ؟",
-                      options: ["٤.٥", "٩", "١٢", "١٨"],
-                      answer: ٢,
+                      q: "15 - 6 ÷ 2 = ؟",
+                      options: ["4.5", "9", "12", "18"],
+                      answer: 2,
                     },
                     {
-                      q: "(٨ - ٢) × ٣ = ؟",
-                      options: ["١٨", "٢٢", "١٤", "١٠"],
-                      answer: ٠,
+                      q: "(8 - 2) × 3 = ؟",
+                      options: ["18", "22", "14", "10"],
+                      answer: 0,
                     },
                     {
-                      q: "٢٤ ÷ ٦ + ٢ = ؟",
-                      options: ["٢", "٤", "٦", "٨"],
-                      answer: ٢,
+                      q: "24 ÷ 6 + 2 = ؟",
+                      options: ["2", "4", "6", "8"],
+                      answer: 2,
                     },
                     {
-                      q: "٣ × ٤ - ٢ = ؟",
-                      options: ["٥", "١٠", "١٢", "١٤"],
-                      answer: ١,
+                      q: "3 × 4 - 2 = ؟",
+                      options: ["5", "10", "12", "14"],
+                      answer: 1,
                     },
                     {
-                      q: "(٥ + ٣) ÷ ٢ = ؟",
-                      options: ["٤", "٥", "٦", "٧"],
-                      answer: ٠,
+                      q: "(5 + 3) ÷ 2 = ؟",
+                      options: ["4", "5", "6", "7"],
+                      answer: 0,
                     },
                     {
-                      q: "٢ + ٢² × ٢ = ؟",
-                      options: ["٦", "٨", "١٠", "١٢"],
-                      answer: ٢,
+                      q: "2 + 2² × 2 = ؟",
+                      options: ["6", "8", "10", "12"],
+                      answer: 2,
                     },
                     {
-                      q: "١٠٠ - ٥٠ ÷ ٥ = ؟",
-                      options: ["٩٠", "٩٥", "١٠٠", "١٠"],
-                      answer: ١,
+                      q: "100 - 50 ÷ 5 = ؟",
+                      options: ["90", "95", "100", "10"],
+                      answer: 1,
                     },
                     {
-                      q: "(١٠ + ٥) × ٢ - ١٠ = ؟",
-                      options: ["٢٠", "٢٥", "٣٠", "٣٥"],
-                      answer: ٢,
+                      q: "(10 + 5) × 2 - 10 = ؟",
+                      options: ["20", "25", "30", "35"],
+                      answer: 2,
                     },
                     {
-                      q: "٦ × ٢ + ٣ × ٢ = ؟",
-                      options: ["١٢", "١٥", "١٨", "٢١"],
-                      answer: ٢,
+                      q: "6 × 2 + 3 × 2 = ؟",
+                      options: ["12", "15", "18", "21"],
+                      answer: 2,
                     },
                     {
-                      q: "٤٨ ÷ (٢ + ٤) = ؟",
-                      options: ["٨", "١٢", "١٦", "٢٤"],
-                      answer: ٠,
+                      q: "48 ÷ (2 + 4) = ؟",
+                      options: ["8", "12", "16", "24"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "الأعداد الصحيحة والقيمة المطلقة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الأعداد الصحيحة والقيمة المطلقة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 القيمة المطلقة:</p><p class="text-slate-٣٠٠">هي بعد العدد عن الصفر على خط الأعداد</p><p class="text-slate-٣٠٠ mt-٢">|-٥| = ٥  و  |٥| = ٥</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الأعداد الصحيحة والقيمة المطلقة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 القيمة المطلقة:</p><p class="text-slate-300">هي بعد العدد عن الصفر على خط الأعداد</p><p class="text-slate-300 mt-2">|-5| = 5  و  |5| = 5</p></div>`,
                   quiz: [
                     {
-                      q: "ما القيمة المطلقة لـ -٧؟",
-                      options: ["-٧", "٧", "٠", "١٤"],
-                      answer: ١,
+                      q: "ما القيمة المطلقة لـ -7؟",
+                      options: ["-7", "7", "0", "14"],
+                      answer: 1,
                     },
                     {
-                      q: "|-١٠| + |٣| = ؟",
-                      options: ["٧", "-٧", "١٣", "-١٣"],
-                      answer: ٢,
+                      q: "|-10| + |3| = ؟",
+                      options: ["7", "-7", "13", "-13"],
+                      answer: 2,
                     },
                     {
                       q: "أي العبارات صحيحة؟",
                       options: [
-                        "|-٥| = ٥",
-                        "|-٥| = -٥",
-                        "|-٥| = ٠",
-                        "|-٥| < ٠",
+                        "|-5| = 5",
+                        "|-5| = -5",
+                        "|-5| = 0",
+                        "|-5| < 0",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
-                      q: "|x| = ٨ فما قيمة x؟",
-                      options: ["٨ فقط", "-٨ فقط", "٨ أو -٨", "٠"],
-                      answer: ٢,
+                      q: "|x| = 8 فما قيمة x؟",
+                      options: ["8 فقط", "-8 فقط", "8 أو -8", "0"],
+                      answer: 2,
                     },
                     {
-                      q: "|-٣| - |٢| = ؟",
-                      options: ["٥", "١", "-١", "٠"],
-                      answer: ١,
+                      q: "|-3| - |2| = ؟",
+                      options: ["5", "1", "-1", "0"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "العمليات على الأعداد الصحيحة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">العمليات على الأعداد الصحيحة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 قواعد الجمع والطرح:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>• موجب + موجب = موجب</li><li>• سالب + سالب = سالب</li><li>• موجب + سالب: نأخذ إشارة الأكبر</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">العمليات على الأعداد الصحيحة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 قواعد الجمع والطرح:</p><ul class="text-slate-300 space-y-1 pr-4"><li>• موجب + موجب = موجب</li><li>• سالب + سالب = سالب</li><li>• موجب + سالب: نأخذ إشارة الأكبر</li></ul></div>`,
                   quiz: [
                     {
-                      q: "(-٥) + (-٣) = ؟",
-                      options: ["٨", "-٨", "٢", "-٢"],
-                      answer: ١,
+                      q: "(-5) + (-3) = ؟",
+                      options: ["8", "-8", "2", "-2"],
+                      answer: 1,
                     },
                     {
-                      q: "٧ + (-٤) = ؟",
-                      options: ["٣", "-٣", "١١", "-١١"],
-                      answer: ٠,
+                      q: "7 + (-4) = ؟",
+                      options: ["3", "-3", "11", "-11"],
+                      answer: 0,
                     },
                     {
-                      q: "(-٦) - (-٢) = ؟",
-                      options: ["-٤", "٤", "-٨", "٨"],
-                      answer: ٠,
+                      q: "(-6) - (-2) = ؟",
+                      options: ["-4", "4", "-8", "8"],
+                      answer: 0,
                     },
                     {
-                      q: "(-٣) × ٤ = ؟",
-                      options: ["١٢", "-١٢", "١", "-١"],
-                      answer: ١,
+                      q: "(-3) × 4 = ؟",
+                      options: ["12", "-12", "1", "-1"],
+                      answer: 1,
                     },
                     {
-                      q: "(-١٢) ÷ (-٣) = ؟",
-                      options: ["-٤", "٤", "-٣٦", "-٠.٢٥"],
-                      answer: ١,
+                      q: "(-12) ÷ (-3) = ؟",
+                      options: ["-4", "4", "-36", "-0.25"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "الكسور الاعتيادية والعشرية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الكسور الاعتيادية والعشرية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 التحويل:</p><p class="text-slate-٣٠٠">١/٢ = ٠.٥</p><p class="text-slate-٣٠٠">١/٤ = ٠.٢٥</p><p class="text-slate-٣٠٠">٣/٤ = ٠.٧٥</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الكسور الاعتيادية والعشرية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 التحويل:</p><p class="text-slate-300">1/2 = 0.5</p><p class="text-slate-300">1/4 = 0.25</p><p class="text-slate-300">3/4 = 0.75</p></div>`,
                   quiz: [
                     {
-                      q: "ما الكسر العشري للعدد ١/٥؟",
-                      options: ["٠.٢", "٠.٥", "٠.٢٥", "٠.١"],
-                      answer: ٠,
+                      q: "ما الكسر العشري للعدد 1/5؟",
+                      options: ["0.2", "0.5", "0.25", "0.1"],
+                      answer: 0,
                     },
                     {
-                      q: "ما الكسر الاعتيادي للعدد ٠.٧٥؟",
-                      options: ["١/٤", "٣/٤", "١/٢", "٢/٥"],
-                      answer: ١,
+                      q: "ما الكسر الاعتيادي للعدد 0.75؟",
+                      options: ["1/4", "3/4", "1/2", "2/5"],
+                      answer: 1,
                     },
                     {
-                      q: "١/٣ تقريباً يساوي:",
-                      options: ["٠.٢٥", "٠.٣٣", "٠.٥", "٠.٧٥"],
-                      answer: ١,
+                      q: "1/3 تقريباً يساوي:",
+                      options: ["0.25", "0.33", "0.5", "0.75"],
+                      answer: 1,
                     },
                     {
-                      q: "أيهما أكبر: ٢/٣ أم ٠.٦؟",
-                      options: ["٢/٣", "٠.٦", "متساويان", "لا يمكن المقارنة"],
-                      answer: ٠,
+                      q: "أيهما أكبر: 2/3 أم 0.6؟",
+                      options: ["2/3", "0.6", "متساويان", "لا يمكن المقارنة"],
+                      answer: 0,
                     },
                     {
-                      q: "٠.١٢٥ = ؟",
-                      options: ["١/٨", "١/٦", "١/٤", "١/٣"],
-                      answer: ٠,
+                      q: "0.125 = ؟",
+                      options: ["1/8", "1/6", "1/4", "1/3"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "النسبة والتناسب",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">النسبة والتناسب</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 مفاهيم:</p><p class="text-slate-٣٠٠"><strong>النسبة:</strong> مقارنة بين كميتين (٣:٥)</p><p class="text-slate-٣٠٠"><strong>التناسب:</strong> تساوي نسبتين (٢/٣ = ٤/٦)</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">النسبة والتناسب</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 مفاهيم:</p><p class="text-slate-300"><strong>النسبة:</strong> مقارنة بين كميتين (3:5)</p><p class="text-slate-300"><strong>التناسب:</strong> تساوي نسبتين (2/3 = 4/6)</p></div>`,
                   quiz: [
                     {
-                      q: "النسبة بين ٤ و ١٢ بأبسط صورة:",
-                      options: ["١:٣", "٤:١٢", "٢:٦", "٣:١"],
-                      answer: ٠,
+                      q: "النسبة بين 4 و 12 بأبسط صورة:",
+                      options: ["1:3", "4:12", "2:6", "3:1"],
+                      answer: 0,
                     },
                     {
-                      q: "هل ٢/٣ = ٤/٦ يمثل تناسب؟",
+                      q: "هل 2/3 = 4/6 يمثل تناسب؟",
                       options: ["نعم", "لا", "غير محدد", "ربما"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
-                      q: "إذا كانت ٣/٥ = x/١٠، فما x؟",
-                      options: ["٥", "٦", "٨", "٩"],
-                      answer: ١,
+                      q: "إذا كانت 3/5 = x/10، فما x؟",
+                      options: ["5", "6", "8", "9"],
+                      answer: 1,
                     },
                     {
-                      q: "النسبة ١:٢ تعني:",
-                      options: ["١ من ٢", "١ لـ ٢", "جزء من كل", "كل ما سبق"],
-                      answer: ٣,
+                      q: "النسبة 1:2 تعني:",
+                      options: ["1 من 2", "1 لـ 2", "جزء من كل", "كل ما سبق"],
+                      answer: 3,
                     },
                     {
-                      q: "هل ١/٢ = ٣/٦ تناسب؟",
+                      q: "هل 1/2 = 3/6 تناسب؟",
                       options: ["نعم", "لا", "غير واضح", "ربما"],
-                      answer: ٠,
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "النسبة المئوية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">النسبة المئوية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 التعريف:</p><p class="text-slate-٣٠٠">النسبة المئوية = (الجزء ÷ الكل) × ١٠٠</p><p class="text-slate-٣٠٠ mt-٢">٥٠% = ١/٢ = ٠.٥</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">النسبة المئوية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 التعريف:</p><p class="text-slate-300">النسبة المئوية = (الجزء ÷ الكل) × 100</p><p class="text-slate-300 mt-2">50% = 1/2 = 0.5</p></div>`,
                   quiz: [
                     {
-                      q: "ما ٢٥% من ٨٠؟",
-                      options: ["٢٠", "٢٥", "٤٠", "٦٠"],
-                      answer: ٠,
+                      q: "ما 25% من 80؟",
+                      options: ["20", "25", "40", "60"],
+                      answer: 0,
                     },
                     {
-                      q: "٥٠% من ٢٠٠ = ؟",
-                      options: ["٥٠", "١٠٠", "١٥٠", "٢٠٠"],
-                      answer: ١,
+                      q: "50% من 200 = ؟",
+                      options: ["50", "100", "150", "200"],
+                      answer: 1,
                     },
                     {
-                      q: "ما النسبة المئوية لـ ١/٤؟",
-                      options: ["٢٥%", "٥٠%", "٧٥%", "١٠٠%"],
-                      answer: ٠,
+                      q: "ما النسبة المئوية لـ 1/4؟",
+                      options: ["25%", "50%", "75%", "100%"],
+                      answer: 0,
                     },
                     {
-                      q: "إذا كان ١٠% من x = ٥، فما x؟",
-                      options: ["٥٠", "٥", "١٥", "٠.٥"],
-                      answer: ٠,
+                      q: "إذا كان 10% من x = 5، فما x؟",
+                      options: ["50", "5", "15", "0.5"],
+                      answer: 0,
                     },
                     {
-                      q: "١٠٠% من ٦٠ = ؟",
-                      options: ["٦٠", "٣٠", "١٢٠", "٠"],
-                      answer: ٠,
+                      q: "100% من 60 = ؟",
+                      options: ["60", "30", "120", "0"],
+                      answer: 0,
                     },
                   ],
                 },
@@ -1033,166 +1033,166 @@
               lessons: [
                 {
                   title: "المتغيرات والتعابير الجبرية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المتغيرات والتعابير الجبرية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المفاهيم:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>المتغير: رمز يمثل قيمة مجهولة</li><li>التعبير الجبري: تركيب يحتوي على متغيرات وأعداد</li><li>الحد: جزء مفصول بـ + أو -</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المتغيرات والتعابير الجبرية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المفاهيم:</p><ul class="text-slate-300 space-y-1 pr-4"><li>المتغير: رمز يمثل قيمة مجهولة</li><li>التعبير الجبري: تركيب يحتوي على متغيرات وأعداد</li><li>الحد: جزء مفصول بـ + أو -</li></ul></div>`,
                   quiz: [
                     {
-                      q: "كم عدد الحدود في ٣س + ٥؟",
-                      options: ["١", "٢", "٣", "٤"],
-                      answer: ١,
+                      q: "كم عدد الحدود في 3س + 5؟",
+                      options: ["1", "2", "3", "4"],
+                      answer: 1,
                     },
                     {
-                      q: "معامل س في ٢س - ٧:",
-                      options: ["٢", "-٧", "٧", "-٢"],
-                      answer: ٠,
+                      q: "معامل س في 2س - 7:",
+                      options: ["2", "-7", "7", "-2"],
+                      answer: 0,
                     },
                     {
-                      q: "قيمة ٢س + ٣ عند س = ٥:",
-                      options: ["١٠", "١٣", "١٥", "٨"],
-                      answer: ١,
+                      q: "قيمة 2س + 3 عند س = 5:",
+                      options: ["10", "13", "15", "8"],
+                      answer: 1,
                     },
                     {
-                      q: "الحد الثابت في ٤ص + ٩:",
-                      options: ["٤", "٩", "ص", "لا يوجد"],
-                      answer: ١,
+                      q: "الحد الثابت في 4ص + 9:",
+                      options: ["4", "9", "ص", "لا يوجد"],
+                      answer: 1,
                     },
                     {
-                      q: "اكتب تعبير: مضاعف العدد زائد ٥:",
-                      options: ["٢ + س + ٥", "٢س + ٥", "s + ٥", "x/٢ + ٥"],
-                      answer: ١,
+                      q: "اكتب تعبير: مضاعف العدد زائد 5:",
+                      options: ["2 + س + 5", "2س + 5", "s + 5", "x/2 + 5"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "الخصائص",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">خصائص العمليات</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الخصائص المهمة:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>الخاصية الإبدالية: أ + ب = ب + أ</li><li>الخاصية التجميعية: (أ + ب) + ج = أ + (ب + ج)</li><li>خاصية التوزيع: أ(ب + ج) = أب + أج</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">خصائص العمليات</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الخصائص المهمة:</p><ul class="text-slate-300 space-y-1 pr-4"><li>الخاصية الإبدالية: أ + ب = ب + أ</li><li>الخاصية التجميعية: (أ + ب) + ج = أ + (ب + ج)</li><li>خاصية التوزيع: أ(ب + ج) = أب + أج</li></ul></div>`,
                   quiz: [
                     {
                       q: "أي مثال يوضح الخاصية الإبدالية؟",
                       options: [
-                        "٣+٥ = ٥+٣",
-                        "(٢+٣)+٤ = ٢+(٣+٤)",
-                        "٢(٣+٤) = ٦+٨",
+                        "3+5 = 5+3",
+                        "(2+3)+4 = 2+(3+4)",
+                        "2(3+4) = 6+8",
                         "لا شيء",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "الخاصية التجميعية تتعلق بـ:",
                       options: ["ترتيب", "تجميع", "توزيع", "محايد"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "٣(٢+٥) = ؟",
-                      options: ["٦+٥", "٦+١٥", "٣+١٥", "٢١"],
-                      answer: ١,
+                      q: "3(2+5) = ؟",
+                      options: ["6+5", "6+15", "3+15", "21"],
+                      answer: 1,
                     },
                     {
-                      q: "أي من الخصائص: ٤ + ٠ = ٤",
+                      q: "أي من الخصائص: 4 + 0 = 4",
                       options: ["إبدالية", "محايد جمعي", "توزيع", "تجميع"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "٢ × (٣ + ٤) = ٢×٣ + ٢×٤ هي:",
+                      q: "2 × (3 + 4) = 2×3 + 2×4 هي:",
                       options: ["إبدالية", "تجميعية", "توزيعية", "محايد"],
-                      answer: ٢,
+                      answer: 2,
                     },
                   ],
                 },
                 {
                   title: "المعادلات الجبرية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المعادلات الجبرية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 حل المعادلات:</p><p class="text-slate-٣٠٠">استخدم العمليات العكسية لعزل المتغير</p><p class="text-slate-٣٠٠ mt-٢">س + ٣ = ١٠ → س = ٧</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المعادلات الجبرية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 حل المعادلات:</p><p class="text-slate-300">استخدم العمليات العكسية لعزل المتغير</p><p class="text-slate-300 mt-2">س + 3 = 10 → س = 7</p></div>`,
                   quiz: [
                     {
-                      q: "حل: س + ٦ = ١٥",
-                      options: ["٩", "٢١", "٦", "لا حل"],
-                      answer: ٠,
+                      q: "حل: س + 6 = 15",
+                      options: ["9", "21", "6", "لا حل"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: ٣س = ٢١",
-                      options: ["٧", "١٨", "٢٤", "٣"],
-                      answer: ٠,
+                      q: "حل: 3س = 21",
+                      options: ["7", "18", "24", "3"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: ٢س - ٥ = ١١",
-                      options: ["٣", "٨", "١٦", "لا حل"],
-                      answer: ١,
+                      q: "حل: 2س - 5 = 11",
+                      options: ["3", "8", "16", "لا حل"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: س/٢ = ٦",
-                      options: ["٣", "١٢", "٨", "٤"],
-                      answer: ١,
+                      q: "حل: س/2 = 6",
+                      options: ["3", "12", "8", "4"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: ٤س + ٢ = ١٨",
-                      options: ["٤", "٥", "٦", "٨"],
-                      answer: ٠,
+                      q: "حل: 4س + 2 = 18",
+                      options: ["4", "5", "6", "8"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "الدوال",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الدوال</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 تعريف الدالة:</p><p class="text-slate-٣٠٠">العلاقة التي تربط كل مدخل بمخرج واحد فقط</p><p class="text-slate-٣٠٠ mt-٢">f(x) = ٢x + ١</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الدوال</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 تعريف الدالة:</p><p class="text-slate-300">العلاقة التي تربط كل مدخل بمخرج واحد فقط</p><p class="text-slate-300 mt-2">f(x) = 2x + 1</p></div>`,
                   quiz: [
                     {
-                      q: "إذا f(x) = ٢x + ١، فما f(٣)؟",
-                      options: ["٥", "٦", "٧", "٨"],
-                      answer: ٢,
+                      q: "إذا f(x) = 2x + 1، فما f(3)؟",
+                      options: ["5", "6", "7", "8"],
+                      answer: 2,
                     },
                     {
                       q: "أي علاقة دالة؟",
                       options: [
-                        "{(١,٢)(١,٣)}",
-                        "{(١,٢)(٢,٣)}",
-                        "{(١,١)(١,٢)}",
+                        "{(1,2)(1,3)}",
+                        "{(1,2)(2,3)}",
+                        "{(1,1)(1,2)}",
                         "لا شيء",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "إذا g(x) = x²، فما g(٤)؟",
-                      options: ["٨", "١٦", "١٢", "٢"],
-                      answer: ١,
+                      q: "إذا g(x) = x²، فما g(4)؟",
+                      options: ["8", "16", "12", "2"],
+                      answer: 1,
                     },
                     {
                       q: "المجال هو:",
                       options: ["المخرجات", "المدخلات", "النسبة", "لا شيء"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "إذا h(x) = ٣x - ٢، فما h(٠)؟",
-                      options: ["٣", "-٢", "٢", "١"],
-                      answer: ١,
+                      q: "إذا h(x) = 3x - 2، فما h(0)؟",
+                      options: ["3", "-2", "2", "1"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "المتتابعات الحسابية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المتتابعات الحسابية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المتتابعة الحسابية:</p><p class="text-slate-٣٠٠">تسلسل الأعداد بفرق ثابت</p><p class="text-slate-٣٠٠ mt-٢">٢، ٥، ٨، ١١ (الفرق = ٣)</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المتتابعات الحسابية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المتتابعة الحسابية:</p><p class="text-slate-300">تسلسل الأعداد بفرق ثابت</p><p class="text-slate-300 mt-2">2، 5، 8، 11 (الفرق = 3)</p></div>`,
                   quiz: [
                     {
-                      q: "الفرق في المتتابعة ٣, ٦, ٩, ١٢:",
-                      options: ["٢", "٣", "٤", "٦"],
-                      answer: ١,
+                      q: "الفرق في المتتابعة 3, 6, 9, 12:",
+                      options: ["2", "3", "4", "6"],
+                      answer: 1,
                     },
                     {
-                      q: "الحد الخامس في ١, ٤, ٧, ١٠, ؟:",
-                      options: ["١٣", "١٤", "١٥", "١٦"],
-                      answer: ٠,
+                      q: "الحد الخامس في 1, 4, 7, 10, ؟:",
+                      options: ["13", "14", "15", "16"],
+                      answer: 0,
                     },
                     {
-                      q: "هل ٢, ٤, ٨, ١٦ متتابعة حسابية؟",
+                      q: "هل 2, 4, 8, 16 متتابعة حسابية؟",
                       options: ["نعم", "لا", "ربما", "غير واضح"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "الحد الثالث في ١٠, ٧, ٤, ؟:",
-                      options: ["١", "٢", "٠", "-١"],
-                      answer: ٠,
+                      q: "الحد الثالث في 10, 7, 4, ؟:",
+                      options: ["1", "2", "0", "-1"],
+                      answer: 0,
                     },
                     {
-                      q: "إذا الحد الأول = ٥ والفرق = ٢، الحد الرابع:",
-                      options: ["١١", "١٣", "١٥", "١٧"],
-                      answer: ٠,
+                      q: "إذا الحد الأول = 5 والفرق = 2، الحد الرابع:",
+                      options: ["11", "13", "15", "17"],
+                      answer: 0,
                     },
                   ],
                 },
@@ -1204,17 +1204,17 @@
               lessons: [
                 {
                   title: "الزوايا: العلاقات بين الزوايا",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">العلاقات بين الزوايا</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 أنواع الزوايا:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>متتامتان: مجموعهما ٩٠°</li><li>متكاملتان: مجموعهما ١٨٠°</li><li>متقابلتان بالرأس: متساويتان</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">العلاقات بين الزوايا</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 أنواع الزوايا:</p><ul class="text-slate-300 space-y-1 pr-4"><li>متتامتان: مجموعهما 90°</li><li>متكاملتان: مجموعهما 180°</li><li>متقابلتان بالرأس: متساويتان</li></ul></div>`,
                   quiz: [
                     {
-                      q: "زاويتان متتامتان، الأولى ٣٥°، الثانية:",
-                      options: ["٥٥°", "١٤٥°", "٦٥°", "١٢٥°"],
-                      answer: ٠,
+                      q: "زاويتان متتامتان، الأولى 35°، الثانية:",
+                      options: ["55°", "145°", "65°", "125°"],
+                      answer: 0,
                     },
                     {
-                      q: "زاويتان متكاملتان، الأولى ٦٠°، الثانية:",
-                      options: ["٣٠°", "١٢٠°", "٩٠°", "٦٠°"],
-                      answer: ١,
+                      q: "زاويتان متكاملتان، الأولى 60°، الثانية:",
+                      options: ["30°", "120°", "90°", "60°"],
+                      answer: 1,
                     },
                     {
                       q: "الزاويتان المتقابلتان بالرأس:",
@@ -1224,84 +1224,84 @@
                         "متتامتان",
                         "مختلفتان",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "مجموع الزوايا المتكاملة:",
-                      options: ["٩٠°", "١٨٠°", "٣٦٠°", "٢٧٠°"],
-                      answer: ١,
+                      options: ["90°", "180°", "360°", "270°"],
+                      answer: 1,
                     },
                     {
-                      q: "إذا زاوية ٤٥°، متتامتها:",
-                      options: ["٤٥°", "١٣٥°", "٩٠°", "٣١٥°"],
-                      answer: ٠,
+                      q: "إذا زاوية 45°، متتامتها:",
+                      options: ["45°", "135°", "90°", "315°"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "المثلثات: تصنيف المثلثات",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">تصنيف المثلثات</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 حسب الأضلاع:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>متساوي الأضلاع: ٣ أضلاع متساوية</li><li>متساوي الساقين: ساقان متساويتان</li><li>مختلف الأضلاع: أضلاع مختلفة</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">تصنيف المثلثات</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 حسب الأضلاع:</p><ul class="text-slate-300 space-y-1 pr-4"><li>متساوي الأضلاع: 3 أضلاع متساوية</li><li>متساوي الساقين: ساقان متساويتان</li><li>مختلف الأضلاع: أضلاع مختلفة</li></ul></div>`,
                   quiz: [
                     {
                       q: "مثلث جميع أضلاعه متساوية هو:",
                       options: ["حاد", "متساوي الأضلاع", "قائم", "منفرج"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "مجموع زوايا أي مثلث:",
-                      options: ["٩٠°", "١٨٠°", "٢٧٠°", "٣٦٠°"],
-                      answer: ١,
+                      options: ["90°", "180°", "270°", "360°"],
+                      answer: 1,
                     },
                     {
                       q: "مثلث قائم الزاوية إحدى زواياه:",
-                      options: ["٤٥°", "٩٠°", "٦٠°", "٣٠°"],
-                      answer: ١,
+                      options: ["45°", "90°", "60°", "30°"],
+                      answer: 1,
                     },
                     {
                       q: "مثلث متساوي الساقين له:",
                       options: [
-                        "٣ أضلاع متساوية",
+                        "3 أضلاع متساوية",
                         "ساقان متساويان",
                         "أضلاع مختلفة",
                         "لا شيء",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "المثلث الحاد كل زواياه:",
                       options: [
-                        "أقل من ٩٠°",
-                        "أكبر من ٩٠°",
-                        "تساوي ٩٠°",
+                        "أقل من 90°",
+                        "أكبر من 90°",
+                        "تساوي 90°",
                         "مختلفة",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "الأشكال الرباعية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الأشكال الرباعية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 أنواع الرباعيات:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>المربع: ٤ أضلاع متساوية وزوايا قائمة</li><li>المستطيل: أضلاع متقابلة متساوية وزوايا قائمة</li><li>المعين: ٤ أضلاع متساوية</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الأشكال الرباعية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 أنواع الرباعيات:</p><ul class="text-slate-300 space-y-1 pr-4"><li>المربع: 4 أضلاع متساوية وزوايا قائمة</li><li>المستطيل: أضلاع متقابلة متساوية وزوايا قائمة</li><li>المعين: 4 أضلاع متساوية</li></ul></div>`,
                   quiz: [
                     {
                       q: "مجموع زوايا الشكل الرباعي:",
-                      options: ["١٨٠°", "٢٧٠°", "٣٦٠°", "٩٠°"],
-                      answer: ٢,
+                      options: ["180°", "270°", "360°", "90°"],
+                      answer: 2,
                     },
                     {
                       q: "المربع فيه:",
-                      options: ["٢ قطر", "٣ قطور", "٤ أقطار", "لا قطور"],
-                      answer: ٠,
+                      options: ["2 قطر", "3 قطور", "4 أقطار", "لا قطور"],
+                      answer: 0,
                     },
                     {
                       q: "المستطيل أضلاعه المتقابلة:",
                       options: ["متساوية", "مختلفة", "متعامدة", "متوازية"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "المعين جميع أضلاعه:",
                       options: ["مختلفة", "متساوية", "متقابلة", "متعامدة"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "متوازي الأضلاع فيه:",
@@ -1311,105 +1311,105 @@
                         "أضلاع متساوية",
                         "قطران متساويان",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "المحيط والمساحة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المحيط والمساحة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الصيغ:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>محيط المربع = ٤ × الضلع</li><li>مساحة المربع = الضلع²</li><li>مساحة المستطيل = الطول × العرض</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المحيط والمساحة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الصيغ:</p><ul class="text-slate-300 space-y-1 pr-4"><li>محيط المربع = 4 × الضلع</li><li>مساحة المربع = الضلع²</li><li>مساحة المستطيل = الطول × العرض</li></ul></div>`,
                   quiz: [
                     {
-                      q: "محيط مربع ضلعه ٥ سم:",
-                      options: ["١٠", "١٥", "٢٠", "٢٥"],
-                      answer: ٢,
+                      q: "محيط مربع ضلعه 5 سم:",
+                      options: ["10", "15", "20", "25"],
+                      answer: 2,
                     },
                     {
-                      q: "مساحة مربع ضلعه ٤ سم:",
-                      options: ["٨", "١٦", "٣٢", "٦٤"],
-                      answer: ١,
+                      q: "مساحة مربع ضلعه 4 سم:",
+                      options: ["8", "16", "32", "64"],
+                      answer: 1,
                     },
                     {
-                      q: "مساحة مستطيل طوله ٦ وعرضه ٤:",
-                      options: ["١٠", "٢٠", "٢٤", "١٦"],
-                      answer: ٢,
+                      q: "مساحة مستطيل طوله 6 وعرضه 4:",
+                      options: ["10", "20", "24", "16"],
+                      answer: 2,
                     },
                     {
-                      q: "محيط مستطيل طوله ٨ وعرضه ٣:",
-                      options: ["١١", "٢٢", "٢٤", "٣٢"],
-                      answer: ١,
+                      q: "محيط مستطيل طوله 8 وعرضه 3:",
+                      options: ["11", "22", "24", "32"],
+                      answer: 1,
                     },
                     {
-                      q: "مساحة مثلث القاعدة ١٠ والارتفاع ٦:",
-                      options: ["٣٠", "٦٠", "١٦", "٣٦"],
-                      answer: ٠,
+                      q: "مساحة مثلث القاعدة 10 والارتفاع 6:",
+                      options: ["30", "60", "16", "36"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "القياس (النظام المتري)",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">القياس والنظام المتري</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 وحدات الطول:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>١ كم = ١٠٠٠ م</li><li>١ م = ١٠٠ سم</li><li>١ سم = ١٠ ملم</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">القياس والنظام المتري</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 وحدات الطول:</p><ul class="text-slate-300 space-y-1 pr-4"><li>1 كم = 1000 م</li><li>1 م = 100 سم</li><li>1 سم = 10 ملم</li></ul></div>`,
                   quiz: [
                     {
-                      q: "٥ كم = ؟ م",
-                      options: ["٥٠", "٥٠٠", "٥٠٠٠", "٥٠٠٠٠"],
-                      answer: ٢,
+                      q: "5 كم = ؟ م",
+                      options: ["50", "500", "5000", "50000"],
+                      answer: 2,
                     },
                     {
-                      q: "٣ م = ؟ سم",
-                      options: ["٣٠", "٣٠٠", "٣", "٠.٣"],
-                      answer: ١,
+                      q: "3 م = ؟ سم",
+                      options: ["30", "300", "3", "0.3"],
+                      answer: 1,
                     },
                     {
-                      q: "٢٥٠ سم = ؟ م",
-                      options: ["٠.٢٥", "٢.٥", "٢٥", "٢٥٠"],
-                      answer: ١,
+                      q: "250 سم = ؟ م",
+                      options: ["0.25", "2.5", "25", "250"],
+                      answer: 1,
                     },
                     {
-                      q: "١٠٠٠ ملم = ؟ م",
-                      options: ["٠.١", "٠.٠١", "١", "١٠"],
-                      answer: ٢,
+                      q: "1000 ملم = ؟ م",
+                      options: ["0.1", "0.01", "1", "10"],
+                      answer: 2,
                     },
                     {
-                      q: "٢.٥ كم = ؟ سم",
-                      options: ["٢٥٠", "٢٥٠٠", "٢٥٠٠٠", "٢٥٠٠٠٠"],
-                      answer: ٢,
+                      q: "2.5 كم = ؟ سم",
+                      options: ["250", "2500", "25000", "250000"],
+                      answer: 2,
                     },
                   ],
                 },
                 {
                   title: "الأشكال الثلاثية الأبعاد",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الأشكال الثلاثية الأبعاد</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الأشكال:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>المكعب: ٦ أوجه مربعة</li><li>متوازي المستطيلات: ٦ أوجه مستطيلة</li><li>الأسطوانة: ٢ قاعدة دائرية</li><li>الكرة: سطح منحنِ</li></ul></div><div class="bg-blue-٩٠٠/٣٠ rounded-xl p-٦ mt-٦"><p class="text-cyan-٢٠٠ font-bold mb-٤">📐 مثال: متوازي أبعاده ١×٢×٣</p><svg viewBox="٠ ٠ ٣٠٠ ٢٥٠" class="w-full h-٦٤ mb-٤"><defs><linearGradient id="grad١" x١="٠%" y١="٠%" x٢="١٠٠%" y٢="١٠٠%"><stop offset="٠%" style="stop-color:#٣٨bdf٨;stop-opacity:٠.٨" /><stop offset="١٠٠%" style="stop-color:#٠ea٥e٩;stop-opacity:٠.٨" /></linearGradient><linearGradient id="grad٢" x١="٠%" y١="٠%" x٢="١٠٠%" y٢="١٠٠%"><stop offset="٠%" style="stop-color:#٠٦b٦d٤;stop-opacity:٠.٨" /><stop offset="١٠٠%" style="stop-color:#٠٨٩١b٢;stop-opacity:٠.٨" /></linearGradient></defs><g transform="translate(١٥٠, ١٢٥)"><polygon points="٠,-٦٠ ٨٠,-٣٠ ٨٠,٥٠ ٠,٨٠" fill="url(#grad١)" stroke="#٣٨bdf٨" stroke-width="٢"/><polygon points="٠,-٦٠ -٦٠,-٤٠ -٦٠,٦٠ ٠,٨٠" fill="url(#grad٢)" stroke="#٠٦b٦d٤" stroke-width="٢"/><polygon points="٨٠,-٣٠ ٢٠,-٥٠ ٢٠,٧٠ ٨٠,٥٠" fill="#٠ea٥e٩" stroke="#٣٨bdf٨" stroke-width="٢"/><text x="٤٠" y="١٥" font-size="١٤" fill="white" font-weight="bold" text-anchor="middle">٣</text><text x="-٤٥" y="٢٥" font-size="١٤" fill="white" font-weight="bold" text-anchor="middle">٢</text><text x="٦٥" y="-٥" font-size="١٤" fill="white" font-weight="bold" text-anchor="middle">١</text></g></svg><div class="bg-slate-٩٠٠/٥٠ rounded-lg p-٤"><p class="text-slate-٣٠٠ mb-٣"><strong>📊 الحساب:</strong></p><p class="text-slate-٢٠٠ mb-٢">مساحة السطح = ٢(طول×عرض + طول×ارتفاع + عرض×ارتفاع)</p><p class="text-slate-٢٠٠ mb-٢">= ٢(١×٢ + ١×٣ + ٢×٣)</p><p class="text-slate-٢٠٠ mb-٢">= ٢(٢ + ٣ + ٦)</p><p class="text-emerald-٤٠٠ font-bold">= ٢(١١) = <span class="text-٢xl">٢٢</span></p></div></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الأشكال الثلاثية الأبعاد</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الأشكال:</p><ul class="text-slate-300 space-y-1 pr-4"><li>المكعب: 6 أوجه مربعة</li><li>متوازي المستطيلات: 6 أوجه مستطيلة</li><li>الأسطوانة: 2 قاعدة دائرية</li><li>الكرة: سطح منحنِ</li></ul></div><div class="bg-blue-900/30 rounded-xl p-6 mt-6"><p class="text-cyan-200 font-bold mb-4">📐 مثال: متوازي أبعاده 1×2×3</p><svg viewBox="0 0 300 250" class="w-full h-64 mb-4"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#38bdf8;stop-opacity:0.8" /><stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:0.8" /></linearGradient><linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.8" /><stop offset="100%" style="stop-color:#0891b2;stop-opacity:0.8" /></linearGradient></defs><g transform="translate(150, 125)"><polygon points="0,-60 80,-30 80,50 0,80" fill="url(#grad1)" stroke="#38bdf8" stroke-width="2"/><polygon points="0,-60 -60,-40 -60,60 0,80" fill="url(#grad2)" stroke="#06b6d4" stroke-width="2"/><polygon points="80,-30 20,-50 20,70 80,50" fill="#0ea5e9" stroke="#38bdf8" stroke-width="2"/><text x="40" y="15" font-size="14" fill="white" font-weight="bold" text-anchor="middle">3</text><text x="-45" y="25" font-size="14" fill="white" font-weight="bold" text-anchor="middle">2</text><text x="65" y="-5" font-size="14" fill="white" font-weight="bold" text-anchor="middle">1</text></g></svg><div class="bg-slate-900/50 rounded-lg p-4"><p class="text-slate-300 mb-3"><strong>📊 الحساب:</strong></p><p class="text-slate-200 mb-2">مساحة السطح = 2(طول×عرض + طول×ارتفاع + عرض×ارتفاع)</p><p class="text-slate-200 mb-2">= 2(1×2 + 1×3 + 2×3)</p><p class="text-slate-200 mb-2">= 2(2 + 3 + 6)</p><p class="text-emerald-400 font-bold">= 2(11) = <span class="text-2xl">22</span></p></div></div>`,
                   quiz: [
                     {
                       q: "المكعب له ؟ وجه",
-                      options: ["٤", "٥", "٦", "٨"],
-                      answer: ٢,
+                      options: ["4", "5", "6", "8"],
+                      answer: 2,
                     },
                     {
                       q: "متوازي المستطيلات له ؟ رأس",
-                      options: ["٦", "٨", "١٢", "٤"],
-                      answer: ١,
+                      options: ["6", "8", "12", "4"],
+                      answer: 1,
                     },
                     {
                       q: "الأسطوانة لها:",
                       options: [
-                        "٢ قاعدة دائرية",
-                        "١ قاعدة",
+                        "2 قاعدة دائرية",
+                        "1 قاعدة",
                         "أوجه مربعة",
                         "لا قواعد",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "عدد أحرف المكعب:",
-                      options: ["٦", "٨", "١٢", "١٤"],
-                      answer: ٢,
+                      options: ["6", "8", "12", "14"],
+                      answer: 2,
                     },
                     {
                       q: "حجم المكعب = ؟",
-                      options: ["الضلع²", "الضلع³", "٤ × الضلع", "٦ × الضلع²"],
-                      answer: ١,
+                      options: ["الضلع²", "الضلع³", "4 × الضلع", "6 × الضلع²"],
+                      answer: 1,
                     },
                   ],
                 },
@@ -1421,43 +1421,43 @@
               lessons: [
                 {
                   title: "مقاييس النزعة المركزية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">مقاييس النزعة المركزية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المقاييس الثلاثة:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>الوسط: مجموع القيم ÷ العدد</li><li>الوسيط: القيمة الوسطى</li><li>المنوال: القيمة الأكثر تكراراً</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">مقاييس النزعة المركزية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المقاييس الثلاثة:</p><ul class="text-slate-300 space-y-1 pr-4"><li>الوسط: مجموع القيم ÷ العدد</li><li>الوسيط: القيمة الوسطى</li><li>المنوال: القيمة الأكثر تكراراً</li></ul></div>`,
                   quiz: [
                     {
-                      q: "الوسط الحسابي لـ ٢, ٤, ٦, ٨, ١٠:",
-                      options: ["٤", "٦", "٨", "١٠"],
-                      answer: ١,
+                      q: "الوسط الحسابي لـ 2, 4, 6, 8, 10:",
+                      options: ["4", "6", "8", "10"],
+                      answer: 1,
                     },
                     {
-                      q: "وسيط ١, ٣, ٥, ٧, ٩:",
-                      options: ["٣", "٥", "٧", "٩"],
-                      answer: ١,
+                      q: "وسيط 1, 3, 5, 7, 9:",
+                      options: ["3", "5", "7", "9"],
+                      answer: 1,
                     },
                     {
-                      q: "المنوال لـ ١, ٢, ٢, ٣, ٣, ٣:",
-                      options: ["١", "٢", "٣", "٢.٥"],
-                      answer: ٢,
+                      q: "المنوال لـ 1, 2, 2, 3, 3, 3:",
+                      options: ["1", "2", "3", "2.5"],
+                      answer: 2,
                     },
                     {
-                      q: "الوسط الحسابي ٥, ٥, ٥, ٥:",
-                      options: ["٤", "٥", "٦", "٢٠"],
-                      answer: ١,
+                      q: "الوسط الحسابي 5, 5, 5, 5:",
+                      options: ["4", "5", "6", "20"],
+                      answer: 1,
                     },
                     {
-                      q: "وسيط ٢, ٤, ٦, ٨:",
-                      options: ["٤", "٥", "٦", "٧"],
-                      answer: ١,
+                      q: "وسيط 2, 4, 6, 8:",
+                      options: ["4", "5", "6", "7"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "تمثيل البيانات",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">تمثيل البيانات</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 أنواع التمثيل:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>الأعمدة البيانية</li><li>المدرجات التكرارية</li><li>القطاعات الدائرية</li><li>الخطوط البيانية</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">تمثيل البيانات</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 أنواع التمثيل:</p><ul class="text-slate-300 space-y-1 pr-4"><li>الأعمدة البيانية</li><li>المدرجات التكرارية</li><li>القطاعات الدائرية</li><li>الخطوط البيانية</li></ul></div>`,
                   quiz: [
                     {
                       q: "أفضل طريقة لتمثيل النسب:",
                       options: ["أعمدة", "خطوط", "قطاعات", "جداول"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "الخطوط البيانية تستخدم لـ:",
@@ -1467,84 +1467,84 @@
                         "التكرار",
                         "المتوسط",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "المدرجات التكرارية تظهر:",
                       options: ["النسب", "التغير", "التكرار", "الاتجاه"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
-                      q: "القطاعات الدائرية درجة ٣٦٠° تمثل:",
+                      q: "القطاعات الدائرية درجة 360° تمثل:",
                       options: ["الكل", "النصف", "الربع", "الثلث"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "رسم بياني يظهر تطور الأسعار عبر الأسابيع:",
                       options: ["أعمدة", "خطوط", "قطاعات", "مدرج"],
-                      answer: ١,
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "الاحتمال: حساب احتمال وقوع حدث بسيط",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">حساب الاحتمال</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 قانون الاحتمال:</p><p class="text-slate-٣٠٠">الاحتمال = النواتج المرغوبة ÷ النواتج الممكنة</p><p class="text-slate-٣٠٠ mt-٢">الاحتمال بين ٠ و ١</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">حساب الاحتمال</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 قانون الاحتمال:</p><p class="text-slate-300">الاحتمال = النواتج المرغوبة ÷ النواتج الممكنة</p><p class="text-slate-300 mt-2">الاحتمال بين 0 و 1</p></div>`,
                   quiz: [
                     {
                       q: "احتمال عدد فردي عند رمي نرد:",
-                      options: ["١/٦", "٢/٦", "٣/٦", "٤/٦"],
-                      answer: ٢,
+                      options: ["1/6", "2/6", "3/6", "4/6"],
+                      answer: 2,
                     },
                     {
                       q: "احتمال صورة في رمية عملة:",
-                      options: ["٠", "١/٤", "١/٢", "١"],
-                      answer: ٢,
+                      options: ["0", "1/4", "1/2", "1"],
+                      answer: 2,
                     },
                     {
-                      q: "احتمال الرقم ٥ في نرد:",
-                      options: ["٠", "١/٦", "١/٣", "١/٢"],
-                      answer: ١,
+                      q: "احتمال الرقم 5 في نرد:",
+                      options: ["0", "1/6", "1/3", "1/2"],
+                      answer: 1,
                     },
                     {
                       q: "احتمال حدث مستحيل:",
-                      options: ["١/٢", "١/٤", "٠", "١"],
-                      answer: ٢,
+                      options: ["1/2", "1/4", "0", "1"],
+                      answer: 2,
                     },
                     {
                       q: "احتمال الحدث المؤكد:",
-                      options: ["٠", "١/٢", "١/٤", "١"],
-                      answer: ٣,
+                      options: ["0", "1/2", "1/4", "1"],
+                      answer: 3,
                     },
                   ],
                 },
                 {
                   title: "فضاء العينة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">فضاء العينة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 التعريف:</p><p class="text-slate-٣٠٠">جميع النواتج الممكنة للتجربة</p><p class="text-slate-٣٠٠ mt-٢">رمي عملة: {صورة، كتابة}</p><p class="text-slate-٣٠٠">رمي نرد: {١, ٢, ٣, ٤, ٥, ٦}</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">فضاء العينة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 التعريف:</p><p class="text-slate-300">جميع النواتج الممكنة للتجربة</p><p class="text-slate-300 mt-2">رمي عملة: {صورة، كتابة}</p><p class="text-slate-300">رمي نرد: {1, 2, 3, 4, 5, 6}</p></div>`,
                   quiz: [
                     {
                       q: "فضاء العينة لرمي عملتين:",
-                      options: ["٢", "٤", "٦", "٨"],
-                      answer: ١,
+                      options: ["2", "4", "6", "8"],
+                      answer: 1,
                     },
                     {
-                      q: "عدد النواتج الممكنة لرمي ٣ عملات:",
-                      options: ["٦", "٨", "١٢", "١٦"],
-                      answer: ١,
+                      q: "عدد النواتج الممكنة لرمي 3 عملات:",
+                      options: ["6", "8", "12", "16"],
+                      answer: 1,
                     },
                     {
                       q: "الرسم الشجري يستخدم لـ:",
                       options: ["الرسم", "إيجاد النواتج", "الحساب", "التحليل"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "فضاء العينة لاختيار عدد من ١ إلى ٥:",
-                      options: ["٥", "١٠", "١٥", "٢٠"],
-                      answer: ٠,
+                      q: "فضاء العينة لاختيار عدد من 1 إلى 5:",
+                      options: ["5", "10", "15", "20"],
+                      answer: 0,
                     },
                     {
-                      q: "عدد النواتج لرمي نرد واختيار لون من ٣ ألوان:",
-                      options: ["٦", "٩", "١٨", "٣٦"],
-                      answer: ٢,
+                      q: "عدد النواتج لرمي نرد واختيار لون من 3 ألوان:",
+                      options: ["6", "9", "18", "36"],
+                      answer: 2,
                     },
                   ],
                 },
@@ -1561,206 +1561,206 @@
               lessons: [
                 {
                   title: "الأعداد النسبية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الأعداد النسبية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 التعريف:</p><p class="text-slate-٣٠٠">عدد يمكن كتابته على صورة كسر أ/ب حيث ب ≠ ٠</p><p class="text-slate-٣٠٠ mt-٢">أمثلة: ١/٢, -٣/٤, ٥, -٢</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الأعداد النسبية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 التعريف:</p><p class="text-slate-300">عدد يمكن كتابته على صورة كسر أ/ب حيث ب ≠ 0</p><p class="text-slate-300 mt-2">أمثلة: 1/2, -3/4, 5, -2</p></div>`,
                   quiz: [
                     {
                       q: "أي الأعداد التالية عدد نسبي؟",
-                      options: ["جذر ٣", "ط", "٢/٥", "جذر ٥"],
-                      answer: ٢,
+                      options: ["جذر 3", "ط", "2/5", "جذر 5"],
+                      answer: 2,
                     },
                     {
-                      q: "العدد -٠.٥ يساوي:",
-                      options: ["-١/٢", "١/٢", "-٥", "٥/١٠"],
-                      answer: ٠,
+                      q: "العدد -0.5 يساوي:",
+                      options: ["-1/2", "1/2", "-5", "5/10"],
+                      answer: 0,
                     },
                     {
                       q: "أي الأعداد التالية أكبر؟",
-                      options: ["-٨", "-٣", "-١٠", "-١٥"],
-                      answer: ١,
+                      options: ["-8", "-3", "-10", "-15"],
+                      answer: 1,
                     },
                     {
-                      q: "ترتيب الأعداد تصاعدياً: -٢ ، ١ ، -٥ ، ٣",
+                      q: "ترتيب الأعداد تصاعدياً: -2 ، 1 ، -5 ، 3",
                       options: [
-                        "-٥ ، -٢ ، ١ ، ٣",
-                        "٣ ، ١ ، -٢ ، -٥",
-                        "-٢ ، -٥ ، ١ ، ٣",
-                        "١ ، ٣ ، -٥ ، -٢",
+                        "-5 ، -2 ، 1 ، 3",
+                        "3 ، 1 ، -2 ، -5",
+                        "-2 ، -5 ، 1 ، 3",
+                        "1 ، 3 ، -5 ، -2",
                       ],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "أي الأعداد نسبي؟",
-                      options: ["π", "√٢", "٥/٣", "لا شيء"],
-                      answer: ٢,
+                      options: ["π", "√2", "5/3", "لا شيء"],
+                      answer: 2,
                     },
                     {
-                      q: "هل -٥ عدد نسبي؟",
+                      q: "هل -5 عدد نسبي؟",
                       options: ["نعم", "لا", "ربما", "غير محدد"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
-                      q: "أبسط صورة لـ ٦/٩:",
-                      options: ["٢/٣", "٣/٩", "٦/٩", "١/٣"],
-                      answer: ٠,
+                      q: "أبسط صورة لـ 6/9:",
+                      options: ["2/3", "3/9", "6/9", "1/3"],
+                      answer: 0,
                     },
                     {
-                      q: "العدد -٢/٥ في الصورة العشرية:",
-                      options: ["-٠.٤", "-٠.٢٥", "-٠.٢", "-٢.٥"],
-                      answer: ٠,
+                      q: "العدد -2/5 في الصورة العشرية:",
+                      options: ["-0.4", "-0.25", "-0.2", "-2.5"],
+                      answer: 0,
                     },
                     {
-                      q: "هل ٠ عدد نسبي؟",
+                      q: "هل 0 عدد نسبي؟",
                       options: ["نعم", "لا", "غير محدد", "ربما"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
-                      q: "العدد ٣/٤ = ؟",
-                      options: ["٠.٥", "٠.٧٥", "٠.٢٥", "٠.٣"],
-                      answer: ١,
+                      q: "العدد 3/4 = ؟",
+                      options: ["0.5", "0.75", "0.25", "0.3"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "القوى والأسس",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">القوى والأسس</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 قوانين الأسس:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>a^m × a^n = a^(m+n)</li><li>a^m ÷ a^n = a^(m-n)</li><li>(a^m)^n = a^(mn)</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">القوى والأسس</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 قوانين الأسس:</p><ul class="text-slate-300 space-y-1 pr-4"><li>a^m × a^n = a^(m+n)</li><li>a^m ÷ a^n = a^(m-n)</li><li>(a^m)^n = a^(mn)</li></ul></div>`,
                   quiz: [
                     {
-                      q: "٢³ × ٢² = ؟",
-                      options: ["٢⁵", "٢⁶", "٤⁵", "٣٢"],
-                      answer: ٠,
+                      q: "2³ × 2² = ؟",
+                      options: ["2⁵", "2⁶", "4⁵", "32"],
+                      answer: 0,
                     },
                     {
-                      q: "٣⁴ ÷ ٣² = ؟",
-                      options: ["٣²", "٣⁶", "١.٥²", "٩"],
-                      answer: ٠,
+                      q: "3⁴ ÷ 3² = ؟",
+                      options: ["3²", "3⁶", "1.5²", "9"],
+                      answer: 0,
                     },
                     {
-                      q: "(٢²)³ = ؟",
-                      options: ["٢⁵", "٢⁶", "٨³", "٦٤"],
-                      answer: ١,
+                      q: "(2²)³ = ؟",
+                      options: ["2⁵", "2⁶", "8³", "64"],
+                      answer: 1,
                     },
                     {
-                      q: "٥⁰ = ؟",
-                      options: ["٠", "١", "٥", "غير معرّف"],
-                      answer: ١,
+                      q: "5⁰ = ؟",
+                      options: ["0", "1", "5", "غير معرّف"],
+                      answer: 1,
                     },
                     {
-                      q: "(-٢)⁴ = ؟",
-                      options: ["-١٦", "١٦", "٨", "-٨"],
-                      answer: ١,
+                      q: "(-2)⁴ = ؟",
+                      options: ["-16", "16", "8", "-8"],
+                      answer: 1,
                     },
                     {
-                      q: "٢⁻² = ؟",
-                      options: ["١/٤", "١/٢", "٤", "٢"],
-                      answer: ٠,
+                      q: "2⁻² = ؟",
+                      options: ["1/4", "1/2", "4", "2"],
+                      answer: 0,
                     },
                     {
-                      q: "١٠⁵ = ؟",
-                      options: ["٥٠٠٠٠", "١٠٠٠٠٠", "٥٠٠٠٠٠", "١٠٠٠٠٠٠"],
-                      answer: ١,
+                      q: "10⁵ = ؟",
+                      options: ["50000", "100000", "500000", "1000000"],
+                      answer: 1,
                     },
                     {
-                      q: "(٣²)² = ؟",
-                      options: ["٣⁴", "٣⁶", "٨١", "كلا من أ وب"],
-                      answer: ٢,
+                      q: "(3²)² = ؟",
+                      options: ["3⁴", "3⁶", "81", "كلا من أ وب"],
+                      answer: 2,
                     },
                     {
                       q: "x⁵ × x³ = ؟",
                       options: ["x⁸", "x² ", "x¹⁵", "x⁵³"],
-                      answer: ٠,
+                      answer: 0,
                     },
-                    { q: "٤² = ؟", options: ["٨", "١٦", "١٢", "٢"], answer: ١ },
+                    { q: "4² = ؟", options: ["8", "16", "12", "2"], answer: 1 },
                     {
-                      q: "٦⁰ = ؟",
-                      options: ["٠", "١", "٦", "غير محدد"],
-                      answer: ١,
-                    },
-                    {
-                      q: "٢⁴ × ٢⁻² = ؟",
-                      options: ["٢²", "٢⁶", "٢⁸", "٤"],
-                      answer: ٠,
+                      q: "6⁰ = ؟",
+                      options: ["0", "1", "6", "غير محدد"],
+                      answer: 1,
                     },
                     {
-                      q: "(٥²)⁰ = ؟",
-                      options: ["٠", "١", "٢٥", "٥٠"],
-                      answer: ١,
+                      q: "2⁴ × 2⁻² = ؟",
+                      options: ["2²", "2⁶", "2⁸", "4"],
+                      answer: 0,
+                    },
+                    {
+                      q: "(5²)⁰ = ؟",
+                      options: ["0", "1", "25", "50"],
+                      answer: 1,
                     },
                     {
                       q: "y² × y² × y² = ؟",
-                      options: ["y⁶", "y⁸", "٣y²", "y²³"],
-                      answer: ٠,
+                      options: ["y⁶", "y⁸", "3y²", "y²³"],
+                      answer: 0,
                     },
                     {
-                      q: "١٠³ ÷ ١٠¹ = ؟",
-                      options: ["١٠²", "١٠¹", "١٠٠", "١٠٠٠"],
-                      answer: ٠,
+                      q: "10³ ÷ 10¹ = ؟",
+                      options: ["10²", "10¹", "100", "1000"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "الجذور التربيعية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الجذور التربيعية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 قاعدة:</p><p class="text-slate-٣٠٠">√(أ × ب) = √أ × √ب</p><p class="text-slate-٣٠٠">√(أ/ب) = √أ / √ب</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الجذور التربيعية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 قاعدة:</p><p class="text-slate-300">√(أ × ب) = √أ × √ب</p><p class="text-slate-300">√(أ/ب) = √أ / √ب</p></div>`,
                   quiz: [
                     {
-                      q: "√١٤٤ = ؟",
-                      options: ["١١", "١٢", "١٣", "١٤"],
-                      answer: ١,
+                      q: "√144 = ؟",
+                      options: ["11", "12", "13", "14"],
+                      answer: 1,
                     },
                     {
-                      q: "√(٩ × ٤) = ؟",
-                      options: ["٦", "٣٦", "١٣", "١٢"],
-                      answer: ٠,
+                      q: "√(9 × 4) = ؟",
+                      options: ["6", "36", "13", "12"],
+                      answer: 0,
                     },
                     {
-                      q: "√٠.٢٥ = ؟",
-                      options: ["٠.٥", "٢.٥", "١.٥", "٠.٢٥"],
-                      answer: ٠,
+                      q: "√0.25 = ؟",
+                      options: ["0.5", "2.5", "1.5", "0.25"],
+                      answer: 0,
                     },
                     {
-                      q: "√(١/٤) = ؟",
-                      options: ["١/٢", "١/٤", "٢", "٤"],
-                      answer: ٠,
+                      q: "√(1/4) = ؟",
+                      options: ["1/2", "1/4", "2", "4"],
+                      answer: 0,
                     },
                     {
-                      q: "(√٥)² = ؟",
-                      options: ["٥", "٢٥", "√٥", "٢.٥"],
-                      answer: ٠,
+                      q: "(√5)² = ؟",
+                      options: ["5", "25", "√5", "2.5"],
+                      answer: 0,
                     },
                     {
-                      q: "√٨١ = ؟",
-                      options: ["٨", "٩", "١٠", "١١"],
-                      answer: ١,
+                      q: "√81 = ؟",
+                      options: ["8", "9", "10", "11"],
+                      answer: 1,
                     },
                     {
-                      q: "√١٦٩ = ؟",
-                      options: ["١١", "١٢", "١٣", "١٤"],
-                      answer: ٢,
+                      q: "√169 = ؟",
+                      options: ["11", "12", "13", "14"],
+                      answer: 2,
                     },
                     {
-                      q: "√(١٦/٩) = ؟",
-                      options: ["٤/٣", "١٦/٩", "٣/٤", "٩/١٦"],
-                      answer: ٠,
+                      q: "√(16/9) = ؟",
+                      options: ["4/3", "16/9", "3/4", "9/16"],
+                      answer: 0,
                     },
                     {
-                      q: "ما √١٠٠؟",
-                      options: ["٥", "١٠", "٥٠", "١٠٠"],
-                      answer: ١,
+                      q: "ما √100؟",
+                      options: ["5", "10", "50", "100"],
+                      answer: 1,
                     },
                     {
-                      q: "√٣٦ + √٦٤ = ؟",
-                      options: ["١٠", "١٢", "١٤", "١٠٠"],
-                      answer: ٢,
+                      q: "√36 + √64 = ؟",
+                      options: ["10", "12", "14", "100"],
+                      answer: 2,
                     },
                   ],
                 },
                 {
                   title: "الأعداد الحقيقية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الأعداد الحقيقية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 التصنيف:</p><p class="text-slate-٣٠٠">الأعداد الحقيقية = النسبية + غير النسبية</p><p class="text-slate-٣٠٠ mt-٢">أمثلة غير نسبية: √٢, π, e</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الأعداد الحقيقية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 التصنيف:</p><p class="text-slate-300">الأعداد الحقيقية = النسبية + غير النسبية</p><p class="text-slate-300 mt-2">أمثلة غير نسبية: √2, π, e</p></div>`,
                   quiz: [
                     {
                       q: "π عدد:",
                       options: ["نسبي", "غير نسبي", "صحيح", "طبيعي"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "مجموعة الأعداد الحقيقية تشمل:",
@@ -1770,32 +1770,32 @@
                         "كليهما",
                         "لا شيء",
                       ],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
-                      q: "√٢ عدد:",
+                      q: "√2 عدد:",
                       options: ["صحيح", "نسبي", "غير نسبي", "طبيعي"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "أي من الأعداد التالية عدد حقيقي؟",
-                      options: ["∞", "غير معرّف", "√٩", "جميع السابق"],
-                      answer: ٢,
+                      options: ["∞", "غير معرّف", "√9", "جميع السابق"],
+                      answer: 2,
                     },
                     {
-                      q: "√٤ عدد:",
+                      q: "√4 عدد:",
                       options: ["غير نسبي", "نسبي", "غير حقيقي", "وهمي"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "أي من التالي غير نسبي؟",
-                      options: ["١/٣", "٠.٥", "√٣", "٢"],
-                      answer: ٢,
+                      options: ["1/3", "0.5", "√3", "2"],
+                      answer: 2,
                     },
                     {
-                      q: "ما النظير الضربي للعدد -٢/٥؟",
-                      options: ["٢/٥", "-٥/٢", "-٢/٥", "٥/٢"],
-                      answer: ١,
+                      q: "ما النظير الضربي للعدد -2/5؟",
+                      options: ["2/5", "-5/2", "-2/5", "5/2"],
+                      answer: 1,
                     },
                     {
                       q: "الأعداد الحقيقية تشمل:",
@@ -1805,53 +1805,53 @@
                         "الموجبة والسالبة والصفر",
                         "الموجبة والسالبة فقط",
                       ],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "أي من الأعداد التالية حقيقي؟",
-                      options: ["π", "√٢", "٥/٣", "جميع ما سبق"],
-                      answer: ٣,
+                      options: ["π", "√2", "5/3", "جميع ما سبق"],
+                      answer: 3,
                     },
                   ],
                 },
                 {
                   title: "التناسب المئوي",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">التناسب المئوي</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الصيغة:</p><p class="text-slate-٣٠٠">الجزء / الكل = النسبة المئوية / ١٠٠</p><p class="text-slate-٣٠٠ mt-٢">مثال: ٢٠/١٠٠ = ٢٠%</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">التناسب المئوي</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الصيغة:</p><p class="text-slate-300">الجزء / الكل = النسبة المئوية / 100</p><p class="text-slate-300 mt-2">مثال: 20/100 = 20%</p></div>`,
                   quiz: [
                     {
-                      q: "ما ٤٠% من ٥٠؟",
-                      options: ["١٠", "١٥", "٢٠", "٢٥"],
-                      answer: ٢,
+                      q: "ما 40% من 50؟",
+                      options: ["10", "15", "20", "25"],
+                      answer: 2,
                     },
                     {
-                      q: "إذا ٢٥ من ١٠٠، النسبة المئوية:",
-                      options: ["٢٠%", "٢٥%", "٥٠%", "٧٥%"],
-                      answer: ١,
+                      q: "إذا 25 من 100، النسبة المئوية:",
+                      options: ["20%", "25%", "50%", "75%"],
+                      answer: 1,
                     },
                     {
-                      q: "ما العدد الذي ٢٠% منه = ١٠؟",
-                      options: ["٣٠", "٤٠", "٥٠", "٦٠"],
-                      answer: ٢,
+                      q: "ما العدد الذي 20% منه = 10؟",
+                      options: ["30", "40", "50", "60"],
+                      answer: 2,
                     },
                     {
-                      q: "١٥٠% من ٨٠ = ؟",
-                      options: ["١٠٠", "١١٠", "١٢٠", "١٣٠"],
-                      answer: ٢,
+                      q: "150% من 80 = ؟",
+                      options: ["100", "110", "120", "130"],
+                      answer: 2,
                     },
                     {
-                      q: "حذاء سعره الأصلي ٨٠ ريالاً، ارتفع سعره بنسبة ٢٥%، فكم أصبح سعره الجديد؟",
-                      options: ["٨٥", "٩٥", "١٠٠", "١٠٥"],
-                      answer: ٢,
+                      q: "حذاء سعره الأصلي 80 ريالاً، ارتفع سعره بنسبة 25%، فكم أصبح سعره الجديد؟",
+                      options: ["85", "95", "100", "105"],
+                      answer: 2,
                     },
                     {
-                      q: "ما ١٠% من ٢٠٠؟",
-                      options: ["١٠", "٢٠", "٣٠", "٥٠"],
-                      answer: ١,
+                      q: "ما 10% من 200؟",
+                      options: ["10", "20", "30", "50"],
+                      answer: 1,
                     },
                     {
-                      q: "إذا السعر ٥٠٠ ريال وخصم ١٥%، السعر النهائي:",
-                      options: ["٨٥", "٣١٥", "٤٢٥", "٥١٥"],
-                      answer: ٢,
+                      q: "إذا السعر 500 ريال وخصم 15%، السعر النهائي:",
+                      options: ["85", "315", "425", "515"],
+                      answer: 2,
                     },
                   ],
                 },
@@ -1863,27 +1863,27 @@
               lessons: [
                 {
                   title: "المعادلات والمتباينات",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المعادلات والمتباينات</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الفرق:</p><p class="text-slate-٣٠٠"><strong>المعادلة:</strong> =</p><p class="text-slate-٣٠٠"><strong>المتباينة:</strong> < ، > ، ≤ ، ≥</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المعادلات والمتباينات</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الفرق:</p><p class="text-slate-300"><strong>المعادلة:</strong> =</p><p class="text-slate-300"><strong>المتباينة:</strong> < ، > ، ≤ ، ≥</p></div>`,
                   quiz: [
                     {
-                      q: "حل: ٢س + ٣ < ٩",
-                      options: ["س < ٣", "س > ٣", "س < ٦", "س > ٦"],
-                      answer: ٠,
+                      q: "حل: 2س + 3 < 9",
+                      options: ["س < 3", "س > 3", "س < 6", "س > 6"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: ٣س ≥ ١٢",
-                      options: ["س ≥ ٤", "س ≤ ٣", "س > ٤", "س < ٤"],
-                      answer: ٠,
+                      q: "حل: 3س ≥ 12",
+                      options: ["س ≥ 4", "س ≤ 3", "س > 4", "س < 4"],
+                      answer: 0,
                     },
                     {
-                      q: "متباينة تمثل: عدد أقل من ١٠",
-                      options: ["x > ١٠", "x < ١٠", "x = ١٠", "x ≥ ١٠"],
-                      answer: ١,
+                      q: "متباينة تمثل: عدد أقل من 10",
+                      options: ["x > 10", "x < 10", "x = 10", "x ≥ 10"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: س - ٥ > ٢",
-                      options: ["س > ٧", "س < ٧", "س ≤ ٧", "س ≥ ٧"],
-                      answer: ٠,
+                      q: "حل: س - 5 > 2",
+                      options: ["س > 7", "س < 7", "س ≤ 7", "س ≥ 7"],
+                      answer: 0,
                     },
                     {
                       q: "عند ضرب/قسمة متباينة بسالب:",
@@ -1893,120 +1893,120 @@
                         "تصبح معادلة",
                         "تلغى",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "حل: ٤س + ٥ = ٢١",
-                      options: ["س = ٣", "س = ٤", "س = ٥", "س = ٦"],
-                      answer: ١,
+                      q: "حل: 4س + 5 = 21",
+                      options: ["س = 3", "س = 4", "س = 5", "س = 6"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: -٢س < ٨",
-                      options: ["س < -٤", "س > -٤", "س < ٤", "س > ٤"],
-                      answer: ١,
+                      q: "حل: -2س < 8",
+                      options: ["س < -4", "س > -4", "س < 4", "س > 4"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: س/٢ = ١٠",
-                      options: ["٢٠", "٥", "١٥", "٢٥"],
-                      answer: ٠,
+                      q: "حل: س/2 = 10",
+                      options: ["20", "5", "15", "25"],
+                      answer: 0,
                     },
                     {
-                      q: "عدد مضاف إلى ٥ يساوي ١٢:",
+                      q: "عدد مضاف إلى 5 يساوي 12:",
                       options: [
-                        "x + ٥ < ١٢",
-                        "x + ٥ > ١٢",
-                        "x + ٥ = ١٢",
-                        "x + ٥ ≥ ١٢",
+                        "x + 5 < 12",
+                        "x + 5 > 12",
+                        "x + 5 = 12",
+                        "x + 5 ≥ 12",
                       ],
-                      answer: ٢,
+                      answer: 2,
                     },
                   ],
                 },
                 {
                   title: "المتباينات الخطية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المتباينات الخطية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الحل:</p><p class="text-slate-٣٠٠">تحل مثل المعادلة مع مراعاة انعكاس الإشارة عند الضرب أو القسمة بعدد سالب</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المتباينات الخطية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الحل:</p><p class="text-slate-300">تحل مثل المعادلة مع مراعاة انعكاس الإشارة عند الضرب أو القسمة بعدد سالب</p></div>`,
                   quiz: [
                     {
-                      q: "حل: ٣x - ٦ > ٠",
-                      options: ["x > ٢", "x < ٢", "x > ٦", "x < ٦"],
-                      answer: ٠,
+                      q: "حل: 3x - 6 > 0",
+                      options: ["x > 2", "x < 2", "x > 6", "x < 6"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: -x + ٤ ≤ ٧",
-                      options: ["x ≥ -٣", "x ≤ -٣", "x ≥ ٣", "x ≤ ٣"],
-                      answer: ٠,
+                      q: "حل: -x + 4 ≤ 7",
+                      options: ["x ≥ -3", "x ≤ -3", "x ≥ 3", "x ≤ 3"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: ٢x + ١ < ٥",
-                      options: ["x < ٢", "x > ٢", "x < ٣", "x > ٣"],
-                      answer: ٠,
+                      q: "حل: 2x + 1 < 5",
+                      options: ["x < 2", "x > 2", "x < 3", "x > 3"],
+                      answer: 0,
                     },
                     {
-                      q: "حل: -٤x ≥ ١٢",
-                      options: ["x ≥ -٣", "x ≤ -٣", "x ≥ ٣", "x ≤ ٣"],
-                      answer: ١,
+                      q: "حل: -4x ≥ 12",
+                      options: ["x ≥ -3", "x ≤ -3", "x ≥ 3", "x ≤ 3"],
+                      answer: 1,
                     },
                     {
-                      q: "حل: x/٣ + ٢ > ٥",
-                      options: ["x > ٩", "x < ٩", "x > ٣", "x < ٣"],
-                      answer: ٠,
+                      q: "حل: x/3 + 2 > 5",
+                      options: ["x > 9", "x < 9", "x > 3", "x < 3"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "الدوال الخطية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الدوال الخطية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الصيغة العامة:</p><p class="text-slate-٣٠٠">y = mx + b</p><p class="text-slate-٣٠٠">m = الميل، b = الجزء المقطوع من y</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الدوال الخطية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الصيغة العامة:</p><p class="text-slate-300">y = mx + b</p><p class="text-slate-300">m = الميل، b = الجزء المقطوع من y</p></div>`,
                   quiz: [
                     {
-                      q: "ميل الدالة y = ٣x + ٢:",
-                      options: ["٢", "٣", "٥", "٦"],
-                      answer: ١,
+                      q: "ميل الدالة y = 3x + 2:",
+                      options: ["2", "3", "5", "6"],
+                      answer: 1,
                     },
                     {
-                      q: "الجزء المقطوع من y في y = -x + ٥:",
-                      options: ["-١", "٥", "-٥", "١"],
-                      answer: ١,
+                      q: "الجزء المقطوع من y في y = -x + 5:",
+                      options: ["-1", "5", "-5", "1"],
+                      answer: 1,
                     },
                     {
-                      q: "إذا y = ٢x، فما y عند x = ٣؟",
-                      options: ["٥", "٦", "٨", "٩"],
-                      answer: ١,
+                      q: "إذا y = 2x، فما y عند x = 3؟",
+                      options: ["5", "6", "8", "9"],
+                      answer: 1,
                     },
                     {
-                      q: "الدالة y = ٤ هي:",
+                      q: "الدالة y = 4 هي:",
                       options: ["خطية", "تربيعية", "ثابتة", "أسية"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "ميل خط أفقي:",
-                      options: ["١", "٠", "غير معرّف", "-١"],
-                      answer: ١,
+                      options: ["1", "0", "غير معرّف", "-1"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "أنظمة المعادلات الخطية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">أنظمة المعادلات الخطية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 طرق الحل:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>التعويض</li><li>الحذف</li><li>الرسم البياني</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">أنظمة المعادلات الخطية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 طرق الحل:</p><ul class="text-slate-300 space-y-1 pr-4"><li>التعويض</li><li>الحذف</li><li>الرسم البياني</li></ul></div>`,
                   quiz: [
                     {
-                      q: "حل: x + y = ٥, x - y = ١",
-                      options: ["x=٣, y=٢", "x=٢, y=٣", "x=٤, y=١", "x=١, y=٤"],
-                      answer: ٠,
+                      q: "حل: x + y = 5, x - y = 1",
+                      options: ["x=3, y=2", "x=2, y=3", "x=4, y=1", "x=1, y=4"],
+                      answer: 0,
                     },
                     {
                       q: "نقطة تقاطع خطين هي:",
                       options: ["الميل", "الحل", "المقطع", "القمة"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "خطان متوازيان لهما:",
                       options: ["حل واحد", "لا حل", "حلول لانهائية", "حلان"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "إذا x = ٢y و x + y = ٦:",
-                      options: ["x=٤, y=٢", "x=٣, y=٣", "x=٢, y=٤", "x=٦, y=٠"],
-                      answer: ٠,
+                      q: "إذا x = 2y و x + y = 6:",
+                      options: ["x=4, y=2", "x=3, y=3", "x=2, y=4", "x=6, y=0"],
+                      answer: 0,
                     },
                     {
                       q: "نظام له حلول لانهائية عندما:",
@@ -2016,38 +2016,38 @@
                         "الخطان متوازيان",
                         "لا شيء",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "كثيرات الحدود",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">كثيرات الحدود</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المفاهيم:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>أحادي الحد: ٣x²</li><li>ثنائي الحد: ٢x + ٥</li><li>ثلاثي الحد: x² + ٣x + ٢</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">كثيرات الحدود</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المفاهيم:</p><ul class="text-slate-300 space-y-1 pr-4"><li>أحادي الحد: 3x²</li><li>ثنائي الحد: 2x + 5</li><li>ثلاثي الحد: x² + 3x + 2</li></ul></div>`,
                   quiz: [
                     {
-                      q: "درجة كثيرة الحدود ٣x⁴ + ٢x - ١:",
-                      options: ["١", "٢", "٣", "٤"],
-                      answer: ٣,
+                      q: "درجة كثيرة الحدود 3x⁴ + 2x - 1:",
+                      options: ["1", "2", "3", "4"],
+                      answer: 3,
                     },
                     {
-                      q: "(٢x + ٣) + (x - ١) = ؟",
-                      options: ["٣x + ٢", "٣x + ٤", "٢x + ٢", "x + ٢"],
-                      answer: ٠,
+                      q: "(2x + 3) + (x - 1) = ؟",
+                      options: ["3x + 2", "3x + 4", "2x + 2", "x + 2"],
+                      answer: 0,
                     },
                     {
-                      q: "(٤x² - x) - (٢x² + ٣x) = ؟",
-                      options: ["٢x² - ٤x", "٢x² + ٢x", "٦x² - ٤x", "٦x² + ٢x"],
-                      answer: ٠,
+                      q: "(4x² - x) - (2x² + 3x) = ؟",
+                      options: ["2x² - 4x", "2x² + 2x", "6x² - 4x", "6x² + 2x"],
+                      answer: 0,
                     },
                     {
-                      q: "٢(٣x + ١) = ؟",
-                      options: ["٦x + ١", "٦x + ٢", "٥x + ٢", "٣x + ٢"],
-                      answer: ١,
+                      q: "2(3x + 1) = ؟",
+                      options: ["6x + 1", "6x + 2", "5x + 2", "3x + 2"],
+                      answer: 1,
                     },
                     {
-                      q: "عدد حدود ٥x³ - ٢x + ٧:",
-                      options: ["١", "٢", "٣", "٤"],
-                      answer: ٢,
+                      q: "عدد حدود 5x³ - 2x + 7:",
+                      options: ["1", "2", "3", "4"],
+                      answer: 2,
                     },
                   ],
                 },
@@ -2059,69 +2059,69 @@
               lessons: [
                 {
                   title: "نظرية فيثاغورس",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">نظرية فيثاغورس</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 النظرية:</p><p class="text-slate-٣٠٠">في المثلث القائم: أ² + ب² = ج²</p><p class="text-slate-٣٠٠">حيث ج هو الوتر (أطول ضلع)</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">نظرية فيثاغورس</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 النظرية:</p><p class="text-slate-300">في المثلث القائم: أ² + ب² = ج²</p><p class="text-slate-300">حيث ج هو الوتر (أطول ضلع)</p></div>`,
                   quiz: [
                     {
-                      q: "إذا أ=٣، ب=٤، الوتر=؟",
-                      options: ["٥", "٧", "١٢", "٢٥"],
-                      answer: ٠,
+                      q: "إذا أ=3، ب=4، الوتر=؟",
+                      options: ["5", "7", "12", "25"],
+                      answer: 0,
                     },
                     {
-                      q: "إذا أ=٥، ج=١٣، ب=؟",
-                      options: ["٨", "١٢", "١٨", "١٠"],
-                      answer: ١,
+                      q: "إذا أ=5، ج=13، ب=؟",
+                      options: ["8", "12", "18", "10"],
+                      answer: 1,
                     },
                     {
-                      q: "هل ٦, ٨, ١٠ ثلاثية فيثاغورس؟",
+                      q: "هل 6, 8, 10 ثلاثية فيثاغورس؟",
                       options: ["نعم", "لا", "ربما", "غير واضح"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "الوتر هو:",
                       options: ["أقصر ضلع", "أطول ضلع", "أي ضلع", "القاعدة"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "إذا أ=٨، ب=١٥، الوتر=؟",
-                      options: ["١٧", "٢٣", "١١٣", "٢٠"],
-                      answer: ٠,
+                      q: "إذا أ=8، ب=15، الوتر=؟",
+                      options: ["17", "23", "113", "20"],
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "التحويلات الهندسية",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">التحويلات الهندسية</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الأنواع:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>الانسحاب (الإزاحة)</li><li>الانعكاس (المرآة)</li><li>الدوران</li><li>التمدد (التكبير/التصغير)</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">التحويلات الهندسية</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الأنواع:</p><ul class="text-slate-300 space-y-1 pr-4"><li>الانسحاب (الإزاحة)</li><li>الانعكاس (المرآة)</li><li>الدوران</li><li>التمدد (التكبير/التصغير)</li></ul></div>`,
                   quiz: [
                     {
                       q: "الانسحاب يغير:",
                       options: ["الحجم", "الشكل", "الموقع", "الزوايا"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "الانعكاس حول محور y يغير:",
                       options: ["x إلى -x", "y إلى -y", "كلاهما", "لا شيء"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
-                      q: "دوران ١٨٠° يعادل:",
+                      q: "دوران 180° يعادل:",
                       options: ["انسحاب", "انعكاس", "تمدد", "تصغير"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "التمدد بمعامل ٢ يجعل الشكل:",
+                      q: "التمدد بمعامل 2 يجعل الشكل:",
                       options: ["أصغر", "أكبر", "نفسه", "مقلوب"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "أي تحويل يحافظ على الحجم؟",
                       options: ["الانسحاب", "التمدد", "التصغير", "التكبير"],
-                      answer: ٠,
+                      answer: 0,
                     },
                   ],
                 },
                 {
                   title: "التشابه والتطابق",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">التشابه والتطابق</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الفرق:</p><p class="text-slate-٣٠٠"><strong>التطابق:</strong> نفس الشكل ونفس الحجم</p><p class="text-slate-٣٠٠"><strong>التشابه:</strong> نفس الشكل لكن حجم مختلف</p></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">التشابه والتطابق</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الفرق:</p><p class="text-slate-300"><strong>التطابق:</strong> نفس الشكل ونفس الحجم</p><p class="text-slate-300"><strong>التشابه:</strong> نفس الشكل لكن حجم مختلف</p></div>`,
                   quiz: [
                     {
                       q: "شكلان متطابقان لهما:",
@@ -2131,79 +2131,79 @@
                         "نفس الشكل والحجم",
                         "لا شيء",
                       ],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "مثلثان متشابهان زواياهما:",
                       options: ["مختلفة", "متساوية", "متكاملة", "متتامة"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "نسبة التشابه ١:٢ تعني:",
+                      q: "نسبة التشابه 1:2 تعني:",
                       options: [
                         "نفس الحجم",
                         "الثاني ضعف الأول",
                         "الأول ضعف الثاني",
                         "لا علاقة",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "شكلان متشابهان أضلاعهما:",
                       options: ["متساوية", "متناسبة", "مختلفة", "لا علاقة"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "كل الدوائر:",
                       options: ["متطابقة", "متشابهة", "مختلفة", "لا علاقة"],
-                      answer: ١,
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "حجم المنشور والأسطوانة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">حجم المنشور والأسطوانة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الصيغ:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>حجم المنشور = مساحة القاعدة × الارتفاع</li><li>حجم الأسطوانة = π × نق² × ع</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">حجم المنشور والأسطوانة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الصيغ:</p><ul class="text-slate-300 space-y-1 pr-4"><li>حجم المنشور = مساحة القاعدة × الارتفاع</li><li>حجم الأسطوانة = π × نق² × ع</li></ul></div>`,
                   quiz: [
                     {
-                      q: "حجم منشور مساحة قاعدته ٢٠ وارتفاعه ٥:",
-                      options: ["٢٥", "١٠٠", "٢٠٠", "٤٠٠"],
-                      answer: ١,
+                      q: "حجم منشور مساحة قاعدته 20 وارتفاعه 5:",
+                      options: ["25", "100", "200", "400"],
+                      answer: 1,
                     },
                     {
-                      q: "حجم أسطوانة نصف قطرها ٣ وارتفاعها ١٠ (تقريباً):",
-                      options: ["٩٠π", "٣٠π", "٩π", "١٠٠π"],
-                      answer: ٠,
+                      q: "حجم أسطوانة نصف قطرها 3 وارتفاعها 10 (تقريباً):",
+                      options: ["90π", "30π", "9π", "100π"],
+                      answer: 0,
                     },
                     {
                       q: "إذا تضاعف ارتفاع المنشور، الحجم:",
                       options: ["يتضاعف", "يتربع", "لا يتغير", "ينتصف"],
-                      answer: ٠,
+                      answer: 0,
                     },
                     {
                       q: "وحدة قياس الحجم:",
                       options: ["سم", "سم²", "سم³", "سم⁴"],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
-                      q: "حجم مكعب ضلعه ٣ سم:",
-                      options: ["٩", "١٨", "٢٧", "٣٦"],
-                      answer: ٢,
+                      q: "حجم مكعب ضلعه 3 سم:",
+                      options: ["9", "18", "27", "36"],
+                      answer: 2,
                     },
                   ],
                 },
                 {
                   title: "مساحة سطح المنشور والأسطوانة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">مساحة سطح المنشور والأسطوانة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الصيغ:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>مساحة سطح المنشور = ٢ × مساحة القاعدة + محيط القاعدة × الارتفاع</li><li>مساحة سطح الأسطوانة = ٢πنق² + ٢πنق × ع</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">مساحة سطح المنشور والأسطوانة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الصيغ:</p><ul class="text-slate-300 space-y-1 pr-4"><li>مساحة سطح المنشور = 2 × مساحة القاعدة + محيط القاعدة × الارتفاع</li><li>مساحة سطح الأسطوانة = 2πنق² + 2πنق × ع</li></ul></div>`,
                   quiz: [
                     {
-                      q: "مساحة سطح مكعب ضلعه ٤:",
-                      options: ["٦٤", "٩٦", "٢٤", "١٦"],
-                      answer: ١,
+                      q: "مساحة سطح مكعب ضلعه 4:",
+                      options: ["64", "96", "24", "16"],
+                      answer: 1,
                     },
                     {
                       q: "عدد أوجه المنشور الثلاثي:",
-                      options: ["٣", "٤", "٥", "٦"],
-                      answer: ٢,
+                      options: ["3", "4", "5", "6"],
+                      answer: 2,
                     },
                     {
                       q: "مساحة سطح أسطوانة تشمل:",
@@ -2213,17 +2213,17 @@
                         "قاعدتين + سطح جانبي",
                         "لا شيء",
                       ],
-                      answer: ٢,
+                      answer: 2,
                     },
                     {
                       q: "وحدة مساحة السطح:",
                       options: ["سم", "سم²", "سم³", "م"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "مساحة سطح متوازي مستطيلات أبعاده ٢×٣×٤:",
-                      options: ["٢٤", "٥٢", "٤٨", "٢٦"],
-                      answer: ١,
+                      q: "مساحة سطح متوازي مستطيلات أبعاده 2×3×4:",
+                      options: ["24", "52", "48", "26"],
+                      answer: 1,
                     },
                   ],
                 },
@@ -2235,48 +2235,48 @@
               lessons: [
                 {
                   title: "المدى والانحراف المعياري",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">المدى والانحراف المعياري</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 المفاهيم:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>المدى = أكبر قيمة - أصغر قيمة</li><li>الانحراف المعياري: مقياس تشتت البيانات</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">المدى والانحراف المعياري</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 المفاهيم:</p><ul class="text-slate-300 space-y-1 pr-4"><li>المدى = أكبر قيمة - أصغر قيمة</li><li>الانحراف المعياري: مقياس تشتت البيانات</li></ul></div>`,
                   quiz: [
                     {
-                      q: "المدى لـ ٣, ٧, ١, ٩, ٥:",
-                      options: ["٤", "٦", "٨", "١٠"],
-                      answer: ٢,
+                      q: "المدى لـ 3, 7, 1, 9, 5:",
+                      options: ["4", "6", "8", "10"],
+                      answer: 2,
                     },
                     {
                       q: "إذا كانت البيانات متقاربة، الانحراف المعياري:",
                       options: ["كبير", "صغير", "صفر", "سالب"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "المدى لـ ١٠, ١٠, ١٠:",
-                      options: ["٠", "١٠", "٣٠", "٢٠"],
-                      answer: ٠,
+                      q: "المدى لـ 10, 10, 10:",
+                      options: ["0", "10", "30", "20"],
+                      answer: 0,
                     },
                     {
                       q: "الانحراف المعياري يقيس:",
                       options: ["المركز", "التشتت", "النسبة", "الميل"],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "المدى لـ ٢, ٥, ٨, ١١, ١٤:",
-                      options: ["٩", "١٢", "٣", "١٤"],
-                      answer: ١,
+                      q: "المدى لـ 2, 5, 8, 11, 14:",
+                      options: ["9", "12", "3", "14"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "الاحتمالات المركبة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">الاحتمالات المركبة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 القواعد:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>P(A و B) = P(A) × P(B) (أحداث مستقلة)</li><li>P(A أو B) = P(A) + P(B) - P(A و B)</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">الاحتمالات المركبة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 القواعد:</p><ul class="text-slate-300 space-y-1 pr-4"><li>P(A و B) = P(A) × P(B) (أحداث مستقلة)</li><li>P(A أو B) = P(A) + P(B) - P(A و B)</li></ul></div>`,
                   quiz: [
                     {
                       q: "احتمال ظهور صورة مرتين في رمي عملة مرتين:",
-                      options: ["١/٢", "١/٤", "٣/٤", "١"],
-                      answer: ١,
+                      options: ["1/2", "1/4", "3/4", "1"],
+                      answer: 1,
                     },
                     {
-                      q: "رمي نرد مرتين، احتمال ٦ مرتين:",
-                      options: ["١/٦", "١/١٢", "١/٣٦", "٢/٦"],
-                      answer: ٢,
+                      q: "رمي نرد مرتين، احتمال 6 مرتين:",
+                      options: ["1/6", "1/12", "1/36", "2/6"],
+                      answer: 2,
                     },
                     {
                       q: "حدثان مستقلان:",
@@ -2286,23 +2286,23 @@
                         "متنافيان",
                         "متكاملان",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "P(A) = ٠.٣, P(B) = ٠.٥ (مستقلان)، P(A و B):",
-                      options: ["٠.٨", "٠.١٥", "٠.٢", "٠.٣٥"],
-                      answer: ١,
+                      q: "P(A) = 0.3, P(B) = 0.5 (مستقلان)، P(A و B):",
+                      options: ["0.8", "0.15", "0.2", "0.35"],
+                      answer: 1,
                     },
                     {
-                      q: "احتمال عدم وقوع حدث احتماله ٠.٧:",
-                      options: ["٠.٧", "٠.٣", "١", "٠"],
-                      answer: ١,
+                      q: "احتمال عدم وقوع حدث احتماله 0.7:",
+                      options: ["0.7", "0.3", "1", "0"],
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "التمثيلات البيانية المتقدمة",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">التمثيلات البيانية المتقدمة</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 الأنواع المتقدمة:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>الصندوق وطرفيه (Box Plot)</li><li>الرسم النقطي (Scatter Plot)</li><li>المضلع التكراري</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">التمثيلات البيانية المتقدمة</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 الأنواع المتقدمة:</p><ul class="text-slate-300 space-y-1 pr-4"><li>الصندوق وطرفيه (Box Plot)</li><li>الرسم النقطي (Scatter Plot)</li><li>المضلع التكراري</li></ul></div>`,
                   quiz: [
                     {
                       q: "الصندوق وطرفيه يظهر:",
@@ -2312,7 +2312,7 @@
                         "المنوال",
                         "المتوسط",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
                       q: "الرسم النقطي يستخدم لـ:",
@@ -2322,17 +2322,17 @@
                         "التكرار",
                         "النسبة",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                     {
-                      q: "الربيع الأول (Q١) يقسم:",
-                      options: ["٢٥% أدنى", "٥٠% أدنى", "٧٥% أدنى", "١٠٠%"],
-                      answer: ٠,
+                      q: "الربيع الأول (Q1) يقسم:",
+                      options: ["25% أدنى", "50% أدنى", "75% أدنى", "100%"],
+                      answer: 0,
                     },
                     {
                       q: "المدى الربيعي = ؟",
-                      options: ["Q٣ - Q١", "Q٣ + Q١", "Q٢ - Q١", "Q٣ × Q١"],
-                      answer: ٠,
+                      options: ["Q3 - Q1", "Q3 + Q1", "Q2 - Q1", "Q3 × Q1"],
+                      answer: 0,
                     },
                     {
                       q: "النقاط المتطرفة (outliers):",
@@ -2342,38 +2342,38 @@
                         "قريبة من الوسط",
                         "لا وجود لها",
                       ],
-                      answer: ١,
+                      answer: 1,
                     },
                   ],
                 },
                 {
                   title: "العد والتوافيق",
-                  content: `<h٣ class="text-xl font-bold text-cyan-٣٠٠ mb-٤">العد والتوافيق</h٣><div class="bg-slate-٨٠٠/٥٠ rounded-xl p-٤ mb-٤"><p class="text-cyan-٢٠٠ font-bold mb-٢">📌 مبادئ العد:</p><ul class="text-slate-٣٠٠ space-y-١ pr-٤"><li>مبدأ الضرب: إذا كان هناك m طريقة و n طريقة، فالإجمالي m × n</li><li>التباديل: ترتيب مهم P(n,r) = n!/(n-r)!</li><li>التوافيق: ترتيب غير مهم C(n,r) = n!/[r!(n-r)!]</li></ul></div>`,
+                  content: `<h3 class="text-xl font-bold text-cyan-300 mb-4">العد والتوافيق</h3><div class="bg-slate-800/50 rounded-xl p-4 mb-4"><p class="text-cyan-200 font-bold mb-2">📌 مبادئ العد:</p><ul class="text-slate-300 space-y-1 pr-4"><li>مبدأ الضرب: إذا كان هناك m طريقة و n طريقة، فالإجمالي m × n</li><li>التباديل: ترتيب مهم P(n,r) = n!/(n-r)!</li><li>التوافيق: ترتيب غير مهم C(n,r) = n!/[r!(n-r)!]</li></ul></div>`,
                   quiz: [
                     {
-                      q: "عدد طرق ترتيب ٣ أشخاص:",
-                      options: ["٣", "٦", "٩", "١٢"],
-                      answer: ١,
+                      q: "عدد طرق ترتيب 3 أشخاص:",
+                      options: ["3", "6", "9", "12"],
+                      answer: 1,
                     },
                     {
-                      q: "٤! = ؟",
-                      options: ["٤", "١٢", "٢٤", "١٢٠"],
-                      answer: ٢,
+                      q: "4! = ؟",
+                      options: ["4", "12", "24", "120"],
+                      answer: 2,
                     },
                     {
-                      q: "C(٥,٢) = ؟",
-                      options: ["٥", "١٠", "٢٠", "٦٠"],
-                      answer: ١,
+                      q: "C(5,2) = ؟",
+                      options: ["5", "10", "20", "60"],
+                      answer: 1,
                     },
                     {
-                      q: "عدد طرق اختيار ٢ من ٤ (بدون ترتيب):",
-                      options: ["٤", "٦", "٨", "١٢"],
-                      answer: ١,
+                      q: "عدد طرق اختيار 2 من 4 (بدون ترتيب):",
+                      options: ["4", "6", "8", "12"],
+                      answer: 1,
                     },
                     {
-                      q: "P(٤,٢) = ؟",
-                      options: ["٦", "٨", "١٢", "٢٤"],
-                      answer: ٢,
+                      q: "P(4,2) = ؟",
+                      options: ["6", "8", "12", "24"],
+                      answer: 2,
                     },
                   ],
                 },
@@ -2399,7 +2399,7 @@
         inp.value = "";
         document.getElementById("name-error").classList.add("hidden");
         document.getElementById("name-modal").classList.remove("hidden");
-        setTimeout(() => inp.focus(), ١٠٠);
+        setTimeout(() => inp.focus(), 100);
       }
 
       function confirmName() {
@@ -2423,7 +2423,7 @@
         document.getElementById("hero-section").classList.add("hidden");
         document.getElementById("leaderboard-section").classList.add("hidden");
         document.getElementById("subjects-section").classList.remove("hidden");
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function showUnits(grade) {
@@ -2444,11 +2444,11 @@
 
         data.units.forEach((unit, idx) => {
           const card = document.createElement("div");
-          card.className = "unit-card rounded-٢xl p-٥";
+          card.className = "unit-card rounded-2xl p-5";
           card.innerHTML = `
-          <div class="text-٣xl mb-٣">${unit.emoji}</div>
-          <h٣ class="text-base font-bold mb-١" style="color:#٢D٢٦٤٠;">${unit.title}</h٣>
-          <p class="text-xs" style="color:#٩٤a٣b٨;">${unit.lessons.length} دروس</p>
+          <div class="text-3xl mb-3">${unit.emoji}</div>
+          <h3 class="text-base font-bold mb-1" style="color:#2D2640;">${unit.title}</h3>
+          <p class="text-xs" style="color:#94a3b8;">${unit.lessons.length} دروس</p>
         `;
           card.onclick = () => showLessons(idx);
           grid.appendChild(card);
@@ -2456,7 +2456,7 @@
 
         document.getElementById("subjects-section").classList.add("hidden");
         document.getElementById("units-section").classList.remove("hidden");
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
       }
 
@@ -2469,14 +2469,14 @@
 
         unit.lessons.forEach((lesson, idx) => {
           const card = document.createElement("div");
-          card.className = "lesson-card rounded-xl p-٤ flex items-center gap-٤";
+          card.className = "lesson-card rounded-xl p-4 flex items-center gap-4";
           card.innerHTML = `
-          <div class="w-١٠ h-١٠ rounded-xl flex items-center justify-center font-black text-sm flex-shrink-٠" style="background:linear-gradient(١٣٥deg,rgba(١٢٤,٥٨,٢٣٧,٠.١٥),rgba(٢٣٦,٧٢,١٥٣,٠.١٥));color:#٧C٣AED;">${idx + ١}</div>
-          <div class="flex-١">
-            <h٣ class="font-bold text-sm mb-٠.٥" style="color:#٢D٢٦٤٠;">${lesson.title}</h٣>
-            <p class="text-xs" style="color:#٩٤a٣b٨;">${lesson.quiz.length} أسئلة</p>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm flex-shrink-0" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.15));color:#7C3AED;">${idx + 1}</div>
+          <div class="flex-1">
+            <h3 class="font-bold text-sm mb-0.5" style="color:#2D2640;">${lesson.title}</h3>
+            <p class="text-xs" style="color:#94a3b8;">${lesson.quiz.length} أسئلة</p>
           </div>
-          <i data-lucide="chevron-left" style="width:١٨px;height:١٨px;color:#C٤B٥FD;"></i>
+          <i data-lucide="chevron-left" style="width:18px;height:18px;color:#C4B5FD;"></i>
         `;
           card.onclick = () => showLessonContent(idx);
           grid.appendChild(card);
@@ -2484,7 +2484,7 @@
 
         document.getElementById("units-section").classList.add("hidden");
         document.getElementById("lessons-section").classList.remove("hidden");
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
       }
 
@@ -2501,9 +2501,9 @@
 
         const quizBtn = document.createElement("button");
         quizBtn.className =
-          "glow-btn w-full mt-٦ py-٣ px-٦ rounded-٢xl text-white font-bold text-lg flex items-center justify-center gap-٢";
+          "glow-btn w-full mt-6 py-3 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2";
         quizBtn.innerHTML =
-          '<i data-lucide="brain" style="width:٢٠px;height:٢٠px;"></i> <span>ابدأ الاختبار</span>';
+          '<i data-lucide="brain" style="width:20px;height:20px;"></i> <span>ابدأ الاختبار</span>';
         quizBtn.onclick = () => openQuiz(lessonIdx);
         content.appendChild(quizBtn);
 
@@ -2511,7 +2511,7 @@
         document
           .getElementById("lesson-content-section")
           .classList.remove("hidden");
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
       }
 
@@ -2542,7 +2542,7 @@
         } else if (target === "lessons") {
           document.getElementById("lessons-section").classList.remove("hidden");
         }
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
       }
 
@@ -2560,7 +2560,7 @@
           );
           if (resp.ok) {
             const dbQs = await resp.json();
-            if (dbQs.length > ٠) {
+            if (dbQs.length > 0) {
               quizArr = dbQs.map((q) => ({
                 q: q.question_text,
                 options: [q.option_a, q.option_b, q.option_c, q.option_d],
@@ -2572,14 +2572,14 @@
         } catch (e) {}
 
         // إذا لم تتوفر أسئلة من قاعدة البيانات، استخدم الأسئلة الثابتة احتياطياً
-        if (quizArr.length === ٠) {
+        if (quizArr.length === 0) {
           quizArr = lesson.quiz.slice();
         }
 
         window._quizState = {
           quiz: quizArr,
-          currentQuestion: ٠,
-          score: ٠,
+          currentQuestion: 0,
+          score: 0,
           answers: [],
           finished: false,
         };
@@ -2602,30 +2602,30 @@
         document.getElementById("quiz-section").classList.remove("hidden");
 
         displayCurrentQuestion();
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function displayCurrentQuestion() {
         const state = window._quizState;
         const q = state.quiz[state.currentQuestion];
         const container = document.getElementById("quiz-question-container");
-        const pct = ((state.currentQuestion + ١) / state.quiz.length) * ١٠٠;
+        const pct = ((state.currentQuestion + 1) / state.quiz.length) * 100;
 
         document.getElementById("current-q").textContent =
-          state.currentQuestion + ١;
+          state.currentQuestion + 1;
         document.getElementById("progress-fill").style.width = pct + "%";
         const progressDiv = document.getElementById("quiz-progress");
         if (progressDiv) {
-          progressDiv.innerHTML = `السؤال <span id="current-q">${state.currentQuestion + ١}</span> من <span id="total-q">${state.quiz.length}</span>`;
+          progressDiv.innerHTML = `السؤال <span id="current-q">${state.currentQuestion + 1}</span> من <span id="total-q">${state.quiz.length}</span>`;
         }
 
-        let html = `<h٣ class="text-xl font-bold mb-٤ text-center">${q.q}</h٣>`;
+        let html = `<h3 class="text-xl font-bold mb-4 text-center">${q.q}</h3>`;
         if (q.image) {
-          html += `<div class="flex justify-center mb-٥"><img src="${q.image}" alt="صورة السؤال" class="max-h-٤٨ rounded-xl border border-white/١٠ object-contain"></div>`;
+          html += `<div class="flex justify-center mb-5"><img src="${q.image}" alt="صورة السؤال" class="max-h-48 rounded-xl border border-white/10 object-contain"></div>`;
         }
-        html += `<div class="space-y-٣">`;
+        html += `<div class="space-y-3">`;
         q.options.forEach((opt, idx) => {
-          html += `<div class="quiz-option rounded-xl p-٤ text-center font-medium" onclick="selectAnswer(${idx})" id="opt-${idx}">${opt}</div>`;
+          html += `<div class="quiz-option rounded-xl p-4 text-center font-medium" onclick="selectAnswer(${idx})" id="opt-${idx}">${opt}</div>`;
         });
         html += "</div>";
         container.innerHTML = html;
@@ -2658,18 +2658,18 @@
         const container = document.getElementById("quiz-question-container");
         const nextBtn = document.createElement("button");
         nextBtn.className =
-          "glow-btn w-full mt-٦ py-٣ px-٦ rounded-٢xl text-white font-bold text-lg flex items-center justify-center gap-٢";
+          "glow-btn w-full mt-6 py-3 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2";
 
-        if (state.currentQuestion < state.quiz.length - ١) {
+        if (state.currentQuestion < state.quiz.length - 1) {
           nextBtn.innerHTML =
-            '<span>السؤال التالي</span> <i data-lucide="arrow-left" style="width:٢٠px;height:٢٠px;"></i>';
+            '<span>السؤال التالي</span> <i data-lucide="arrow-left" style="width:20px;height:20px;"></i>';
           nextBtn.onclick = () => {
             state.currentQuestion++;
             displayCurrentQuestion();
           };
         } else {
           nextBtn.innerHTML =
-            '<span>عرض النتائج</span> <i data-lucide="check-circle" style="width:٢٠px;height:٢٠px;"></i>';
+            '<span>عرض النتائج</span> <i data-lucide="check-circle" style="width:20px;height:20px;"></i>';
           nextBtn.onclick = () => {
             state.finished = true;
             showQuizResults();
@@ -2706,42 +2706,42 @@
         const state = window._quizState;
         submitScore();
         const container = document.getElementById("quiz-question-container");
-        const pct = Math.round((state.score / state.quiz.length) * ١٠٠);
-        const emoji = pct >= ٨٠ ? "🎉" : pct >= ٥٠ ? "👍" : "💪";
+        const pct = Math.round((state.score / state.quiz.length) * 100);
+        const emoji = pct >= 80 ? "🎉" : pct >= 50 ? "👍" : "💪";
 
         let resultHTML = `
-        <div class="text-center mb-٨">
-          <div class="text-٦xl mb-٤">${emoji}</div>
-          <h٢ class="text-٣xl font-black mb-٢">النتيجة النهائية</h٢>
-          <p class="text-٤xl font-bold mb-٤" style="color:#٧C٣AED;">${state.score} / ${state.quiz.length}</p>
-          <p class="text-xl font-bold mb-٦" style="color:#EC٤٨٩٩;">${pct}%</p>
-          <p class="text-base" style="color:#٦٤٧٤٨b;">${pct >= ٨٠ ? "ممتاز! أداء رائع جداً 🌟" : pct >= ٥٠ ? "جيد! واصلي التعلم والمراجعة 📚" : "استمري في المحاولة! أنتِ قادرة 💪"}</p>
+        <div class="text-center mb-8">
+          <div class="text-6xl mb-4">${emoji}</div>
+          <h2 class="text-3xl font-black mb-2">النتيجة النهائية</h2>
+          <p class="text-4xl font-bold mb-4" style="color:#7C3AED;">${state.score} / ${state.quiz.length}</p>
+          <p class="text-xl font-bold mb-6" style="color:#EC4899;">${pct}%</p>
+          <p class="text-base" style="color:#64748b;">${pct >= 80 ? "ممتاز! أداء رائع جداً 🌟" : pct >= 50 ? "جيد! واصلي التعلم والمراجعة 📚" : "استمري في المحاولة! أنتِ قادرة 💪"}</p>
         </div>
 
-        <div class="quiz-results-scroll space-y-٣ mb-٦ max-h-٩٦ overflow-y-auto pr-١">
+        <div class="quiz-results-scroll space-y-3 mb-6 max-h-96 overflow-y-auto pr-1">
           ${state.answers
             .map(
               (answer, idx) => `
-            <div class="rounded-xl p-٤ border-r-٤" style="background:white;border-top:١px solid rgba(٠,٠,٠,٠.٠٥);border-bottom:١px solid rgba(٠,٠,٠,٠.٠٥);border-left:١px solid rgba(٠,٠,٠,٠.٠٥);border-right-color:${answer.isCorrect ? "#١٠b٩٨١" : "#ef٤٤٤٤"};">
-              <p class="text-sm font-bold mb-٢" style="color:${answer.isCorrect ? "#١٠b٩٨١" : "#ef٤٤٤٤"};">
-                السؤال ${idx + ١}: ${answer.isCorrect ? "✓ صحيح" : "✗ خاطئ"}
+            <div class="rounded-xl p-4 border-r-4" style="background:white;border-top:1px solid rgba(0,0,0,0.05);border-bottom:1px solid rgba(0,0,0,0.05);border-left:1px solid rgba(0,0,0,0.05);border-right-color:${answer.isCorrect ? "#10b981" : "#ef4444"};">
+              <p class="text-sm font-bold mb-2" style="color:${answer.isCorrect ? "#10b981" : "#ef4444"};">
+                السؤال ${idx + 1}: ${answer.isCorrect ? "✓ صحيح" : "✗ خاطئ"}
               </p>
-              <p class="text-sm mb-٢" style="color:#٢D٢٦٤٠;"><strong>السؤال:</strong> ${answer.question}</p>
-              <p class="text-sm mb-١" style="color:#٦٤٧٤٨b;"><strong>إجابتك:</strong> ${answer.userAnswer}</p>
-              ${!answer.isCorrect ? `<p class="text-sm font-semibold" style="color:#١٠b٩٨١;"><strong>الإجابة الصحيحة:</strong> ${answer.correctAnswer}</p>` : ""}
+              <p class="text-sm mb-2" style="color:#2D2640;"><strong>السؤال:</strong> ${answer.question}</p>
+              <p class="text-sm mb-1" style="color:#64748b;"><strong>إجابتك:</strong> ${answer.userAnswer}</p>
+              ${!answer.isCorrect ? `<p class="text-sm font-semibold" style="color:#10b981;"><strong>الإجابة الصحيحة:</strong> ${answer.correctAnswer}</p>` : ""}
             </div>
           `,
             )
             .join("")}
         </div>
 
-        <div class="flex gap-٣">
-          <button onclick="goBack('lessons')" class="flex-١ py-٣ px-٤ rounded-٢xl font-bold transition flex items-center justify-center gap-٢" style="background:rgba(١٢٤,٥٨,٢٣٧,٠.٠٨);color:#٧C٣AED;border:١px solid rgba(١٢٤,٥٨,٢٣٧,٠.١٥);">
-            <i data-lucide="arrow-right" style="width:١٨px;height:١٨px;"></i>
+        <div class="flex gap-3">
+          <button onclick="goBack('lessons')" class="flex-1 py-3 px-4 rounded-2xl font-bold transition flex items-center justify-center gap-2" style="background:rgba(124,58,237,0.08);color:#7C3AED;border:1px solid rgba(124,58,237,0.15);">
+            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
             <span>العودة</span>
           </button>
-          <button onclick="retakeQuiz()" class="flex-١ glow-btn py-٣ px-٤ rounded-٢xl text-white font-bold flex items-center justify-center gap-٢">
-            <i data-lucide="repeat-٢" style="width:١٨px;height:١٨px;"></i>
+          <button onclick="retakeQuiz()" class="flex-1 glow-btn py-3 px-4 rounded-2xl text-white font-bold flex items-center justify-center gap-2">
+            <i data-lucide="repeat-2" style="width:18px;height:18px;"></i>
             <span>إعادة الاختبار</span>
           </button>
         </div>
@@ -2752,13 +2752,13 @@
         const progressDiv = document.getElementById("quiz-progress");
         if (progressDiv) {
           progressDiv.innerHTML =
-            '<span class="font-bold" style="color:#٧C٣AED;">✓ انتهى الاختبار</span>';
+            '<span class="font-bold" style="color:#7C3AED;">✓ انتهى الاختبار</span>';
         }
         lucide.createIcons();
       }
 
       function retakeQuiz() {
-        if (!window._currentLessonIndex && window._currentLessonIndex !== ٠) {
+        if (!window._currentLessonIndex && window._currentLessonIndex !== 0) {
           goBack("lessons");
           return;
         }
@@ -2784,7 +2784,7 @@
         const body = document.getElementById("lb-body");
         if (!body) return;
         body.innerHTML =
-          '<div class="text-center text-slate-٥٠٠ py-٨ text-sm">جاري التحميل...</div>';
+          '<div class="text-center text-slate-500 py-8 text-sm">جاري التحميل...</div>';
         try {
           const resp = await fetch("/api/scores/leaderboard?gradeKey=" + grade);
           if (!resp.ok) throw new Error("fetch error");
@@ -2792,31 +2792,31 @@
           renderLeaderboard(rows);
         } catch (e) {
           body.innerHTML =
-            '<div class="text-center text-slate-٦٠٠ py-٨ text-sm">تعذّر تحميل البيانات</div>';
+            '<div class="text-center text-slate-600 py-8 text-sm">تعذّر تحميل البيانات</div>';
         }
       }
 
       function renderLeaderboard(rows) {
         const body = document.getElementById("lb-body");
-        if (!rows || rows.length === ٠) {
+        if (!rows || rows.length === 0) {
           body.innerHTML =
-            '<div class="text-center text-slate-٥٠٠ py-٨ text-sm">لا توجد نتائج حتى الآن — كوني أول المتصدرات! 🌟</div>';
+            '<div class="text-center text-slate-500 py-8 text-sm">لا توجد نتائج حتى الآن — كوني أول المتصدرات! 🌟</div>';
           return;
         }
-        const medals = ["🥇", "🥈", "🥉", "٤️⃣", "٥️⃣"];
-        const rankCls = ["lb-rank-١", "lb-rank-٢", "lb-rank-٣", "", ""];
+        const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"];
+        const rankCls = ["lb-rank-1", "lb-rank-2", "lb-rank-3", "", ""];
         body.innerHTML = rows
           .map(
             (r, i) => `
         <div class="lb-card ${rankCls[i]}">
-          <div class="text-٢xl w-٨ text-center flex-shrink-٠">${medals[i]}</div>
-          <div class="flex-١ min-w-٠">
+          <div class="text-2xl w-8 text-center flex-shrink-0">${medals[i]}</div>
+          <div class="flex-1 min-w-0">
             <div class="font-bold text-sm truncate">${escapeHtml(r.student_name)}</div>
-            <div class="text-xs text-slate-٤٠٠ mt-٠.٥">${r.lessons_count} درس مكتمل</div>
+            <div class="text-xs text-slate-400 mt-0.5">${r.lessons_count} درس مكتمل</div>
           </div>
-          <div class="text-left flex-shrink-٠">
-            <div class="font-black text-lg" style="color:#٧C٣AED;">${r.pct}%</div>
-            <div class="text-xs" style="color:#٩٤a٣b٨;">${r.total_score} / ${r.total_possible}</div>
+          <div class="text-left flex-shrink-0">
+            <div class="font-black text-lg" style="color:#7C3AED;">${r.pct}%</div>
+            <div class="text-xs" style="color:#94a3b8;">${r.total_score} / ${r.total_possible}</div>
           </div>
         </div>
       `,
@@ -2847,7 +2847,7 @@
         document
           .getElementById("leaderboard-section")
           .classList.remove("hidden");
-        window.scrollTo({ top: ٠, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
       }
 
@@ -2857,7 +2857,7 @@
           document
             .getElementById("leaderboard-section")
             .scrollIntoView({ behavior: "smooth" });
-        }, ١٠٠);
+        }, 100);
       }
 
       // تهيئة: تحميل المتصدرين عند فتح الصفحة
@@ -2869,84 +2869,84 @@
     <!-- شريط التنقل السفلي -->
     <div
       id="bottom-nav"
-      class="glass-bottom-nav fixed bottom-٠ left-٠ right-٠ z-٥٠"
-      style="padding-bottom: max(١٦px, env(safe-area-inset-bottom))"
+      class="glass-bottom-nav fixed bottom-0 left-0 right-0 z-50"
+      style="padding-bottom: max(16px, env(safe-area-inset-bottom))"
     >
-      <div class="max-w-lg mx-auto px-٦ pt-٣ flex justify-between items-center">
+      <div class="max-w-lg mx-auto px-6 pt-3 flex justify-between items-center">
         <button
           onclick="goHome()"
-          class="flex flex-col items-center gap-١"
+          class="flex flex-col items-center gap-1"
           id="bn-home"
         >
           <div
-            class="w-١٢ h-٩ rounded-٢xl flex items-center justify-center"
-            style="background: rgba(١٢٤, ٥٨, ٢٣٧, ٠.١٢)"
+            class="w-12 h-9 rounded-2xl flex items-center justify-center"
+            style="background: rgba(124, 58, 237, 0.12)"
           >
             <svg
-              xmlns="http://www.w٣.org/٢٠٠٠/svg"
-              width="٢٠"
-              height="٢٠"
-              viewBox="٠ ٠ ٢٤ ٢٤"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
               fill="none"
-              stroke="#٧C٣AED"
-              stroke-width="٢.٥"
+              stroke="#7C3AED"
+              stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="m٣ ٩ ٩-٧ ٩ ٧v١١a٢ ٢ ٠ ٠ ١-٢ ٢H٥a٢ ٢ ٠ ٠ ١-٢-٢z" />
-              <polyline points="٩ ٢٢ ٩ ١٢ ١٥ ١٢ ١٥ ٢٢" />
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
             </svg>
           </div>
-          <span class="text-[١٠px] font-bold" style="color: #٧c٣aed"
+          <span class="text-[10px] font-bold" style="color: #7c3aed"
             >الرئيسية</span
           >
         </button>
         <button
           onclick="startJourney()"
-          class="flex flex-col items-center gap-١"
+          class="flex flex-col items-center gap-1"
         >
-          <div class="w-١٢ h-٩ rounded-٢xl flex items-center justify-center">
+          <div class="w-12 h-9 rounded-2xl flex items-center justify-center">
             <svg
-              xmlns="http://www.w٣.org/٢٠٠٠/svg"
-              width="٢٢"
-              height="٢٢"
-              viewBox="٠ ٠ ٢٤ ٢٤"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
               fill="none"
-              stroke="#٩٤a٣b٨"
-              stroke-width="٢"
+              stroke="#94a3b8"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="M٢ ٣h٦a٤ ٤ ٠ ٠ ١ ٤ ٤v١٤a٣ ٣ ٠ ٠ ٠-٣-٣H٢z" />
-              <path d="M٢٢ ٣h-٦a٤ ٤ ٠ ٠ ٠-٤ ٤v١٤a٣ ٣ ٠ ٠ ١ ٣-٣h٧z" />
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
           </div>
-          <span class="text-[١٠px] font-bold" style="color: #٩٤a٣b٨"
+          <span class="text-[10px] font-bold" style="color: #94a3b8"
             >دروسي</span
           >
         </button>
         <a
           href="/admin.html"
-          class="flex flex-col items-center gap-١"
+          class="flex flex-col items-center gap-1"
           style="text-decoration: none"
         >
-          <div class="w-١٢ h-٩ rounded-٢xl flex items-center justify-center">
+          <div class="w-12 h-9 rounded-2xl flex items-center justify-center">
             <svg
-              xmlns="http://www.w٣.org/٢٠٠٠/svg"
-              width="٢٢"
-              height="٢٢"
-              viewBox="٠ ٠ ٢٤ ٢٤"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
               fill="none"
-              stroke="#٩٤a٣b٨"
-              stroke-width="٢"
+              stroke="#94a3b8"
+              stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <circle cx="١٢" cy="٨" r="٤" />
-              <path d="M٢٠ ٢١a٨ ٨ ٠ ١ ٠-١٦ ٠" />
+              <circle cx="12" cy="8" r="4" />
+              <path d="M20 21a8 8 0 1 0-16 0" />
             </svg>
           </div>
-          <span class="text-[١٠px] font-bold" style="color: #٩٤a٣b٨"
+          <span class="text-[10px] font-bold" style="color: #94a3b8"
             >المشرفة</span
           >
         </a>
