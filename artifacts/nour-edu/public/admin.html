@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>لوحة إدارة الأسئلة - منصة الثانية والستون التعليمية</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
@@ -211,6 +212,63 @@
       label {
         color: #64748b;
       }
+      /* ── Excel Drop Zone ── */
+      .xl-drop {
+        border: 2px dashed rgba(16, 185, 129, 0.3);
+        border-radius: 14px;
+        background: rgba(16, 185, 129, 0.03);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .xl-drop:hover, .xl-drop.drag-over {
+        border-color: rgba(16, 185, 129, 0.6);
+        background: rgba(16, 185, 129, 0.07);
+      }
+      .xl-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 20px;
+        padding: 2px 10px;
+        font-size: 11px;
+        font-weight: 900;
+      }
+      /* ── Lesson Content Editor ── */
+      .content-editor {
+        font-family: "Cairo", monospace;
+        font-size: 12px;
+        line-height: 1.7;
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 10px;
+        padding: 10px 14px;
+        width: 100%;
+        color: #2d2640;
+        background: #faf9ff;
+        resize: vertical;
+        min-height: 160px;
+      }
+      .content-editor:focus {
+        outline: none;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+      }
+      .collapse-btn {
+        cursor: pointer;
+        user-select: none;
+      }
+      .grade-dl-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1.5px solid;
+        font-family: "Cairo", sans-serif;
+        transition: all 0.18s;
+      }
     </style>
   </head>
   <body>
@@ -393,12 +451,79 @@
                 <div id="sel-count" class="cnt text-base px-3 py-1">—</div>
               </div>
 
+              <!-- ── تعديل شرح الدرس (قابل للطي) ── -->
+              <div class="card">
+                <div class="flex items-center justify-between collapse-btn" onclick="toggleSection('content-body','content-arrow')">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">📝</span>
+                    <span class="font-black text-sm" style="color:#7c3aed;">تعديل شرح الدرس</span>
+                    <span id="content-saved-badge" class="hidden xl-badge" style="background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);">✅ محفوظ</span>
+                  </div>
+                  <span id="content-arrow" class="text-slate-400 font-bold text-lg transition-transform">▼</span>
+                </div>
+                <div id="content-body" class="hidden mt-4 space-y-3">
+                  <p class="text-xs" style="color:#94a3b8;">هنا تظهر الشرح الذي يراه الطالب قبل الاختبار. يمكنك تعديله بالنص أو HTML. إذا تركته فارغاً سيظهر الشرح الافتراضي.</p>
+                  <textarea id="lesson-content-editor" class="content-editor" rows="8" placeholder="اكتب شرح الدرس هنا... (يدعم HTML مثل <b>عريض</b> و<br> لسطر جديد)"></textarea>
+                  <div id="content-status" class="text-xs" style="color:#94a3b8;"></div>
+                  <div class="flex gap-2 flex-wrap">
+                    <button class="btn btn-primary py-2 px-4 text-sm" onclick="saveContent()">💾 حفظ الشرح</button>
+                    <button class="btn btn-cancel py-2 px-4 text-sm" onclick="resetContent()">🔄 العودة للشرح الافتراضي</button>
+                  </div>
+                </div>
+              </div>
+
               <!-- قائمة الأسئلة -->
               <div class="card">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="text-sm font-black" style="color:#2d2640;">أسئلة الدرس</div>
+                  <div class="flex gap-2">
+                    <button class="grade-dl-btn" id="tpl-dl-btn"
+                      style="background:rgba(16,185,129,0.07);color:#059669;border-color:rgba(16,185,129,0.25);"
+                      onclick="downloadTemplate()">
+                      <span id="tpl-grade-icon">📘</span> تحميل قالب Excel
+                    </button>
+                  </div>
+                </div>
                 <div id="q-list">
                   <div class="text-center text-slate-500 py-8 text-sm">
                     جاري تحميل الأسئلة...
                   </div>
+                </div>
+              </div>
+
+              <!-- ── استيراد دفعي من Excel ── -->
+              <div class="card">
+                <div class="flex items-center justify-between collapse-btn" onclick="toggleSection('xl-body','xl-arrow')">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">📤</span>
+                    <span class="font-black text-sm" style="color:#059669;">رفع أسئلة من Excel (دفعة واحدة)</span>
+                  </div>
+                  <span id="xl-arrow" class="text-slate-400 font-bold text-lg transition-transform">▼</span>
+                </div>
+                <div id="xl-body" class="hidden mt-4 space-y-3">
+                  <div class="rounded-xl p-3 text-xs space-y-1" style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);color:#059669;">
+                    <p class="font-bold">📋 تعليمات:</p>
+                    <p>١. حمّلي القالب بالزر أعلاه</p>
+                    <p>٢. أضيفي الأسئلة في الصفوف (١=أ، ١=ب، ٢=ج، ٣=د)</p>
+                    <p>٣. ارفعي الملف هنا — ستُضاف الأسئلة لهذا الدرس تلقائياً</p>
+                  </div>
+                  <label class="xl-drop flex flex-col items-center justify-center py-7 px-4 text-center" id="xl-drop-label">
+                    <div id="xl-drop-icon" class="text-3xl mb-2">📊</div>
+                    <div id="xl-drop-text" class="font-bold text-sm" style="color:#059669;">اضغطي أو اسحبي ملف Excel هنا</div>
+                    <div class="text-xs mt-1" style="color:#94a3b8;">.xlsx أو .xls</div>
+                    <input id="xl-file-input" type="file" accept=".xlsx,.xls" class="hidden" onchange="onExcelFile(this)">
+                  </label>
+                  <div id="xl-preview" class="hidden space-y-2">
+                    <div id="xl-preview-info" class="text-sm font-bold" style="color:#2d2640;"></div>
+                    <div id="xl-rows-preview" class="space-y-1 max-h-48 overflow-y-auto"></div>
+                    <div class="flex gap-2 pt-1">
+                      <button class="btn btn-primary py-2 px-4 text-sm" onclick="confirmBulkImport()" style="background:linear-gradient(135deg,#059669,#10b981);">
+                        ✅ استيراد الأسئلة
+                      </button>
+                      <button class="btn btn-cancel py-2 px-4 text-sm" onclick="clearExcel()">إلغاء</button>
+                    </div>
+                  </div>
+                  <div id="xl-result" class="hidden rounded-xl p-3 text-sm font-bold" style="background:rgba(16,185,129,0.08);color:#059669;border:1px solid rgba(16,185,129,0.2);"></div>
                 </div>
               </div>
 
@@ -848,8 +973,16 @@
         document.getElementById("no-sel").classList.add("hidden");
         document.getElementById("sel-panel").classList.remove("hidden");
         buildTree();
+        updateGradeIcon();
         cancelEdit();
-        await loadQ();
+        clearExcel();
+        // أغلق الأقسام القابلة للطي عند تغيير الدرس
+        ["content-body","xl-body"].forEach(id => {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById("content-arrow").textContent = "▼";
+        document.getElementById("xl-arrow").textContent = "▼";
+        await Promise.all([loadQ(), loadContent()]);
         document
           .getElementById("sel-panel")
           .scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1137,6 +1270,230 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      // ── قسم قابل للطي ──────────────────────────────────
+      function toggleSection(bodyId, arrowId) {
+        const body = document.getElementById(bodyId);
+        const arrow = document.getElementById(arrowId);
+        const hidden = body.classList.toggle("hidden");
+        arrow.textContent = hidden ? "▼" : "▲";
+      }
+
+      // ── تحديث أيقونة الصف ─────────────────────────────
+      function updateGradeIcon() {
+        const icon = grade === "first" ? "📘" : "📗";
+        const el = document.getElementById("tpl-grade-icon");
+        if (el) el.textContent = icon;
+      }
+
+      // ── تحميل قالب Excel ─────────────────────────────
+      function downloadTemplate() {
+        const gradeLabel = grade === "first" ? "الأول_متوسط" : "الثاني_متوسط";
+        const unitName = CUR[grade].units[selU]?.title || `وحدة${selU+1}`;
+        const lessonName = CUR[grade].units[selU]?.lessons[selL] || `درس${selL+1}`;
+
+        const headers = ["نص_السؤال","الخيار_أ","الخيار_ب","الخيار_ج","الخيار_د","الإجابة_الصحيحة (0=أ 1=ب 2=ج 3=د)"];
+        const example = ["مثال: ما قيمة 2+2؟","4","3","5","6","0"];
+        const info = [
+          ["الصف", CUR[grade].name],
+          ["الوحدة", unitName],
+          ["الدرس", lessonName],
+          [],
+          headers,
+          example,
+        ];
+        const ws = XLSX.utils.aoa_to_sheet(info);
+        ws["!cols"] = [55,20,20,20,20,30].map(w => ({ wch: w }));
+        // تنسيق رأس الجدول
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "أسئلة");
+        XLSX.writeFile(wb, `قالب_أسئلة_${gradeLabel}_${lessonName}.xlsx`);
+        showToast("✅ تم تحميل القالب");
+      }
+
+      // ── رفع ملف Excel ────────────────────────────────
+      let parsedRows = [];
+
+      function onExcelFile(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const wb = XLSX.read(e.target.result, { type: "array" });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+
+            // ابحث عن صف الرأس (يحتوي على "نص_السؤال")
+            let headerRow = -1;
+            for (let i = 0; i < raw.length; i++) {
+              if (String(raw[i][0]).includes("نص")) { headerRow = i; break; }
+            }
+            const dataStart = headerRow >= 0 ? headerRow + 1 : 1;
+            parsedRows = [];
+            for (let i = dataStart; i < raw.length; i++) {
+              const r = raw[i];
+              const q = String(r[0] || "").trim();
+              const a = String(r[1] || "").trim();
+              const b = String(r[2] || "").trim();
+              const c = String(r[3] || "").trim();
+              const d = String(r[4] || "").trim();
+              const ans = String(r[5] || "").trim();
+              if (!q || !a || !b || !c || !d || ans === "") continue;
+              parsedRows.push({ question_text: q, option_a: a, option_b: b, option_c: c, option_d: d, correct_answer: Number(ans) });
+            }
+            if (parsedRows.length === 0) {
+              showToast("⚠️ لم يتم العثور على أسئلة صالحة في الملف", "warn");
+              return;
+            }
+            showExcelPreview();
+          } catch (err) {
+            showToast("❌ تعذّر قراءة الملف، تأكدي أنه xlsx أو xls", "error");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function showExcelPreview() {
+        const L = ["أ","ب","ج","د"];
+        document.getElementById("xl-preview-info").textContent =
+          `تم قراءة ${parsedRows.length} سؤال — مراجعة:`;
+        const container = document.getElementById("xl-rows-preview");
+        container.innerHTML = parsedRows.slice(0, 5).map((r, i) => `
+          <div class="rounded-lg px-3 py-2 text-xs" style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);">
+            <span class="font-bold" style="color:#059669;">${i+1}.</span>
+            <span style="color:#2d2640;">${esc(r.question_text)}</span>
+            <span class="mr-2" style="color:#94a3b8;">✓ ${L[r.correct_answer] || "؟"}</span>
+          </div>`).join("") +
+          (parsedRows.length > 5 ? `<div class="text-xs text-center py-1" style="color:#94a3b8;">... و${parsedRows.length - 5} سؤال آخر</div>` : "");
+        document.getElementById("xl-preview").classList.remove("hidden");
+        document.getElementById("xl-drop-icon").textContent = "✅";
+        document.getElementById("xl-drop-text").textContent = `${parsedRows.length} سؤال جاهز للاستيراد`;
+      }
+
+      function clearExcel() {
+        parsedRows = [];
+        document.getElementById("xl-file-input").value = "";
+        document.getElementById("xl-preview").classList.add("hidden");
+        document.getElementById("xl-result").classList.add("hidden");
+        document.getElementById("xl-drop-icon").textContent = "📊";
+        document.getElementById("xl-drop-text").textContent = "اضغطي أو اسحبي ملف Excel هنا";
+      }
+
+      async function confirmBulkImport() {
+        if (parsedRows.length === 0) return;
+        try {
+          const r = await fetch(`${API}/questions/bulk`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+              grade_key: grade,
+              unit_index: selU,
+              lesson_index: selL,
+              questions: parsedRows,
+            }),
+          });
+          if (r.status === 401) { showLogin(); return; }
+          if (!r.ok) throw new Error();
+          const data = await r.json();
+          const res = document.getElementById("xl-result");
+          let msg = `✅ تم استيراد ${data.inserted} سؤال بنجاح`;
+          if (data.errors && data.errors.length > 0) msg += ` (${data.errors.length} سطر به خطأ)`;
+          res.textContent = msg;
+          res.className = "rounded-xl p-3 text-sm font-bold";
+          res.style.cssText = data.errors?.length ? "background:rgba(245,158,11,0.1);color:#d97706;border:1px solid rgba(245,158,11,0.3);" : "background:rgba(16,185,129,0.08);color:#059669;border:1px solid rgba(16,185,129,0.2);";
+          res.classList.remove("hidden");
+          clearExcel();
+          await loadQ();
+          await loadCounts();
+          buildTree();
+          showToast(`✅ تم استيراد ${data.inserted} سؤال`);
+        } catch {
+          showToast("❌ حدث خطأ أثناء الاستيراد", "error");
+        }
+      }
+
+      // ── Excel Drag & Drop ───────────────────────────────
+      const xlDrop = document.getElementById("xl-drop-label");
+      xlDrop.addEventListener("click", () => document.getElementById("xl-file-input").click());
+      xlDrop.addEventListener("dragover", (e) => { e.preventDefault(); xlDrop.classList.add("drag-over"); });
+      xlDrop.addEventListener("dragleave", () => xlDrop.classList.remove("drag-over"));
+      xlDrop.addEventListener("drop", (e) => {
+        e.preventDefault();
+        xlDrop.classList.remove("drag-over");
+        const f = e.dataTransfer.files[0];
+        if (f) {
+          const inp = document.getElementById("xl-file-input");
+          const dt = new DataTransfer();
+          dt.items.add(f);
+          inp.files = dt.files;
+          onExcelFile(inp);
+        }
+      });
+
+      // ── تعديل الشرح ────────────────────────────────────
+      async function loadContent() {
+        const editor = document.getElementById("lesson-content-editor");
+        const status = document.getElementById("content-status");
+        const badge = document.getElementById("content-saved-badge");
+        editor.value = "";
+        badge.classList.add("hidden");
+        status.textContent = "جاري تحميل الشرح...";
+        try {
+          const r = await fetch(`${API}/lessons/content?gradeKey=${grade}&unitIndex=${selU}&lessonIndex=${selL}`, { credentials: "include", cache: "no-store" });
+          const d = await r.json();
+          if (d.content) {
+            editor.value = d.content;
+            const dt = new Date(d.updated_at).toLocaleDateString("ar-SA");
+            status.textContent = `آخر تعديل: ${dt}`;
+            badge.classList.remove("hidden");
+          } else {
+            status.textContent = "لا يوجد شرح مخصص — يُستخدم الشرح الافتراضي حالياً";
+          }
+        } catch {
+          status.textContent = "تعذّر تحميل الشرح";
+        }
+      }
+
+      async function saveContent() {
+        const content = document.getElementById("lesson-content-editor").value.trim();
+        if (!content) { showToast("⚠️ أدخلي محتوى الشرح أولاً", "warn"); return; }
+        try {
+          const r = await fetch(`${API}/lessons/content`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ grade_key: grade, unit_index: selU, lesson_index: selL, content }),
+          });
+          if (r.status === 401) { showLogin(); return; }
+          if (!r.ok) throw new Error();
+          document.getElementById("content-status").textContent = "تم الحفظ للتو ✓";
+          document.getElementById("content-saved-badge").classList.remove("hidden");
+          showToast("✅ تم حفظ الشرح");
+        } catch {
+          showToast("❌ حدث خطأ في الحفظ", "error");
+        }
+      }
+
+      async function resetContent() {
+        if (!confirm("هل تريدين حذف الشرح المخصص والعودة للشرح الافتراضي؟")) return;
+        document.getElementById("lesson-content-editor").value = "";
+        document.getElementById("content-status").textContent = "جاري الحذف...";
+        try {
+          await fetch(`${API}/lessons/content`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ grade_key: grade, unit_index: selU, lesson_index: selL, content: "__RESET__" }),
+          });
+          document.getElementById("content-saved-badge").classList.add("hidden");
+          document.getElementById("content-status").textContent = "تم إزالة الشرح المخصص — يُستخدم الشرح الافتراضي الآن";
+          showToast("🔄 تم الرجوع للشرح الافتراضي");
+        } catch {
+          showToast("❌ حدث خطأ", "error");
+        }
       }
 
       checkAuth();

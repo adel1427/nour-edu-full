@@ -2615,7 +2615,7 @@
         lucide.createIcons();
       }
 
-      function showLessonContent(lessonIdx) {
+      async function showLessonContent(lessonIdx) {
         window._currentLessonIndex = lessonIdx;
         const lesson =
           curriculumData[currentGrade].units[currentUnitIndex].lessons[
@@ -2624,7 +2624,23 @@
         document.getElementById("lesson-detail-title").textContent =
           lesson.title;
         const content = document.getElementById("lesson-detail-content");
-        content.innerHTML = lesson.content;
+
+        // تحميل الشرح: من قاعدة البيانات أولاً، ثم الافتراضي
+        content.innerHTML = '<div class="text-center py-4 text-slate-400 text-sm">جاري تحميل الشرح...</div>';
+        try {
+          const r = await fetch(
+            `/api/lessons/content?gradeKey=${currentGrade}&unitIndex=${currentUnitIndex}&lessonIndex=${lessonIdx}`,
+            { cache: "no-store" }
+          );
+          const d = await r.json();
+          if (d.content && d.content !== "__RESET__") {
+            content.innerHTML = d.content;
+          } else {
+            content.innerHTML = lesson.content;
+          }
+        } catch {
+          content.innerHTML = lesson.content;
+        }
 
         const quizBtn = document.createElement("button");
         quizBtn.className =

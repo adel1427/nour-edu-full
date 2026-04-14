@@ -86,4 +86,35 @@ router.delete("/questions/:id", requireAdmin, async (req, res) => {
   }
 });
 
+router.post("/questions/bulk", requireAdmin, async (req, res) => {
+  try {
+    const { grade_key, unit_index, lesson_index, questions } = req.body;
+    if (!grade_key || unit_index === undefined || lesson_index === undefined || !Array.isArray(questions) || questions.length === 0) {
+      return res.status(400).json({ error: "Missing required fields" });
+    }
+    let inserted = 0;
+    const errors: { row: number; error: string }[] = [];
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      if (!q.question_text || !q.option_a || !q.option_b || !q.option_c || !q.option_d || q.correct_answer === undefined) {
+        errors.push({ row: i + 2, error: "بيانات ناقصة" });
+        continue;
+      }
+      try {
+        await pool.query(
+          `INSERT INTO questions (grade_key, unit_index, lesson_index, question_text, option_a, option_b, option_c, option_d, correct_answer)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+          [grade_key, Number(unit_index), Number(lesson_index), q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, Number(q.correct_answer)]
+        );
+        inserted++;
+      } catch (err) {
+        errors.push({ row: i + 2, error: String(err) });
+      }
+    }
+    res.json({ inserted, errors });
+  } catch (err) {
+    res.status(500).json({ error: "Database error" });
+  }
+});
+
 export default router;
