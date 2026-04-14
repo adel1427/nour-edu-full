@@ -244,6 +244,7 @@
     document.getElementById('admin-panel').classList.remove('hidden');
     await loadCounts();
     buildTree();
+    await pick(0, 0);
   }
 
   async function doLogin() {
@@ -267,8 +268,8 @@
 
   document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 
-  // ── تحميل العدادات ──────────────────────────────────
-  async function loadCounts() {
+  // ── تحميل العدادات (مع إعادة المحاولة تلقائياً) ─────
+  async function loadCounts(retry = true) {
     try {
       document.getElementById('hdr-total').textContent = 'جاري تحميل بيانات الأسئلة...';
       const r = await fetch(`${API}/questions`, { credentials:'include', cache:'no-store' });
@@ -281,10 +282,24 @@
         counts[k] = (counts[k]||0) + 1;
         total++;
       });
-      document.getElementById('hdr-total').textContent = `✅ إجمالي الأسئلة في قاعدة البيانات: ${total} سؤال`;
+      document.getElementById('hdr-total').innerHTML =
+        `✅ ${total} سؤال في قاعدة البيانات &nbsp;<button onclick="refreshAll()" style="color:#22d3ee;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Tajawal,sans-serif;font-size:inherit;">🔄 تحديث</button>`;
+      return total;
     } catch(e) {
-      document.getElementById('hdr-total').textContent = '⚠️ تعذّر تحميل بيانات الأسئلة';
+      if (retry) {
+        await new Promise(res => setTimeout(res, 800));
+        return loadCounts(false);
+      }
+      document.getElementById('hdr-total').innerHTML =
+        '⚠️ تعذّر تحميل الأسئلة &nbsp;<button onclick="refreshAll()" style="color:#f87171;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Tajawal,sans-serif;font-size:inherit;">🔄 إعادة المحاولة</button>';
+      return 0;
     }
+  }
+
+  async function refreshAll() {
+    await loadCounts();
+    buildTree();
+    if (selU >= 0 && selL >= 0) await loadQ();
   }
 
   function cnt(g, u, l) { return counts[`${g}|${u}|${l}`] || 0; }
