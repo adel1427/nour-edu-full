@@ -1561,8 +1561,8 @@
       }
 
       // ── Excel Drag & Drop ───────────────────────────────
+      // ملاحظة: label يحتوي input → الضغط على label يفتح الملف تلقائياً (لا داعي لـ .click() يدوي)
       const xlDrop = document.getElementById("xl-drop-label");
-      xlDrop.addEventListener("click", () => document.getElementById("xl-file-input").click());
       xlDrop.addEventListener("dragover", (e) => { e.preventDefault(); xlDrop.classList.add("drag-over"); });
       xlDrop.addEventListener("dragleave", () => xlDrop.classList.remove("drag-over"));
       xlDrop.addEventListener("drop", (e) => {
@@ -1795,9 +1795,9 @@
       }
 
       // Drag & Drop لبطاقتي المرحلة
+      // label يحتوي input → لا داعي لـ .click() يدوي
       ["first","second"].forEach(g => {
         const lbl = document.getElementById(`g-drop-${g}`);
-        lbl.addEventListener("click", () => document.getElementById(`g-file-${g}`).click());
         lbl.addEventListener("dragover",  (e) => { e.preventDefault(); lbl.classList.add("drag-over"); });
         lbl.addEventListener("dragleave", ()  => lbl.classList.remove("drag-over"));
         lbl.addEventListener("drop", (e) => {
