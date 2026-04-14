@@ -2587,7 +2587,7 @@
         lucide.createIcons();
       }
 
-      function showLessons(unitIdx) {
+      async function showLessons(unitIdx) {
         currentUnitIndex = unitIdx;
         const unit = curriculumData[currentGrade].units[unitIdx];
         document.getElementById("lessons-title").textContent = unit.title;
@@ -2598,10 +2598,12 @@
           const card = document.createElement("div");
           card.className = "lesson-card rounded-xl p-4 flex items-center gap-4";
           card.innerHTML = `
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm flex-shrink-0" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.15));color:#7C3AED;">${idx + 1}</div>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm flex-shrink-0" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.15));color:#7C3AED;">${toArabicDigits(idx + 1)}</div>
           <div class="flex-1">
             <h3 class="font-bold text-sm mb-0.5" style="color:#2D2640;">${lesson.title}</h3>
-            <p class="text-xs" style="color:#94a3b8;">${lesson.quiz.length} أسئلة</p>
+            <p class="text-xs" id="q-count-${unitIdx}-${idx}" style="color:#94a3b8;">
+              <span class="inline-block w-12 h-3 rounded animate-pulse" style="background:#e2e8f0;"></span>
+            </p>
           </div>
           <i data-lucide="chevron-left" style="width:18px;height:18px;color:#C4B5FD;"></i>
         `;
@@ -2613,6 +2615,22 @@
         document.getElementById("lessons-section").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
         lucide.createIcons();
+
+        // جلب العدادات الحقيقية من قاعدة البيانات
+        try {
+          const resp = await fetch(`/api/questions/counts?gradeKey=${currentGrade}`);
+          if (resp.ok) {
+            const counts = await resp.json();
+            unit.lessons.forEach((_, idx) => {
+              const el = document.getElementById(`q-count-${unitIdx}-${idx}`);
+              if (!el) return;
+              const n = counts[`${unitIdx}|${idx}`] || 0;
+              el.innerHTML = n > 0
+                ? `<span style="color:#7C3AED;font-weight:700;">${toArabicDigits(n)}</span> <span>سؤال ✅</span>`
+                : `<span style="color:#f59e0b;font-weight:600;">لا توجد أسئلة بعد</span>`;
+            });
+          }
+        } catch { /* إذا فشل الجلب تظل الأرقام مخفية */ }
       }
 
       async function showLessonContent(lessonIdx) {

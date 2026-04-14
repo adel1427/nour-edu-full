@@ -6,6 +6,26 @@ const pool = new Pool({ connectionString: process.env["DATABASE_URL"] });
 
 const router: IRouter = Router();
 
+router.get("/questions/counts", async (req, res) => {
+  try {
+    const { gradeKey } = req.query;
+    if (!gradeKey) return res.status(400).json({ error: "gradeKey required" });
+    const result = await pool.query(
+      `SELECT unit_index, lesson_index, COUNT(*)::int AS count
+       FROM questions WHERE grade_key = $1
+       GROUP BY unit_index, lesson_index`,
+      [gradeKey]
+    );
+    const counts: Record<string, number> = {};
+    result.rows.forEach((r) => {
+      counts[`${r.unit_index}|${r.lesson_index}`] = r.count;
+    });
+    res.json(counts);
+  } catch (e) {
+    res.status(500).json({ error: String(e) });
+  }
+});
+
 router.get("/questions", async (req, res) => {
   try {
     const { gradeKey, unitIndex, lessonIndex } = req.query;
