@@ -10,7 +10,11 @@
   <style>
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
-    body { font-family: 'Tajawal', sans-serif; }
+    body { font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    /* ═══ Mobile-first base ═══ */
+    :root { --spacing: 16px; }
+    @media (min-width: 640px) { :root { --spacing: 24px; } }
 
     .hero-pattern {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0e4166 70%, #0f172a 100%);
@@ -133,49 +137,91 @@
     .lb-rank-3 { border-color: rgba(205,127,50,0.4); background: rgba(205,127,50,0.05); }
 
     #name-modal input:focus { border-color: #22d3ee; }
+
+    /* ═══ Mobile optimizations ═══ */
+    /* --- Quiz options: bigger touch target --- */
+    .quiz-option { min-height: 52px; display:flex; align-items:center; justify-content:center; padding: 14px 16px; font-size: 1rem; line-height: 1.4; }
+    @media (min-width: 640px) { .quiz-option { min-height: 56px; padding: 14px 20px; font-size: 1.05rem; } }
+
+    /* --- Cards: better active state for touch --- */
+    .subject-card:active, .unit-card:active, .lesson-card:active { transform: scale(0.97); }
+
+    /* --- Buttons: minimum 48px touch target --- */
+    .glow-btn { min-height: 52px; }
+    .back-btn { min-height: 44px; padding: 8px 12px; border-radius: 10px; }
+    .back-btn:active { background: rgba(255,255,255,0.06); }
+
+    /* --- Lesson result box: constrained height on mobile --- */
+    @media (max-width: 639px) {
+      .quiz-results-scroll { max-height: 45vh !important; }
+      #quiz-section .rounded-3xl { border-radius: 20px; }
+      .lb-card { padding: 12px 14px; gap: 10px; }
+    }
+
+    /* --- Subject cards full width on tiny screens (<360px) --- */
+    @media (max-width: 359px) {
+      #subjects-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* --- Safe area for notch phones --- */
+    nav { padding-top: max(12px, env(safe-area-inset-top)); }
+    #app-wrapper { padding-bottom: env(safe-area-inset-bottom); }
+
+    /* --- Leaderboard tabs fill width on mobile --- */
+    @media (max-width: 479px) {
+      #lb-tab-first, #lb-tab-second { flex: 1; text-align: center; }
+    }
+
+    /* Smooth scrolling for entire app */
+    #app-wrapper { scroll-behavior: smooth; }
   </style>
  </head>
  <body class="bg-slate-950 text-white h-full">
   <div id="app-wrapper" class="w-full h-full overflow-auto">
    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/80 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between">
      <div class="flex items-center gap-2">
-      <div class="w-20 h-20 rounded-xl overflow-hidden"><img src="https://i.imgur.com/5qv4Tvq.png" alt="شعار" class="w-full h-full object-cover">
+      <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl overflow-hidden flex-shrink-0">
+       <img src="https://i.imgur.com/5qv4Tvq.png" alt="شعار" class="w-full h-full object-cover">
       </div>
-      <div class="w-20 h-15 rounded-xl overflow-hidden fixed top-2 left-5 z-50"><img src="https://i.imgur.com/H1ymLXw.png" alt="شعار" class="w-full h-full object-cover">
-      </div>
+     </div>
+     <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl overflow-hidden flex-shrink-0">
+      <img src="https://i.imgur.com/H1ymLXw.png" alt="شعار" class="w-full h-full object-cover">
      </div>
     </div>
    </nav>
-   <section id="hero-section" class="hero-pattern flex items-center justify-center relative px-4" style="min-height: 70%;">
-    <div class="particle w-3 h-3 bg-cyan-400/30" style="top:20%;right:15%;animation-delay:0s;"></div>
-    <div class="particle w-2 h-2 bg-purple-400/30" style="top:60%;right:75%;animation-delay:2s;"></div>
-    <div class="particle w-4 h-4 bg-blue-400/20" style="top:40%;right:50%;animation-delay:4s;"></div>
-    <div class="text-center relative z-10 max-w-2xl fade-in">
-     <div class="mb-6">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-cyan-300 mb-6">
-       <i data-lucide="sparkles" style="width:16px;height:16px;"></i> <span>تجربة تعليمية تفاعلية</span>
+   <section id="hero-section" class="hero-pattern flex items-center justify-center relative px-4 py-16 md:py-24" style="min-height: 65vh;">
+    <div class="particle w-2 h-2 bg-cyan-400/30" style="top:20%;right:15%;animation-delay:0s;"></div>
+    <div class="particle w-2 h-2 bg-purple-400/30" style="top:65%;right:78%;animation-delay:2s;"></div>
+    <div class="particle w-3 h-3 bg-blue-400/20" style="top:40%;right:50%;animation-delay:4s;"></div>
+    <div class="text-center relative z-10 w-full max-w-xl mx-auto fade-in">
+     <div class="mb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-cyan-300 mb-4">
+       <i data-lucide="sparkles" style="width:14px;height:14px;"></i> <span>تجربة تعليمية تفاعلية</span>
       </div>
      </div>
-     <h1 id="hero-heading" class="text-4xl md:text-5xl font-black mb-4 leading-tight">رحلتك التفاعلية نحو التميز</h1>
-     <p id="hero-subtitle" class="text-lg md:text-xl text-cyan-100/70 mb-8">مرحباً بك في مبادرة تهدف إلى معرفة مستواك وتنمية مهاراتك وتطوير قدراتك!</p><button onclick="startJourney()" class="glow-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-l from-cyan-500 to-blue-600 text-white font-bold text-lg"> <span>ابدأ التعلم الآن</span> <i data-lucide="arrow-left" style="width:20px;height:20px;"></i> </button>
-     <div class="text-center text-lg text-white mt-8">
+     <h1 id="hero-heading" class="text-3xl sm:text-4xl md:text-5xl font-black mb-3 leading-tight">رحلتك التفاعلية نحو التميز</h1>
+     <p id="hero-subtitle" class="text-base md:text-lg text-cyan-100/70 mb-7 px-2">مرحباً بك في مبادرة تهدف إلى معرفة مستواك وتنمية مهاراتك وتطوير قدراتك!</p>
+     <button onclick="startJourney()" class="glow-btn inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-gradient-to-l from-cyan-500 to-blue-600 text-white font-bold text-base md:text-lg w-full sm:w-auto justify-center">
+      <span>ابدأ التعلم الآن</span> <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+     </button>
+     <div class="text-center text-sm md:text-base text-white/70 mt-7 leading-relaxed px-2">
       <p>إعداد المعلمات: فاطمة الأسمري - مريم الجبري - منى المخلفي</p>
-      <p class="mt-2">بإشراف المديرة: زينب عسكر الحربي</p>
+      <p class="mt-1">بإشراف المديرة: زينب عسكر الحربي</p>
      </div>
     </div>
    </section>
 
    <!-- قسم المتصدرين -->
-   <section id="leaderboard-section" class="px-4 py-10" style="background:linear-gradient(180deg,#0f172a 0%,#0d1e35 100%);">
-    <div class="max-w-3xl mx-auto">
-     <h2 class="text-2xl font-black text-center mb-1">🏆 لوحة المتصدرات</h2>
-     <p class="text-slate-400 text-center text-sm mb-6">أعلى 5 طالبات في كل مرحلة دراسية</p>
-     <div class="flex gap-2 justify-center mb-6">
-      <button id="lb-tab-first"  onclick="switchLbTab('first')"  class="lb-tab lb-on px-5 py-2 rounded-xl font-bold text-sm transition-all">📘 الأول متوسط</button>
-      <button id="lb-tab-second" onclick="switchLbTab('second')" class="lb-tab lb-off px-5 py-2 rounded-xl font-bold text-sm transition-all">📗 الثاني متوسط</button>
+   <section id="leaderboard-section" class="px-4 py-8 md:py-10" style="background:linear-gradient(180deg,#0f172a 0%,#0d1e35 100%);">
+    <div class="max-w-lg mx-auto">
+     <h2 class="text-xl md:text-2xl font-black text-center mb-1">🏆 لوحة المتصدرات</h2>
+     <p class="text-slate-400 text-center text-xs md:text-sm mb-5">أعلى 5 طالبات في كل مرحلة دراسية</p>
+     <div class="flex gap-2 justify-center mb-5">
+      <button id="lb-tab-first"  onclick="switchLbTab('first')"  class="lb-tab lb-on px-4 py-2.5 rounded-xl font-bold text-sm transition-all">📘 الأول متوسط</button>
+      <button id="lb-tab-second" onclick="switchLbTab('second')" class="lb-tab lb-off px-4 py-2.5 rounded-xl font-bold text-sm transition-all">📗 الثاني متوسط</button>
      </div>
-     <div id="lb-body" class="space-y-3">
+     <div id="lb-body" class="space-y-2.5">
       <div class="text-center text-slate-500 py-8 text-sm">جاري تحميل الإحصائيات...</div>
      </div>
     </div>
@@ -200,66 +246,61 @@
     </div>
    </div>
 
-   <section id="subjects-section" class="px-4 py-12 hidden">
-    <div class="max-w-5xl mx-auto fade-in">
-     <h2 class="text-3xl font-black text-center mb-2">📚 اختر الصف الدراسي</h2>
-     <p class="text-slate-400 text-center mb-10">اضغط على الصف لاستكشاف الوحدات الدراسية</p>
-     <div class="grid grid-cols-2 gap-5" id="subjects-grid">
-      <div class="subject-card rounded-2xl p-6 bg-white/5 border border-white/10" onclick="showUnits('first')">
-       <div class="text-4xl mb-3">
-        📘
-       </div>
-       <h3 class="text-lg font-bold mb-1">الأول متوسط</h3>
-       <p class="text-sm text-white/50">4 وحدات دراسية</p>
+   <section id="subjects-section" class="px-4 py-8 md:py-12 hidden">
+    <div class="max-w-lg mx-auto fade-in">
+     <h2 class="text-2xl md:text-3xl font-black text-center mb-1">📚 اختر الصف الدراسي</h2>
+     <p class="text-slate-400 text-center text-sm mb-7">اضغطي على الصف لاستكشاف الوحدات الدراسية</p>
+     <div class="grid grid-cols-2 gap-4" id="subjects-grid">
+      <div class="subject-card rounded-2xl p-5 bg-white/5 border border-white/10 text-center" onclick="showUnits('first')">
+       <div class="text-4xl mb-3">📘</div>
+       <h3 class="text-base font-bold mb-1">الأول متوسط</h3>
+       <p class="text-xs text-white/50">4 وحدات دراسية</p>
       </div>
-      <div class="subject-card rounded-2xl p-6 bg-white/5 border border-white/10" onclick="showUnits('second')">
-       <div class="text-4xl mb-3">
-        📙
-       </div>
-       <h3 class="text-lg font-bold mb-1">الثاني متوسط</h3>
-       <p class="text-sm text-white/50">4 وحدات دراسية</p>
+      <div class="subject-card rounded-2xl p-5 bg-white/5 border border-white/10 text-center" onclick="showUnits('second')">
+       <div class="text-4xl mb-3">📙</div>
+       <h3 class="text-base font-bold mb-1">الثاني متوسط</h3>
+       <p class="text-xs text-white/50">4 وحدات دراسية</p>
       </div>
      </div>
     </div>
    </section>
-   <section id="units-section" class="px-4 py-12 hidden">
-    <div class="max-w-5xl mx-auto fade-in">
-     <div class="flex items-center gap-3 mb-8">
-      <button onclick="goBack('subjects')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i> <span>رجوع</span> </button>
-      <h2 id="units-title" class="text-2xl font-black"></h2>
+   <section id="units-section" class="px-4 py-8 md:py-12 hidden">
+    <div class="max-w-lg mx-auto fade-in">
+     <div class="flex items-center gap-2 mb-6">
+      <button onclick="goBack('subjects')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"><i data-lucide="arrow-right" style="width:18px;height:18px;"></i><span>رجوع</span></button>
+      <h2 id="units-title" class="text-xl md:text-2xl font-black"></h2>
      </div>
-     <div class="grid grid-cols-2 md:grid-cols-3 gap-5" id="units-grid"></div>
+     <div class="grid grid-cols-2 gap-3 md:gap-4" id="units-grid"></div>
     </div>
    </section>
-   <section id="lessons-section" class="px-4 py-12 hidden">
-    <div class="max-w-5xl mx-auto fade-in">
-     <div class="flex items-center gap-3 mb-8">
-      <button onclick="goBack('units')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i> <span>رجوع</span> </button>
-      <h2 id="lessons-title" class="text-2xl font-black"></h2>
+   <section id="lessons-section" class="px-4 py-8 md:py-12 hidden">
+    <div class="max-w-lg mx-auto fade-in">
+     <div class="flex items-center gap-2 mb-6">
+      <button onclick="goBack('units')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"><i data-lucide="arrow-right" style="width:18px;height:18px;"></i><span>رجوع</span></button>
+      <h2 id="lessons-title" class="text-xl md:text-2xl font-black"></h2>
      </div>
-     <div id="lessons-grid" class="space-y-4"></div>
+     <div id="lessons-grid" class="space-y-3"></div>
     </div>
    </section>
-   <section id="lesson-content-section" class="px-4 py-12 hidden">
-    <div class="max-w-3xl mx-auto fade-in">
-     <div class="flex items-center gap-3 mb-8">
-      <button onclick="goBack('lessons')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i> <span>رجوع</span> </button>
-      <h2 id="lesson-detail-title" class="text-2xl font-black"></h2>
+   <section id="lesson-content-section" class="px-4 py-8 md:py-12 hidden">
+    <div class="max-w-lg mx-auto fade-in">
+     <div class="flex items-center gap-2 mb-6">
+      <button onclick="goBack('lessons')" class="back-btn flex items-center gap-1 text-slate-400 text-sm"><i data-lucide="arrow-right" style="width:18px;height:18px;"></i><span>رجوع</span></button>
+      <h2 id="lesson-detail-title" class="text-xl md:text-2xl font-black leading-snug"></h2>
      </div>
-     <div id="lesson-detail-content" class="bg-white/5 rounded-2xl border border-white/10 p-6"></div>
+     <div id="lesson-detail-content" class="bg-white/5 rounded-2xl border border-white/10 p-4 md:p-6"></div>
     </div>
    </section>
-   <section id="quiz-section" class="px-4 py-12 hidden">
-    <div class="max-w-2xl mx-auto">
+   <section id="quiz-section" class="px-3 py-4 md:px-4 md:py-10 hidden">
+    <div class="max-w-lg mx-auto">
      <div id="quiz-view" class="fade-in">
-      <div class="bg-gradient-to-b from-blue-900/30 to-slate-900/50 rounded-3xl border border-white/10 p-8 backdrop-blur-xl">
-       <div class="flex items-center justify-between mb-8"><button onclick="goBack('lessons')" class="back-btn flex items-center gap-1 text-slate-400 text-sm px-4 py-2 rounded-lg hover:bg-white/5"> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i> <span>إغلاق</span> </button>
-        <div id="quiz-progress" class="text-sm text-slate-400">
-         السؤال <span id="current-q">1</span> من <span id="total-q">5</span>
-        </div>
+      <div class="bg-gradient-to-b from-blue-900/30 to-slate-900/50 rounded-2xl md:rounded-3xl border border-white/10 p-4 md:p-8 backdrop-blur-xl">
+       <div class="flex items-center justify-between mb-5 md:mb-8">
+        <button onclick="goBack('lessons')" class="back-btn flex items-center gap-1 text-slate-400 text-sm px-3 py-2 rounded-lg hover:bg-white/5"><i data-lucide="arrow-right" style="width:18px;height:18px;"></i><span>إغلاق</span></button>
+        <div id="quiz-progress" class="text-sm text-slate-400">السؤال <span id="current-q">1</span> من <span id="total-q">5</span></div>
        </div>
-       <div id="quiz-progress-bar" class="w-full bg-slate-700/30 rounded-full h-1 mb-8">
-        <div id="progress-fill" class="bg-gradient-to-r from-cyan-500 to-blue-600 h-1 rounded-full transition-all duration-300" style="width: 20%;"></div>
+       <div id="quiz-progress-bar" class="w-full bg-slate-700/30 rounded-full h-1.5 mb-5 md:mb-8">
+        <div id="progress-fill" class="bg-gradient-to-r from-cyan-500 to-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: 20%;"></div>
        </div>
        <div id="quiz-question-container"></div>
       </div>
@@ -1111,7 +1152,7 @@
           <p class="text-lg text-slate-400">${pct >= 80 ? 'ممتاز! أداء رائع جداً 🌟' : pct >= 50 ? 'جيد! واصل التعلم والمراجعة 📚' : 'استمر في المحاولة! أنت قادر 💪'}</p>
         </div>
 
-        <div class="space-y-4 mb-8 max-h-96 overflow-y-auto">
+        <div class="quiz-results-scroll space-y-3 mb-6 max-h-96 overflow-y-auto pr-1">
           ${state.answers.map((answer, idx) => `
             <div class="bg-white/5 rounded-xl p-4 border-l-4 ${answer.isCorrect ? 'border-emerald-500' : 'border-red-500'}">
               <p class="text-sm font-bold mb-2 ${answer.isCorrect ? 'text-emerald-300' : 'text-red-300'}">
