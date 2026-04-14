@@ -5,65 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>لوحة إدارة الأسئلة - منصة نور</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    body { font-family: 'Tajawal', sans-serif; background: #0f172a; color: white; min-height: 100vh; }
-    select, input, textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: white; border-radius: 10px; padding: 10px 14px; width: 100%; font-family: 'Tajawal', sans-serif; font-size: 15px; }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,0.15); }
-    select option { background: #1e293b; color: white; }
-    .btn { cursor: pointer; border: none; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700; border-radius: 10px; padding: 10px 22px; transition: all 0.2s; }
-    .btn-primary { background: linear-gradient(135deg,#06b6d4,#3b82f6); color: white; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-danger  { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
-    .btn-danger:hover  { background: rgba(239,68,68,0.25); }
-    .btn-edit    { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-    .btn-edit:hover    { background: rgba(251,191,36,0.25); }
-    .btn-cancel  { background: rgba(255,255,255,0.08); color: #94a3b8; }
-    .btn-cancel:hover  { background: rgba(255,255,255,0.15); }
-    .btn-logout  { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.25); font-size:13px; padding:7px 14px; }
-    .btn-logout:hover  { background: rgba(239,68,68,0.2); }
-    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; }
-    .lesson-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all 0.18s; text-align: right; }
-    .lesson-btn:hover { border-color: rgba(34,211,238,0.5); background: rgba(34,211,238,0.07); }
-    .lesson-btn.active { border-color: #22d3ee; background: rgba(34,211,238,0.12); }
-    .cnt { background: rgba(34,211,238,0.18); color: #22d3ee; border: 1px solid rgba(34,211,238,0.35); border-radius: 20px; padding: 1px 9px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
-    .cnt.zero { background: rgba(255,255,255,0.05); color: #475569; border-color: rgba(255,255,255,0.1); }
-    .grade-tab { cursor: pointer; padding: 9px 20px; border-radius: 10px; font-weight: 900; font-size: 14px; transition: all 0.2s; border: 2px solid transparent; }
-    .grade-tab.on { background: linear-gradient(135deg,#06b6d4,#3b82f6); color: white; }
-    .grade-tab.off { background: rgba(255,255,255,0.06); color: #94a3b8; border-color: rgba(255,255,255,0.1); }
-    .grade-tab.off:hover { background: rgba(255,255,255,0.1); color: white; }
-    .q-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 10px; }
-    .q-card:hover { border-color: rgba(34,211,238,0.2); }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid rgba(34,211,238,0.35); color: white; padding: 11px 22px; border-radius: 12px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 30px rgba(0,0,0,0.5); animation: su .25s ease; }
+    body { font-family: 'Cairo', sans-serif; background: #FFFBF7; color: #2D2640; min-height: 100vh; }
+    select, input, textarea { background: white; border: 1px solid rgba(124,58,237,0.2); color: #2D2640; border-radius: 10px; padding: 10px 14px; width: 100%; font-family: 'Cairo', sans-serif; font-size: 15px; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,0.12); }
+    select option { background: white; color: #2D2640; }
+    .btn { cursor: pointer; border: none; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; border-radius: 10px; padding: 10px 22px; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg,#7C3AED,#EC4899); color: white; box-shadow: 0 4px 14px rgba(124,58,237,0.3); }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-danger  { background: rgba(239,68,68,0.08); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
+    .btn-danger:hover  { background: rgba(239,68,68,0.15); }
+    .btn-edit    { background: rgba(245,158,11,0.1); color: #d97706; border: 1px solid rgba(245,158,11,0.25); }
+    .btn-edit:hover    { background: rgba(245,158,11,0.18); }
+    .btn-cancel  { background: rgba(124,58,237,0.06); color: #7C3AED; border: 1px solid rgba(124,58,237,0.15); }
+    .btn-cancel:hover  { background: rgba(124,58,237,0.1); }
+    .btn-logout  { background: rgba(239,68,68,0.07); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); font-size:13px; padding:7px 14px; }
+    .btn-logout:hover  { background: rgba(239,68,68,0.14); }
+    .card { background: white; border: 1px solid rgba(124,58,237,0.1); border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .lesson-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; background: #FFFBF7; border: 2px solid rgba(124,58,237,0.1); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all 0.18s; text-align: right; }
+    .lesson-btn:hover { border-color: rgba(124,58,237,0.4); background: rgba(124,58,237,0.04); }
+    .lesson-btn.active { border-color: #7C3AED; background: rgba(124,58,237,0.08); }
+    .cnt { background: rgba(124,58,237,0.12); color: #7C3AED; border: 1px solid rgba(124,58,237,0.25); border-radius: 20px; padding: 1px 9px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
+    .cnt.zero { background: rgba(0,0,0,0.04); color: #94a3b8; border-color: rgba(0,0,0,0.08); }
+    .grade-tab { cursor: pointer; padding: 9px 20px; border-radius: 12px; font-weight: 900; font-size: 14px; transition: all 0.2s; border: 2px solid transparent; }
+    .grade-tab.on { background: linear-gradient(135deg,#7C3AED,#EC4899); color: white; box-shadow: 0 4px 14px rgba(124,58,237,0.3); }
+    .grade-tab.off { background: rgba(124,58,237,0.06); color: #94a3b8; border-color: rgba(124,58,237,0.12); }
+    .grade-tab.off:hover { background: rgba(124,58,237,0.1); color: #7C3AED; }
+    .q-card { background: #FFFBF7; border: 1px solid rgba(124,58,237,0.1); border-radius: 14px; padding: 16px; margin-bottom: 10px; }
+    .q-card:hover { border-color: rgba(124,58,237,0.25); box-shadow: 0 4px 12px rgba(124,58,237,0.08); }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; border: 1px solid rgba(124,58,237,0.3); color: #2D2640; padding: 11px 22px; border-radius: 12px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 30px rgba(0,0,0,0.12); animation: su .25s ease; }
     @keyframes su { from { opacity:0; transform:translateX(-50%) translateY(16px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
-    .login-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 36px; max-width: 400px; width: 100%; }
+    .login-box { background: white; border: 1px solid rgba(124,58,237,0.15); border-radius: 24px; padding: 36px; max-width: 400px; width: 100%; box-shadow: 0 20px 60px rgba(124,58,237,0.12); }
+    label { color: #64748b; }
   </style>
 </head>
 <body>
 
 <!-- ── شاشة تسجيل الدخول ───────────────────────────── -->
-<div id="login-screen" class="min-h-screen flex items-center justify-center px-4" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);">
+<div id="login-screen" class="min-h-screen flex items-center justify-center px-4" style="background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%);">
   <div class="login-box">
     <div class="text-center mb-7">
-      <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-13 mx-auto mb-3">
-      <h1 class="text-2xl font-black text-cyan-300">تسجيل دخول المدير</h1>
-      <p class="text-slate-400 text-sm mt-1">منصة نور التعليمية</p>
+      <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-14 mx-auto mb-4 rounded-xl">
+      <h1 class="text-2xl font-black" style="color:#7C3AED;">دخول المشرفة</h1>
+      <p class="text-sm mt-1" style="color:#94a3b8;">منصة نور التعليمية</p>
     </div>
     <div class="space-y-4">
       <div>
-        <label class="block text-sm text-slate-400 mb-1.5">اسم المستخدم</label>
+        <label class="block text-sm font-semibold mb-1.5">اسم المستخدم</label>
         <input id="login-user" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username">
       </div>
       <div>
-        <label class="block text-sm text-slate-400 mb-1.5">كلمة المرور</label>
+        <label class="block text-sm font-semibold mb-1.5">كلمة المرور</label>
         <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password">
       </div>
-      <div id="login-error" class="hidden text-red-400 text-sm text-center bg-red-900/20 rounded-lg p-3 border border-red-800/30"></div>
-      <button class="btn btn-primary w-full py-3" onclick="doLogin()">🔐 تسجيل الدخول</button>
+      <div id="login-error" class="hidden text-sm text-center rounded-xl p-3" style="color:#ef4444;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);"></div>
+      <button class="btn btn-primary w-full py-3.5 rounded-2xl text-base" onclick="doLogin()">🔐 تسجيل الدخول</button>
     </div>
     <div class="mt-5 text-center">
-      <a href="/" class="text-slate-500 text-sm hover:text-slate-300 transition">← العودة للموقع</a>
+      <a href="/" class="text-sm font-semibold transition" style="color:#7C3AED;">← العودة للموقع</a>
     </div>
   </div>
 </div>
@@ -72,13 +73,13 @@
 <div id="admin-panel" class="hidden min-h-screen">
 
   <!-- رأس الصفحة -->
-  <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 40%,#0f172a 100%);" class="sticky top-0 z-50 border-b border-white/10 shadow-xl">
+  <div style="background:white;border-bottom:2px solid rgba(124,58,237,0.1);" class="sticky top-0 z-50 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-9 w-auto flex-shrink-0">
+        <img src="https://i.imgur.com/5qv4Tvq.png" alt="نور" class="h-9 w-auto flex-shrink-0 rounded-lg">
         <div class="min-w-0">
-          <div class="font-black text-cyan-300 text-base truncate">لوحة إدارة الأسئلة</div>
-          <div id="hdr-total" class="text-xs text-slate-400">جاري تحميل بيانات الأسئلة...</div>
+          <div class="font-black text-base truncate" style="color:#7C3AED;">لوحة إدارة الأسئلة</div>
+          <div id="hdr-total" class="text-xs" style="color:#94a3b8;">جاري تحميل بيانات الأسئلة...</div>
         </div>
       </div>
       <div class="flex gap-2 flex-shrink-0">
@@ -102,7 +103,7 @@
       <!-- ── شريط الدروس (يسار في RTL) ── -->
       <div class="lg:w-72 flex-shrink-0">
         <div class="card">
-          <div class="text-xs font-black text-cyan-400 mb-3 flex items-center gap-2">
+          <div class="text-xs font-black mb-3 flex items-center gap-2" style="color:#7C3AED;">
             <span class="text-base">📋</span> اختر درساً لعرض أسئلته
           </div>
           <div id="lessons-tree" class="space-y-4">
@@ -117,8 +118,8 @@
         <!-- حالة: لم يتم اختيار درس بعد -->
         <div id="no-sel" class="card flex flex-col items-center justify-center py-16 text-center">
           <div class="text-5xl mb-4">👆</div>
-          <div class="font-black text-slate-200 text-lg mb-2">اختر درساً من القائمة</div>
-          <div class="text-slate-400 text-sm max-w-xs">انقر على اسم أي درس من القائمة على اليسار لعرض أسئلته وتعديلها أو إضافة أسئلة جديدة</div>
+          <div class="font-black text-lg mb-2" style="color:#2D2640;">اختر درساً من القائمة</div>
+          <div class="text-sm max-w-xs" style="color:#94a3b8;">انقر على اسم أي درس من القائمة على اليسار لعرض أسئلته وتعديلها أو إضافة أسئلة جديدة</div>
         </div>
 
         <!-- حالة: درس محدد -->
@@ -127,8 +128,8 @@
           <!-- عنوان الدرس -->
           <div class="card flex items-center justify-between gap-3">
             <div>
-              <div id="sel-title" class="font-black text-cyan-300 text-lg"></div>
-              <div id="sel-unit"  class="text-slate-400 text-sm mt-0.5"></div>
+              <div id="sel-title" class="font-black text-lg" style="color:#7C3AED;"></div>
+              <div id="sel-unit"  class="text-sm mt-0.5" style="color:#94a3b8;"></div>
             </div>
             <div id="sel-count" class="cnt text-base px-3 py-1">—</div>
           </div>
@@ -142,7 +143,7 @@
 
           <!-- نموذج الإضافة / التعديل -->
           <div class="card">
-            <h2 id="form-title" class="text-base font-black text-cyan-300 mb-4">➕ إضافة سؤال جديد</h2>
+            <h2 id="form-title" class="text-base font-black mb-4" style="color:#7C3AED;">➕ إضافة سؤال جديد</h2>
             <div class="space-y-4">
               <div>
                 <label class="block text-sm text-slate-400 mb-1.5">نص السؤال *</label>
@@ -167,13 +168,13 @@
               <div>
                 <label class="block text-sm text-slate-400 mb-1.5">الصورة (اختياري)</label>
                 <div class="flex gap-2 mb-2">
-                  <button type="button" id="itab-url"  onclick="siTab('url')"  class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/50">🔗 رابط URL</button>
-                  <button type="button" id="itab-file" onclick="siTab('file')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all bg-white/5 text-slate-400 border border-white/10">📎 رفع ملف</button>
+                  <button type="button" id="itab-url"  onclick="siTab('url')"  class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all" style="background:rgba(124,58,237,0.15);color:#7C3AED;border:1px solid rgba(124,58,237,0.4);">🔗 رابط URL</button>
+                  <button type="button" id="itab-file" onclick="siTab('file')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all" style="background:rgba(0,0,0,0.04);color:#94a3b8;border:1px solid rgba(0,0,0,0.1);">📎 رفع ملف</button>
                 </div>
                 <div id="iurl-sec"><input id="f-img" type="url" placeholder="https://example.com/image.png"></div>
                 <div id="ifile-sec" class="hidden">
-                  <label class="flex flex-col items-center justify-center w-full h-20 rounded-xl border-2 border-dashed border-white/20 bg-white/5 cursor-pointer hover:bg-white/10 transition-all" id="drop-label">
-                    <span id="drop-text" class="text-slate-400 text-xs text-center px-4">🖼️ اضغط أو اسحب صورة هنا<br><span class="text-slate-500">PNG, JPG, WebP – حد 5MB</span></span>
+                  <label class="flex flex-col items-center justify-center w-full h-20 rounded-xl border-2 border-dashed cursor-pointer transition-all" style="border-color:rgba(124,58,237,0.25);background:rgba(124,58,237,0.03);" id="drop-label">
+                    <span id="drop-text" class="text-xs text-center px-4" style="color:#94a3b8;">🖼️ اضغط أو اسحب صورة هنا<br><span style="color:#cbd5e1;">PNG, JPG, WebP – حد 5MB</span></span>
                     <input id="f-img-file" type="file" accept="image/*" class="hidden" onchange="onFile(this)">
                   </label>
                 </div>
@@ -283,7 +284,7 @@
         total++;
       });
       document.getElementById('hdr-total').innerHTML =
-        `✅ ${total} سؤال في قاعدة البيانات &nbsp;<button onclick="refreshAll()" style="color:#22d3ee;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Tajawal,sans-serif;font-size:inherit;">🔄 تحديث</button>`;
+        `✅ ${total} سؤال في قاعدة البيانات &nbsp;<button onclick="refreshAll()" style="color:#7C3AED;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Cairo,sans-serif;font-size:inherit;">🔄 تحديث</button>`;
       return total;
     } catch(e) {
       if (retry) {
@@ -291,7 +292,7 @@
         return loadCounts(false);
       }
       document.getElementById('hdr-total').innerHTML =
-        '⚠️ تعذّر تحميل الأسئلة &nbsp;<button onclick="refreshAll()" style="color:#f87171;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Tajawal,sans-serif;font-size:inherit;">🔄 إعادة المحاولة</button>';
+        '⚠️ تعذّر تحميل الأسئلة &nbsp;<button onclick="refreshAll()" style="color:#ef4444;text-decoration:underline;background:none;border:none;cursor:pointer;font-family:Cairo,sans-serif;font-size:inherit;">🔄 إعادة المحاولة</button>';
       return 0;
     }
   }
@@ -319,13 +320,13 @@
     const tree = document.getElementById('lessons-tree');
     tree.innerHTML = CUR[grade].units.map((unit, ui) => `
       <div>
-        <div class="text-xs font-black text-slate-400 mb-2 px-1">الوحدة ${ui+1}: ${unit.title}</div>
+        <div class="text-xs font-black mb-2 px-1" style="color:#94a3b8;">الوحدة ${ui+1}: ${unit.title}</div>
         <div class="space-y-1.5">
           ${unit.lessons.map((lesson, li) => {
             const c = cnt(grade, ui, li);
             const active = selU===ui && selL===li;
             return `<button class="lesson-btn ${active?'active':''}" onclick="pick(${ui},${li})">
-              <span class="text-sm font-bold leading-snug text-right ${active?'text-cyan-200':'text-slate-200'}">${lesson}</span>
+              <span class="text-sm font-bold leading-snug text-right" style="color:${active?'#7C3AED':'#2D2640'};">${lesson}</span>
               <span class="cnt ${c===0?'zero':''}">${c}</span>
             </button>`;
           }).join('')}
@@ -365,7 +366,7 @@
   function renderQ() {
     const el = document.getElementById('q-list');
     if (questions.length === 0) {
-      el.innerHTML = '<div class="text-center py-10"><div class="text-4xl mb-3">📝</div><div class="text-slate-400">لا توجد أسئلة لهذا الدرس بعد</div><div class="text-slate-500 text-sm mt-1">أضف أول سؤال من النموذج أدناه</div></div>';
+      el.innerHTML = '<div class="text-center py-10"><div class="text-4xl mb-3">📝</div><div style="color:#94a3b8;">لا توجد أسئلة لهذا الدرس بعد</div><div class="text-sm mt-1" style="color:#cbd5e1;">أضف أول سؤال من النموذج أدناه</div></div>';
       return;
     }
     const L = ['أ','ب','ج','د'];
@@ -373,18 +374,18 @@
       <div class="q-card">
         <div class="flex items-start justify-between gap-2 mb-3">
           <div class="flex items-start gap-2 flex-1 min-w-0">
-            <span class="bg-cyan-500/20 text-cyan-300 rounded-lg px-2 py-0.5 text-xs font-black flex-shrink-0 mt-0.5">${i+1}</span>
-            <div class="font-bold text-sm leading-relaxed">${esc(q.question_text)}</div>
+            <span class="rounded-lg px-2 py-0.5 text-xs font-black flex-shrink-0 mt-0.5" style="background:rgba(124,58,237,0.12);color:#7C3AED;">${i+1}</span>
+            <div class="font-bold text-sm leading-relaxed" style="color:#2D2640;">${esc(q.question_text)}</div>
           </div>
           <div class="flex gap-1.5 flex-shrink-0">
             <button class="btn btn-edit py-1 px-2.5 text-xs" onclick="startEdit(${q.id})">✏️</button>
             <button class="btn btn-danger py-1 px-2.5 text-xs" onclick="delQ(${q.id})">🗑️</button>
           </div>
         </div>
-        ${q.image_url ? `<img src="${esc(q.image_url)}" alt="صورة" class="max-h-28 rounded-lg border border-white/10 mb-2 object-contain">` : ''}
+        ${q.image_url ? `<img src="${esc(q.image_url)}" alt="صورة" class="max-h-28 rounded-lg mb-2 object-contain" style="border:1px solid rgba(124,58,237,0.15);">` : ''}
         <div class="grid grid-cols-2 gap-1.5">
           ${[q.option_a,q.option_b,q.option_c,q.option_d].map((o,idx) => `
-            <div class="rounded-lg px-2.5 py-1.5 text-xs ${idx===Number(q.correct_answer)?'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold':'bg-white/5 text-slate-300'}">
+            <div class="rounded-lg px-2.5 py-1.5 text-xs" style="${idx===Number(q.correct_answer)?'background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);font-weight:700;':'background:rgba(0,0,0,0.04);color:#64748b;border:1px solid transparent;'}">
               ${L[idx]}) ${esc(o)}
             </div>
           `).join('')}
@@ -467,11 +468,12 @@
   }
 
   function siTab(tab) {
-    const on=['bg-cyan-500/20','text-cyan-300','border-cyan-500/50'], off=['bg-white/5','text-slate-400','border-white/10'];
     const tu=document.getElementById('itab-url'), tf=document.getElementById('itab-file');
     const su=document.getElementById('iurl-sec'), sf=document.getElementById('ifile-sec');
-    if(tab==='url'){su.classList.remove('hidden');sf.classList.add('hidden');tu.classList.add(...on);tu.classList.remove(...off);tf.classList.add(...off);tf.classList.remove(...on);}
-    else{su.classList.add('hidden');sf.classList.remove('hidden');tf.classList.add(...on);tf.classList.remove(...off);tu.classList.add(...off);tu.classList.remove(...on);}
+    const onStyle='background:rgba(124,58,237,0.15);color:#7C3AED;border:1px solid rgba(124,58,237,0.4);';
+    const offStyle='background:rgba(0,0,0,0.04);color:#94a3b8;border:1px solid rgba(0,0,0,0.1);';
+    if(tab==='url'){su.classList.remove('hidden');sf.classList.add('hidden');tu.style.cssText=onStyle;tf.style.cssText=offStyle;}
+    else{su.classList.add('hidden');sf.classList.remove('hidden');tf.style.cssText=onStyle;tu.style.cssText=offStyle;}
   }
 
   function onFile(input) {
@@ -480,7 +482,7 @@
     const reader=new FileReader();
     reader.onload=e=>{
       document.getElementById('f-img').value=e.target.result;
-      document.getElementById('drop-text').innerHTML=`✅ <span class="text-cyan-300">${file.name}</span><br><span class="text-slate-500 text-xs">اضغط لتغيير الصورة</span>`;
+      document.getElementById('drop-text').innerHTML=`✅ <span style="color:#7C3AED;">${file.name}</span><br><span class="text-xs" style="color:#94a3b8;">اضغط لتغيير الصورة</span>`;
       showImgPrev(e.target.result);
     };
     reader.readAsDataURL(file);
@@ -490,16 +492,16 @@
     const fi=document.getElementById('f-img');if(fi)fi.value='';
     const ff=document.getElementById('f-img-file');if(ff)ff.value='';
     const dt=document.getElementById('drop-text');
-    if(dt)dt.innerHTML='🖼️ اضغط أو اسحب صورة هنا<br><span class="text-slate-500 text-xs">PNG, JPG, WebP – حد 5MB</span>';
+    if(dt)dt.innerHTML='🖼️ اضغط أو اسحب صورة هنا<br><span class="text-xs" style="color:#94a3b8;">PNG, JPG, WebP – حد 5MB</span>';
     const ip=document.getElementById('img-prev');if(ip)ip.classList.add('hidden');
   }
 
   const dropL = document.getElementById('drop-label');
   if(dropL){
-    dropL.addEventListener('dragover',e=>{e.preventDefault();dropL.classList.add('border-cyan-400/60');});
-    dropL.addEventListener('dragleave',()=>dropL.classList.remove('border-cyan-400/60'));
+    dropL.addEventListener('dragover',e=>{e.preventDefault();dropL.style.borderColor='rgba(124,58,237,0.5)';});
+    dropL.addEventListener('dragleave',()=>dropL.style.borderColor='rgba(124,58,237,0.25)');
     dropL.addEventListener('drop',e=>{
-      e.preventDefault();dropL.classList.remove('border-cyan-400/60');
+      e.preventDefault();dropL.style.borderColor='rgba(124,58,237,0.25)';
       const f=e.dataTransfer.files[0];
       if(f&&f.type.startsWith('image/')){const fi=document.getElementById('f-img-file');const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files;onFile(fi);}
     });
@@ -509,7 +511,7 @@
   let tt;
   function showToast(msg,type='success'){
     const el=document.getElementById('toast');el.textContent=msg;el.className='toast';
-    el.style.borderColor=type==='error'?'rgba(239,68,68,0.4)':type==='warn'?'rgba(251,191,36,0.4)':'rgba(34,211,238,0.3)';
+    el.style.borderColor=type==='error'?'rgba(239,68,68,0.4)':type==='warn'?'rgba(245,158,11,0.4)':'rgba(124,58,237,0.3)';
     el.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>el.classList.add('hidden'),3500);
   }
 
