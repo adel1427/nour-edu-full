@@ -1287,29 +1287,71 @@
         if (el) el.textContent = icon;
       }
 
-      // ── تحميل قالب Excel ─────────────────────────────
-      function downloadTemplate() {
+      // ── تحميل قالب Excel (يشمل الأسئلة الموجودة) ────────
+      async function downloadTemplate() {
         const gradeLabel = grade === "first" ? "الأول_متوسط" : "الثاني_متوسط";
-        const unitName = CUR[grade].units[selU]?.title || `وحدة${selU+1}`;
-        const lessonName = CUR[grade].units[selU]?.lessons[selL] || `درس${selL+1}`;
+        const unitName  = CUR[grade].units[selU]?.title           || `وحدة${selU+1}`;
+        const lessonName = CUR[grade].units[selU]?.lessons[selL]  || `درس${selL+1}`;
 
-        const headers = ["نص_السؤال","الخيار_أ","الخيار_ب","الخيار_ج","الخيار_د","الإجابة_الصحيحة (0=أ 1=ب 2=ج 3=د)"];
-        const example = ["مثال: ما قيمة 2+2؟","4","3","5","6","0"];
-        const info = [
-          ["الصف", CUR[grade].name],
-          ["الوحدة", unitName],
-          ["الدرس", lessonName],
-          [],
-          headers,
-          example,
+        showToast("⏳ جاري تجهيز القالب...");
+
+        // جلب الأسئلة الموجودة لهذا الدرس
+        let existing = [];
+        try {
+          const r = await fetch(
+            `${API}/questions?gradeKey=${grade}&unitIndex=${selU}&lessonIndex=${selL}`,
+            { credentials: "include", cache: "no-store" }
+          );
+          existing = await r.json();
+        } catch { /* ignore */ }
+
+        const headers = [
+          "نص_السؤال",
+          "الخيار_أ",
+          "الخيار_ب",
+          "الخيار_ج",
+          "الخيار_د",
+          "الإجابة_الصحيحة (0=أ  1=ب  2=ج  3=د)"
         ];
-        const ws = XLSX.utils.aoa_to_sheet(info);
-        ws["!cols"] = [55,20,20,20,20,30].map(w => ({ wch: w }));
-        // تنسيق رأس الجدول
+
+        const rows = [
+          ["الصف",   CUR[grade].name],
+          ["الوحدة", unitName],
+          ["الدرس",  lessonName],
+          [`عدد الأسئلة الموجودة`, existing.length],
+          [],
+          ["── الأسئلة الموجودة في قاعدة البيانات (للمرجع — لا تُرفع مرة أخرى) ──"],
+          headers,
+        ];
+
+        if (existing.length > 0) {
+          existing.forEach((q, i) => {
+            rows.push([
+              q.question_text,
+              q.option_a,
+              q.option_b,
+              q.option_c,
+              q.option_d,
+              q.correct_answer,
+            ]);
+          });
+        } else {
+          rows.push(["(لا توجد أسئلة محفوظة لهذا الدرس بعد)"]);
+        }
+
+        rows.push([]);
+        rows.push(["── أضيفي الأسئلة الجديدة هنا (هذا القسم فقط يُرفع) ──"]);
+        rows.push(headers);
+        rows.push(["مثال: ما قيمة 2+2؟","4","3","5","6","0"]);
+        rows.push([]); // صف فارغ للإضافة
+
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws["!cols"] = [60,20,20,20,20,35].map(w => ({ wch: w }));
+
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, "أسئلة");
-        XLSX.writeFile(wb, `قالب_أسئلة_${gradeLabel}_${lessonName}.xlsx`);
-        showToast("✅ تم تحميل القالب");
+        XLSX.writeFile(wb, `أسئلة_${gradeLabel}_${lessonName}.xlsx`);
+        showToast(`✅ تم تحميل القالب (${existing.length} سؤال موجود)`);
       }
 
       // ── رفع ملف Excel ────────────────────────────────
@@ -1325,10 +1367,23 @@
             const ws = wb.Sheets[wb.SheetNames[0]];
             const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
 
-            // ابحث عن صف الرأس (يحتوي على "نص_السؤال")
+            // ابحث عن قسم "أضيفي الأسئلة الجديدة" أولاً (للقوالب المحمّلة من النظام)
+            // ثم ابحث عن أي رأس يحتوي "نص_السؤال" (للملفات اليدوية)
             let headerRow = -1;
             for (let i = 0; i < raw.length; i++) {
-              if (String(raw[i][0]).includes("نص")) { headerRow = i; break; }
+              if (String(raw[i][0]).includes("أضيفي") || String(raw[i][0]).includes("اضيفي")) {
+                // الصف التالي هو رأس الأعمدة
+                if (i + 1 < raw.length && String(raw[i+1][0]).includes("نص")) {
+                  headerRow = i + 1;
+                  break;
+                }
+              }
+            }
+            // إذا لم يُوجد قسم "أضيفي"، ابحث عن آخر صف رأس (لتجنب أسئلة المرجع)
+            if (headerRow === -1) {
+              for (let i = raw.length - 1; i >= 0; i--) {
+                if (String(raw[i][0]).includes("نص")) { headerRow = i; break; }
+              }
             }
             const dataStart = headerRow >= 0 ? headerRow + 1 : 1;
             parsedRows = [];
@@ -1341,10 +1396,12 @@
               const d = String(r[4] || "").trim();
               const ans = String(r[5] || "").trim();
               if (!q || !a || !b || !c || !d || ans === "") continue;
+              // تخطّي سطر المثال
+              if (q.startsWith("مثال:")) continue;
               parsedRows.push({ question_text: q, option_a: a, option_b: b, option_c: c, option_d: d, correct_answer: Number(ans) });
             }
             if (parsedRows.length === 0) {
-              showToast("⚠️ لم يتم العثور على أسئلة صالحة في الملف", "warn");
+              showToast("⚠️ لم يتم العثور على أسئلة جديدة — تأكدي من إضافة الأسئلة في قسم «أضيفي الأسئلة الجديدة هنا»", "warn");
               return;
             }
             showExcelPreview();
