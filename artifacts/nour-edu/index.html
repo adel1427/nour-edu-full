@@ -2714,9 +2714,23 @@
           }
         } catch (e) {}
 
-        // إذا لم تتوفر أسئلة من قاعدة البيانات، استخدم الأسئلة الثابتة احتياطياً
+        // لا يوجد رجوع احتياطي — الأسئلة تأتي من قاعدة البيانات فقط
+
+        // إذا لم توجد أسئلة في قاعدة البيانات، أظهري رسالة واضحة
         if (quizArr.length === 0) {
-          quizArr = lesson.quiz.slice();
+          const sections = ["hero-section","subjects-section","units-section","lessons-section","lesson-content-section"];
+          sections.forEach(s => document.getElementById(s).classList.add("hidden"));
+          document.getElementById("quiz-section").classList.remove("hidden");
+          document.getElementById("quiz-view").innerHTML = `
+            <div class="quiz-content-card rounded-2xl p-8 text-center">
+              <div class="text-5xl mb-4">📭</div>
+              <h3 class="text-xl font-black mb-2" style="color:#7C3AED;">لا توجد أسئلة بعد</h3>
+              <p class="text-sm mb-6" style="color:#64748b;">لم يتم إضافة أسئلة لهذا الدرس من لوحة الإدارة بعد.</p>
+              <button onclick="goBackToLessons()" class="btn btn-primary px-6 py-2 text-sm"
+                style="background:linear-gradient(135deg,#7C3AED,#EC4899);">← العودة للدروس</button>
+            </div>`;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
         }
 
         window._quizState = {
