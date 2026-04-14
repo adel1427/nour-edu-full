@@ -396,6 +396,93 @@
           </button>
         </div>
 
+        <!-- ── تصدير / استيراد كامل المرحلة ── -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+
+          <!-- 📘 الأول متوسط -->
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="text-5xl leading-none">📘</div>
+              <div>
+                <div class="font-black text-base" style="color:#2d2640;">الأول متوسط</div>
+                <div class="text-xs mt-0.5" style="color:#94a3b8;">تصدير / استيراد جميع أسئلة المرحلة دفعة واحدة</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button class="grade-dl-btn w-full justify-center"
+                style="background:rgba(99,102,241,0.07);color:#6366f1;border-color:rgba(99,102,241,0.25);"
+                onclick="downloadGradeTemplate('first')">
+                📥 تحميل جميع أسئلة الأول متوسط
+              </button>
+              <label class="xl-drop flex flex-col items-center py-5 px-3 text-center"
+                id="g-drop-first" style="border-color:rgba(99,102,241,0.3);background:rgba(99,102,241,0.02);">
+                <div id="g-drop-icon-first" class="text-3xl mb-1">📊</div>
+                <div id="g-drop-text-first" class="text-xs font-bold" style="color:#6366f1;">
+                  اسحبي أو اضغطي لرفع ملف الأول متوسط
+                </div>
+                <div class="text-xs mt-0.5" style="color:#94a3b8;">.xlsx أو .xls</div>
+                <input type="file" accept=".xlsx,.xls" class="hidden"
+                  id="g-file-first" onchange="onGradeExcelFile('first',this)">
+              </label>
+              <div id="g-preview-first" class="hidden space-y-2">
+                <div id="g-info-first" class="text-sm font-bold" style="color:#2d2640;"></div>
+                <div class="flex gap-2">
+                  <button class="btn btn-primary py-2 px-4 text-sm flex-1"
+                    onclick="confirmGradeImport('first')"
+                    style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">
+                    ✅ استيراد للأول متوسط
+                  </button>
+                  <button class="btn btn-cancel py-2 px-3 text-sm"
+                    onclick="clearGradeExcel('first')">إلغاء</button>
+                </div>
+              </div>
+              <div id="g-result-first" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+            </div>
+          </div>
+
+          <!-- 📗 الثاني متوسط -->
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="text-5xl leading-none">📗</div>
+              <div>
+                <div class="font-black text-base" style="color:#2d2640;">الثاني متوسط</div>
+                <div class="text-xs mt-0.5" style="color:#94a3b8;">تصدير / استيراد جميع أسئلة المرحلة دفعة واحدة</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button class="grade-dl-btn w-full justify-center"
+                style="background:rgba(16,185,129,0.07);color:#059669;border-color:rgba(16,185,129,0.25);"
+                onclick="downloadGradeTemplate('second')">
+                📥 تحميل جميع أسئلة الثاني متوسط
+              </button>
+              <label class="xl-drop flex flex-col items-center py-5 px-3 text-center"
+                id="g-drop-second" style="border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.02);">
+                <div id="g-drop-icon-second" class="text-3xl mb-1">📊</div>
+                <div id="g-drop-text-second" class="text-xs font-bold" style="color:#059669;">
+                  اسحبي أو اضغطي لرفع ملف الثاني متوسط
+                </div>
+                <div class="text-xs mt-0.5" style="color:#94a3b8;">.xlsx أو .xls</div>
+                <input type="file" accept=".xlsx,.xls" class="hidden"
+                  id="g-file-second" onchange="onGradeExcelFile('second',this)">
+              </label>
+              <div id="g-preview-second" class="hidden space-y-2">
+                <div id="g-info-second" class="text-sm font-bold" style="color:#2d2640;"></div>
+                <div class="flex gap-2">
+                  <button class="btn btn-primary py-2 px-4 text-sm flex-1"
+                    onclick="confirmGradeImport('second')"
+                    style="background:linear-gradient(135deg,#059669,#10b981);">
+                    ✅ استيراد للثاني متوسط
+                  </button>
+                  <button class="btn btn-cancel py-2 px-3 text-sm"
+                    onclick="clearGradeExcel('second')">إلغاء</button>
+                </div>
+              </div>
+              <div id="g-result-second" class="hidden rounded-xl p-3 text-sm font-bold"></div>
+            </div>
+          </div>
+
+        </div>
+
         <!-- تخطيط رئيسي: شريط جانبي + منطقة محتوى -->
         <div class="flex flex-col lg:flex-row gap-5">
           <!-- ── شريط الدروس (يسار في RTL) ── -->
@@ -1552,6 +1639,173 @@
           showToast("❌ حدث خطأ", "error");
         }
       }
+
+      // ── تصدير / استيراد كامل المرحلة ──────────────────────
+      const gradeImportRows = {};
+
+      async function downloadGradeTemplate(g) {
+        const gradeLabel = g === "first" ? "الأول_متوسط" : "الثاني_متوسط";
+        const gradeName = CUR[g].name;
+        showToast("⏳ جاري تجهيز ملف المرحلة...");
+        let all = [];
+        try {
+          const r = await fetch(`${API}/questions?gradeKey=${g}`, { credentials: "include", cache: "no-store" });
+          all = await r.json();
+        } catch { /* ignore */ }
+
+        const headers = ["رقم_الوحدة","رقم_الدرس","اسم_الوحدة","اسم_الدرس","نص_السؤال","الخيار_أ","الخيار_ب","الخيار_ج","الخيار_د","الإجابة_الصحيحة (0=أ 1=ب 2=ج 3=د)"];
+        const rows = [
+          ["الصف", gradeName],
+          ["عدد الأسئلة الكلي", all.length],
+          [],
+          ["── الأسئلة الموجودة (للمرجع - لا تُرفع مرة أخرى) ──"],
+          headers,
+        ];
+        if (all.length > 0) {
+          all.forEach(q => {
+            const uName = CUR[g].units[q.unit_index]?.title || `وحدة${q.unit_index+1}`;
+            const lName = CUR[g].units[q.unit_index]?.lessons[q.lesson_index] || `درس${q.lesson_index+1}`;
+            rows.push([q.unit_index+1, q.lesson_index+1, uName, lName, q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, q.correct_answer]);
+          });
+        } else {
+          rows.push(["(لا توجد أسئلة بعد)"]);
+        }
+        rows.push([]);
+        rows.push(["── أضيفي الأسئلة الجديدة هنا (رقم_الوحدة ورقم_الدرس إلزاميان) ──"]);
+        rows.push(headers);
+        // سطر مثال لكل درس
+        CUR[g].units.forEach((unit, ui) => {
+          unit.lessons.forEach((lesson, li) => {
+            rows.push([ui+1, li+1, unit.title, lesson, `مثال_سؤال`, "خيار أ", "خيار ب", "خيار ج", "خيار د", "0"]);
+          });
+        });
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws["!cols"] = [12,12,28,28,55,18,18,18,18,32].map(w => ({ wch: w }));
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "أسئلة_" + gradeName);
+        XLSX.writeFile(wb, `جميع_أسئلة_${gradeLabel}.xlsx`);
+        showToast(`✅ تم تحميل ملف ${gradeName} — ${all.length} سؤال موجود`);
+      }
+
+      function onGradeExcelFile(g, input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const wb = XLSX.read(e.target.result, { type: "array" });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+            let headerRow = -1;
+            for (let i = 0; i < raw.length; i++) {
+              const cell = String(raw[i][0]);
+              if (cell.includes("أضيفي") || cell.includes("اضيفي")) {
+                if (i+1 < raw.length && String(raw[i+1][0]).includes("رقم")) { headerRow = i+1; break; }
+              }
+            }
+            if (headerRow === -1) {
+              for (let i = raw.length-1; i >= 0; i--) {
+                if (String(raw[i][0]).includes("رقم")) { headerRow = i; break; }
+              }
+            }
+            const dataStart = headerRow >= 0 ? headerRow + 1 : 1;
+            const parsed = [];
+            for (let i = dataStart; i < raw.length; i++) {
+              const r = raw[i];
+              const ui = parseInt(r[0]) - 1;
+              const li = parseInt(r[1]) - 1;
+              const q = String(r[4] || "").trim();
+              const a = String(r[5] || "").trim();
+              const b = String(r[6] || "").trim();
+              const c = String(r[7] || "").trim();
+              const d = String(r[8] || "").trim();
+              const ans = String(r[9] || "").trim();
+              if (isNaN(ui)||isNaN(li)||!q||!a||!b||!c||!d||ans==="") continue;
+              if (q.startsWith("مثال")) continue;
+              parsed.push({ unit_index: ui, lesson_index: li, question_text: q, option_a: a, option_b: b, option_c: c, option_d: d, correct_answer: Number(ans) });
+            }
+            gradeImportRows[g] = parsed;
+            if (parsed.length === 0) {
+              showToast("⚠️ لم يتم العثور على أسئلة جديدة — أضيفيها في قسم «أضيفي الأسئلة الجديدة»", "warn");
+              return;
+            }
+            const unitCount = new Set(parsed.map(r => `${r.unit_index}|${r.lesson_index}`)).size;
+            document.getElementById(`g-info-${g}`).textContent = `✅ ${parsed.length} سؤال في ${unitCount} درس — جاهز للاستيراد`;
+            document.getElementById(`g-preview-${g}`).classList.remove("hidden");
+            document.getElementById(`g-drop-icon-${g}`).textContent = "✅";
+            document.getElementById(`g-drop-text-${g}`).textContent = `${parsed.length} سؤال جاهز`;
+          } catch { showToast("❌ تعذّر قراءة الملف", "error"); }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function clearGradeExcel(g) {
+        gradeImportRows[g] = [];
+        const fi = document.getElementById(`g-file-${g}`);
+        if (fi) fi.value = "";
+        document.getElementById(`g-preview-${g}`).classList.add("hidden");
+        document.getElementById(`g-result-${g}`).classList.add("hidden");
+        document.getElementById(`g-drop-icon-${g}`).textContent = "📊";
+        document.getElementById(`g-drop-text-${g}`).textContent =
+          `اسحبي أو اضغطي لرفع ملف ال${g === "first" ? "أول" : "ثاني"} متوسط`;
+      }
+
+      async function confirmGradeImport(g) {
+        const rows = gradeImportRows[g] || [];
+        if (rows.length === 0) return;
+        showToast("⏳ جاري الاستيراد...");
+        // تجميع الأسئلة حسب الوحدة والدرس
+        const groups = {};
+        rows.forEach(r => {
+          const key = `${r.unit_index}|${r.lesson_index}`;
+          if (!groups[key]) groups[key] = { unit_index: r.unit_index, lesson_index: r.lesson_index, questions: [] };
+          groups[key].questions.push(r);
+        });
+        let totalInserted = 0, totalErrors = 0;
+        for (const key of Object.keys(groups)) {
+          const grp = groups[key];
+          try {
+            const r = await fetch(`${API}/questions/bulk`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ grade_key: g, unit_index: grp.unit_index, lesson_index: grp.lesson_index, questions: grp.questions }),
+            });
+            if (r.status === 401) { showLogin(); return; }
+            if (r.ok) { const d = await r.json(); totalInserted += d.inserted; totalErrors += d.errors?.length || 0; }
+            else totalErrors++;
+          } catch { totalErrors++; }
+        }
+        const res = document.getElementById(`g-result-${g}`);
+        res.textContent = `✅ تم استيراد ${totalInserted} سؤال${totalErrors > 0 ? ` — ${totalErrors} خطأ` : " بنجاح"}`;
+        res.className = "rounded-xl p-3 text-sm font-bold";
+        res.style.cssText = totalErrors > 0
+          ? "background:rgba(245,158,11,0.1);color:#d97706;border:1px solid rgba(245,158,11,0.3);"
+          : "background:rgba(16,185,129,0.08);color:#059669;border:1px solid rgba(16,185,129,0.2);";
+        res.classList.remove("hidden");
+        clearGradeExcel(g);
+        await loadCounts();
+        buildTree();
+        if (selU >= 0 && selL >= 0) await loadQ();
+        showToast(`✅ استُورد ${totalInserted} سؤال للمرحلة`);
+      }
+
+      // Drag & Drop لبطاقتي المرحلة
+      ["first","second"].forEach(g => {
+        const lbl = document.getElementById(`g-drop-${g}`);
+        lbl.addEventListener("click", () => document.getElementById(`g-file-${g}`).click());
+        lbl.addEventListener("dragover",  (e) => { e.preventDefault(); lbl.classList.add("drag-over"); });
+        lbl.addEventListener("dragleave", ()  => lbl.classList.remove("drag-over"));
+        lbl.addEventListener("drop", (e) => {
+          e.preventDefault(); lbl.classList.remove("drag-over");
+          const f = e.dataTransfer.files[0];
+          if (f) {
+            const inp = document.getElementById(`g-file-${g}`);
+            const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files;
+            onGradeExcelFile(g, inp);
+          }
+        });
+      });
 
       checkAuth();
     </script>
