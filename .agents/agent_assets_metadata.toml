@@ -6,3 +6,9 @@ id = "f_Bltp8ZKDF2waHQPTQSk"
 uri = "file://nour-edu-website.tar.gz"
 type = "unspecified"
 title = "ملفات موقع منصة نور التعليمية"
+
+[[outputs]]
+id = "PRafxBC9leoyKPJsQYr4B"
+uri = "file://nour-edu-full.zip"
+type = "unspecified"
+title = "منصة نور التعليمية - النسخة الكاملة"
