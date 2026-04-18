@@ -4,13 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>منصة الثانية والستون التعليمية</title>
-    <meta name="description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
+    <meta
+      name="description"
+      content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!"
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="منصة الثانية والستون التعليمية" />
-    <meta property="og:description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
+    <meta property="og:title" content="منصة رحلتك التفاعلية نحو التميز" />
+    <meta
+      property="og:description"
+      content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!"
+    />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="منصة الثانية والستون التعليمية" />
-    <meta name="twitter:description" content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!" />
+    <meta name="twitter:title" content="منصة رحلتك التفاعلية نحو التميز" />
+    <meta
+      name="twitter:description"
+      content="منصة تعليمية تفاعلية لطالبات المرحلة المتوسطة — اكتشفي الدروس وتنافسي مع زميلاتك!"
+    />
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
     <link
@@ -448,7 +457,7 @@
             />
           </div>
           <h1 class="text-base font-black" style="color: #7c3aed">
-            منصة الثانية والستون التعليمية
+            منصة رحلتك التفاعلية نحو التميز
           </h1>
           <div
             class="w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden flex-shrink-0"
@@ -2618,19 +2627,24 @@
 
         // جلب العدادات الحقيقية من قاعدة البيانات
         try {
-          const resp = await fetch(`/api/questions/counts?gradeKey=${currentGrade}`);
+          const resp = await fetch(
+            `/api/questions/counts?gradeKey=${currentGrade}`,
+          );
           if (resp.ok) {
             const counts = await resp.json();
             unit.lessons.forEach((_, idx) => {
               const el = document.getElementById(`q-count-${unitIdx}-${idx}`);
               if (!el) return;
               const n = counts[`${unitIdx}|${idx}`] || 0;
-              el.innerHTML = n > 0
-                ? `<span style="color:#7C3AED;font-weight:700;">${toArabicDigits(n)}</span> <span>سؤال ✅</span>`
-                : `<span style="color:#f59e0b;font-weight:600;">لا توجد أسئلة بعد</span>`;
+              el.innerHTML =
+                n > 0
+                  ? `<span style="color:#7C3AED;font-weight:700;">${toArabicDigits(n)}</span> <span>سؤال ✅</span>`
+                  : `<span style="color:#f59e0b;font-weight:600;">لا توجد أسئلة بعد</span>`;
             });
           }
-        } catch { /* إذا فشل الجلب تظل الأرقام مخفية */ }
+        } catch {
+          /* إذا فشل الجلب تظل الأرقام مخفية */
+        }
       }
 
       async function showLessonContent(lessonIdx) {
@@ -2644,11 +2658,12 @@
         const content = document.getElementById("lesson-detail-content");
 
         // تحميل الشرح: من قاعدة البيانات أولاً، ثم الافتراضي
-        content.innerHTML = '<div class="text-center py-4 text-slate-400 text-sm">جاري تحميل الشرح...</div>';
+        content.innerHTML =
+          '<div class="text-center py-4 text-slate-400 text-sm">جاري تحميل الشرح...</div>';
         try {
           const r = await fetch(
             `/api/lessons/content?gradeKey=${currentGrade}&unitIndex=${currentUnitIndex}&lessonIndex=${lessonIdx}`,
-            { cache: "no-store" }
+            { cache: "no-store" },
           );
           const d = await r.json();
           if (d.content && d.content !== "__RESET__") {
@@ -2736,8 +2751,16 @@
 
         // إذا لم توجد أسئلة في قاعدة البيانات، أظهري رسالة واضحة
         if (quizArr.length === 0) {
-          const sections = ["hero-section","subjects-section","units-section","lessons-section","lesson-content-section"];
-          sections.forEach(s => document.getElementById(s).classList.add("hidden"));
+          const sections = [
+            "hero-section",
+            "subjects-section",
+            "units-section",
+            "lessons-section",
+            "lesson-content-section",
+          ];
+          sections.forEach((s) =>
+            document.getElementById(s).classList.add("hidden"),
+          );
           document.getElementById("quiz-section").classList.remove("hidden");
           const pb = document.getElementById("quiz-progress-bar");
           if (pb) pb.style.display = "none";
