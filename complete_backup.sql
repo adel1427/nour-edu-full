@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict owgQftSwpHvfNI6POM1sqA2MaK6cy3GnKoSqgogsiDXzlcdQtkJFojLD3pGhvvt
+\restrict X4rA33KMdI23Eudr01aeV3QLw0sYJtezeIzWRYLXbP5Imo3hBwHQaWWIaA6EKiy
 
 -- Dumped from database version 16.10
 -- Dumped by pg_dump version 16.10
@@ -203,6 +203,7 @@ INSERT INTO public.questions VALUES (661, 'second', 3, 3, 'P(4,2) = ؟', '6', '8
 --
 
 INSERT INTO public.student_scores VALUES (1, '.', 'first', 0, 0, 1, 5, '2026-04-14 09:37:01.014003');
+INSERT INTO public.student_scores VALUES (2, 'Test User', 'first', 0, 0, 0, 5, '2026-04-16 03:44:56.73415');
 
 
 --
@@ -223,12 +224,12 @@ SELECT pg_catalog.setval('public.questions_id_seq', 661, true);
 -- Name: student_scores_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.student_scores_id_seq', 1, true);
+SELECT pg_catalog.setval('public.student_scores_id_seq', 3, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict owgQftSwpHvfNI6POM1sqA2MaK6cy3GnKoSqgogsiDXzlcdQtkJFojLD3pGhvvt
+\unrestrict X4rA33KMdI23Eudr01aeV3QLw0sYJtezeIzWRYLXbP5Imo3hBwHQaWWIaA6EKiy
 

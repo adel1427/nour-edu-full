@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict QK3D6JDStIOLzXLpJI2u6vvpccYlAWYkgWJgW2rcP3bJbJXIo2kc2raNwtdhFjk
+\restrict ghVJbVeVjzZ3dmwwwFJkixJqLUIlktvhz0yt2aEh73QHKqR6fxl0Y1Rqy9alwbE
 
 -- Dumped from database version 16.10
 -- Dumped by pg_dump version 16.10
@@ -361,7 +361,7 @@ SCE7wGZO0zBTgfpPijQeM-m10CksL2p3	{"cookie":{"originalMaxAge":604800000,"expires"
 Dnx0UUDpP_jOqSD3aC2mw7zPoXhceEsG	{"cookie":{"originalMaxAge":604800000,"expires":"2026-04-20T23:39:07.887Z","secure":false,"httpOnly":true,"path":"/","sameSite":"lax"},"isAdmin":true}	2026-04-20 23:39:08
 _nm2uoYpWeFDrgVQEs1m2G7zwo1flaYQ	{"cookie":{"originalMaxAge":604800000,"expires":"2026-04-20T23:59:15.330Z","secure":false,"httpOnly":true,"path":"/","sameSite":"lax"},"isAdmin":true}	2026-04-20 23:59:16
 J3LOGte4mgPwAQbDUiMIZTC7zZGqR1uD	{"cookie":{"originalMaxAge":604800000,"expires":"2026-04-21T00:03:18.672Z","secure":false,"httpOnly":true,"path":"/","sameSite":"lax"},"isAdmin":true}	2026-04-21 00:03:19
-3PwGtlmHUeaxXHrWF9qi9Ku_KRlnWKEe	{"cookie":{"originalMaxAge":604800000,"expires":"2026-04-21T14:01:58.608Z","secure":false,"httpOnly":true,"path":"/","sameSite":"lax"},"isAdmin":true}	2026-04-21 15:43:47
+3PwGtlmHUeaxXHrWF9qi9Ku_KRlnWKEe	{"cookie":{"originalMaxAge":604800000,"expires":"2026-04-21T14:01:58.608Z","secure":false,"httpOnly":true,"path":"/","sameSite":"lax"},"isAdmin":true}	2026-04-25 09:10:18
 \.
 
 
@@ -371,6 +371,7 @@ J3LOGte4mgPwAQbDUiMIZTC7zZGqR1uD	{"cookie":{"originalMaxAge":604800000,"expires"
 
 COPY public.student_scores (id, student_name, grade_key, unit_index, lesson_index, score, total, created_at) FROM stdin;
 1	.	first	0	0	1	5	2026-04-14 09:37:01.014003
+2	Test User	first	0	0	0	5	2026-04-16 03:44:56.73415
 \.
 
 
@@ -392,7 +393,7 @@ SELECT pg_catalog.setval('public.questions_id_seq', 661, true);
 -- Name: student_scores_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.student_scores_id_seq', 1, true);
+SELECT pg_catalog.setval('public.student_scores_id_seq', 3, true);
 
 
 --
@@ -462,5 +463,5 @@ CREATE INDEX idx_session_expire ON public.session USING btree (expire);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict QK3D6JDStIOLzXLpJI2u6vvpccYlAWYkgWJgW2rcP3bJbJXIo2kc2raNwtdhFjk
+\unrestrict ghVJbVeVjzZ3dmwwwFJkixJqLUIlktvhz0yt2aEh73QHKqR6fxl0Y1Rqy9alwbE
 
